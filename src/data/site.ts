@@ -63,8 +63,8 @@ export const site = {
   name: 'Top Tier Mobile Detailing',
   city: 'Temecula',
   state: 'California',
-  /** Update this after the live domain is connected (also update index.html, robots.txt, sitemap.xml). */
-  siteUrl: 'https://toptiermobiledetailing.com',
+  /** Temporary production URL (Vercel). Update to the owner's real domain later (also index.html, robots.txt, sitemap.xml). */
+  siteUrl: 'https://3-top-tier-mobile-detailing.vercel.app',
 
   /* ---------------------------------------------------------------------
    * CONTACT DETAILS — add real details here when available.

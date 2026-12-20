@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toptiermobiledetailing.com/sitemap.xml
+Sitemap: https://3-top-tier-mobile-detailing.vercel.app/sitemap.xml

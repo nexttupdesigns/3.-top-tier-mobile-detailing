@@ -152,7 +152,7 @@ See `.env.example`. Works with any endpoint that accepts JSON, such as Formspree
   "vehicleYear": "", "vehicleMake": "", "vehicleModel": "",
   "service": "", "preferredDate": "", "preferredTime": "",
   "location": "", "notes": "",
-  "source": "toptiermobiledetailing.com", "submittedAt": "ISO-8601"
+  "source": "3-top-tier-mobile-detailing.vercel.app", "submittedAt": "ISO-8601"
 }
 ```
 
@@ -199,7 +199,7 @@ All section copy (eyebrow, heading, button labels) lives in `site.reviews` in `s
 
 ## SEO & domain
 
-Before going live on your final domain, replace `https://toptiermobiledetailing.com` with your real URL in:
+The site is currently published on the temporary Vercel URL `https://3-top-tier-mobile-detailing.vercel.app`. When the owner's real domain is ready, replace that URL in:
 
 - `index.html` (canonical link, Open Graph `og:url` / `og:image`, Twitter image, JSON-LD `@id`, `url`, `image`, `logo`)
 - `public/robots.txt`
