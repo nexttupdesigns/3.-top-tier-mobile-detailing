@@ -64,7 +64,7 @@ export const site = {
   city: 'Temecula',
   state: 'California',
   /** Temporary production URL (Vercel). Update to the owner's real domain later (also index.html, robots.txt, sitemap.xml). */
-  siteUrl: 'https://3-top-tier-mobile-detailing.vercel.app',
+  siteUrl: 'https://top-tiermobile-detailing.vercel.app',
 
   /* ---------------------------------------------------------------------
    * CONTACT DETAILS — add real details here when available.

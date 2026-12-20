@@ -74,4 +74,5 @@ The comparison slider in the gallery uses two different stock photographs (IDs 6
 
 - UI icons: original inline SVG drawn for this project.
 - Header and footer brand logo (`public/media/brand/logo-top-tier.svg`): vector artwork recreated for this site from the owner's supplied logo reference. The car illustration is original SVG path work; the "Top Tier" lettering uses outlined glyphs from the open-license Cookie font; the "MOBILE DETAILING" subtitle uses outlined glyphs from Barlow Condensed (ExtraBold). Background is transparent. The phone number from the owner's reference image is intentionally left out.
-- Logo mark, favicon, Apple touch icon and the stylised service-area map: original artwork created for this project.
+- Favicon set (`favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`), Apple touch icon (`apple-touch-icon.png`), `icon-192.png`, `icon-512.png` and `site.webmanifest`: made from the blue car in the header logo (same artwork as `logo-top-tier.svg`) on a dark tile.
+- Stylised service-area map: original artwork created for this project.

@@ -105,6 +105,8 @@ The header and footer logo is `public/media/brand/logo-top-tier.svg`. It is a tr
 
 To swap in another version of the logo, replace the SVG with the same 286:85 viewBox (or update the `width` / `height` attributes in `Logo.tsx`).
 
+The browser favicons and home-screen icons are made from the car in the same logo: a simplified blue sedan on a dark tile. They are `public/favicon.svg`, `favicon.ico` (16/32/48), `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png` and `public/site.webmanifest`, all linked from `index.html`.
+
 ### 5. Service areas
 
 Edit `site.serviceArea.areas`. Each city has a name and `x` / `y` coordinates on a 600×520 map canvas, plus optional label offsets. If you add a city, place it on the canvas; if you only change names, leave coordinates alone.
@@ -152,7 +154,7 @@ See `.env.example`. Works with any endpoint that accepts JSON, such as Formspree
   "vehicleYear": "", "vehicleMake": "", "vehicleModel": "",
   "service": "", "preferredDate": "", "preferredTime": "",
   "location": "", "notes": "",
-  "source": "3-top-tier-mobile-detailing.vercel.app", "submittedAt": "ISO-8601"
+  "source": "top-tiermobile-detailing.vercel.app", "submittedAt": "ISO-8601"
 }
 ```
 
@@ -199,14 +201,14 @@ All section copy (eyebrow, heading, button labels) lives in `site.reviews` in `s
 
 ## SEO & domain
 
-The site is currently published on the temporary Vercel URL `https://3-top-tier-mobile-detailing.vercel.app`. When the owner's real domain is ready, replace that URL in:
+The site is currently published on the temporary Vercel URL `https://top-tiermobile-detailing.vercel.app`. When the owner's real domain is ready, replace that URL in:
 
 - `index.html` (canonical link, Open Graph `og:url` / `og:image`, Twitter image, JSON-LD `@id`, `url`, `image`, `logo`)
 - `public/robots.txt`
 - `public/sitemap.xml`
 - `site.siteUrl` in `src/data/site.ts`
 
-Included out of the box: unique title and meta description targeting mobile detailing in Temecula, Open Graph + Twitter cards, semantic headings, descriptive alt text and image filenames, `AutomotiveBusiness` JSON-LD with Temecula address locality, service catalog and `areaServed` cities, `robots.txt`, `sitemap.xml`, favicon and Apple touch icon. **No phone number or street address is included in the structured data** — add them only when they are real.
+Included out of the box: unique title and meta description targeting mobile detailing in Temecula, Open Graph + Twitter cards, semantic headings, descriptive alt text and image filenames, `AutomotiveBusiness` JSON-LD with Temecula address locality, service catalog and `areaServed` cities, `robots.txt`, `sitemap.xml`, a full favicon set (ICO, SVG, 16/32 PNG), Apple touch icon and a web app manifest for home-screen icons. **No phone number or street address is included in the structured data** — add them only when they are real.
 
 ---
 
@@ -229,8 +231,13 @@ index.html                  Meta tags, Open Graph, JSON-LD structured data
 public/
   media/brand/
     logo-top-tier.svg       Header and footer brand logo (vector, transparent)
-  favicon.svg               Brand favicon
-  apple-touch-icon.png
+  favicon.ico               Favicon for older browsers (16/32/48)
+  favicon.svg               Vector favicon (blue car from the logo)
+  favicon-16x16.png
+  favicon-32x32.png
+  apple-touch-icon.png      iOS home-screen icon (180x180)
+  icon-192.png / icon-512.png  Android / PWA icons (site.webmanifest)
+  site.webmanifest
   og-image.jpg              Social share image (1200×630)
   robots.txt
   sitemap.xml
