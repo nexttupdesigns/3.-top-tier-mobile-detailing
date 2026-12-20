@@ -1,0 +1,84 @@
+import { useEffect, useState } from 'react';
+
+export interface GoogleReview {
+  author: string;
+  authorUrl: string | null;
+  rating: number;
+  relativeDate: string;
+  date: string | null;
+  text: string;
+  truncated: boolean;
+}
+
+export interface GoogleReviewsResponse {
+  configured: boolean;
+  place?: {
+    name: string;
+    rating: number | null;
+    total: number;
+    mapsUrl: string | null;
+    writeReviewUrl: string;
+  };
+  reviews?: GoogleReview[];
+}
+
+const ENDPOINT = '/api/google-reviews';
+const TIMEOUT_MS = 8000;
+
+// One request per page load, shared by the reviews section and the booking rating badge.
+let cache: GoogleReviewsResponse | null = null;
+let pending: Promise<GoogleReviewsResponse | null> | null = null;
+
+function fetchGoogleReviews(): Promise<GoogleReviewsResponse | null> {
+  if (cache) return Promise.resolve(cache);
+  if (pending) return pending;
+
+  pending = (async () => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const response = await fetch(ENDPOINT, { headers: { Accept: 'application/json' }, signal: controller.signal });
+      const type = response.headers.get('content-type') || '';
+      // On hosts without the API function the route returns HTML: stay hidden.
+      if (!response.ok || !type.includes('application/json')) return null;
+      const json = (await response.json()) as GoogleReviewsResponse;
+      if (json?.configured && json.place && Array.isArray(json.reviews) && json.reviews.length > 0) {
+        cache = json;
+        return json;
+      }
+      return null;
+    } catch {
+      // Reviews are optional. Stay hidden when the endpoint is not configured or offline.
+      return null;
+    } finally {
+      window.clearTimeout(timer);
+      pending = null;
+    }
+  })();
+
+  return pending;
+}
+
+/**
+ * Real Google reviews from /api/google-reviews (official Google Places API).
+ * Returns null until real data arrives, so nothing invented can ever be shown.
+ */
+export function useGoogleReviews(): GoogleReviewsResponse | null {
+  const [data, setData] = useState<GoogleReviewsResponse | null>(cache);
+
+  useEffect(() => {
+    if (cache) {
+      setData(cache);
+      return;
+    }
+    let active = true;
+    fetchGoogleReviews().then((json) => {
+      if (active && json) setData(json);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return data;
+}

@@ -1,2 +1,280 @@
-# 3.-top-tier-mobile-detailing
-Premium mobile automotive detailing website for Top Tier Mobile Detailing in Temecula, California.
+# Top Tier Mobile Detailing — Website
+
+Premium single-page website for **Top Tier Mobile Detailing**, a mobile automotive detailing business based in Temecula, California.
+
+Built with React 19, TypeScript and Vite. No runtime backend is required. The site is a static build that deploys directly to Vercel (or any static host).
+
+---
+
+## Quick start
+
+```bash
+npm install
+npm run dev       # local dev server on http://localhost:3000
+npm run build     # type-check + production build into dist/
+npm run preview   # preview the production build on http://localhost:3000
+```
+
+Requires Node.js 20.19+ (or 22.12+).
+
+---
+
+## What is on the page
+
+| Section | Anchor | Notes |
+| --- | --- | --- |
+| Header | — | Transparent over the hero, solid on scroll, full-screen mobile menu |
+| Cinematic hero | `#top` | Full-screen autoplaying, muted, looping foam-cannon video with poster fallback, animated film stills while loading or when autoplay is blocked, and automatic retry |
+| Trust / values | `#intro` | Four values |
+| Services | `#services` | Six services, mixed layouts, detail dialog with "Book This Service" |
+| Gallery | `#work` | Filterable grid, lightbox, before/after comparison slider |
+| Why Top Tier | `#why` | Five reasons + black supercar image |
+| Google Reviews | `#reviews` | **Only appears when real reviews are connected** (see below) |
+| About | `#about` | Company copy, easy to personalise |
+| Service area | `#service-area` | City list + schematic SVG map centred on Temecula |
+| Booking | `#booking` | Full inquiry form, validation, loading, success/error and demo mode |
+| Contact | `#contact` | Phone, email, Instagram and Facebook tiles (plus TikTok / Google / YouTube when confirmed URLs exist) |
+| Footer | — | Navigation, services, service area, contact, copyright |
+
+---
+
+## Editing your content
+
+Almost everything is in one file: **`src/data/site.ts`**.
+
+### 1. Contact details
+
+Fill in real details at the top of `src/data/site.ts`:
+
+```ts
+contact: {
+  phone: '+19515550100',          // used for the click-to-call link
+  phoneDisplay: '(951) 555-0100', // text shown on the page
+  email: 'hello@example.com',
+},
+```
+
+Any value left as `''` is shown as a clearly disabled **"Coming Soon"** state. Nothing is invented for you. As soon as a value is added, the button becomes a working link (click-to-call or mailto) in the Contact section and Footer.
+
+### 1b. Social profiles
+
+Social links live in `site.social.profiles` in `src/data/site.ts`:
+
+```ts
+social: {
+  pendingLabel: 'Social profiles coming soon',
+  profiles: [
+    { id: 'instagram', label: 'Instagram', url: '' },
+    { id: 'facebook', label: 'Facebook', url: '' },
+    { id: 'tiktok', label: 'TikTok', url: '' },
+    { id: 'google', label: 'Google Business Profile', url: '' },
+    { id: 'youtube', label: 'YouTube', url: '' },
+  ],
+}
+```
+
+- Add the **full profile URL** only after the owner confirms the exact, business-owned account. Leave `''` while it is unknown — nothing is guessed and no similarly named business is linked.
+- A confirmed profile shows as a clickable icon (new tab, `rel="noopener noreferrer"`) in the Footer and the mobile menu. Instagram and Facebook have Contact tiles; TikTok, Google Business Profile and YouTube appear as Contact tiles too once a URL is set.
+- The **Google Business Profile** URL does not need to be typed: when `GOOGLE_PLACE_ID` is configured (see Google Reviews below), the verified profile link from the Places API is used automatically.
+- **Structured data (`sameAs`)**: after the URLs are confirmed, add them to `site.social.profiles` and add the same URLs as `"sameAs": [ ... ]` inside the `AutomotiveBusiness` object in `index.html` (a reminder comment sits next to it). Never add unverified profiles.
+
+### 2. Pricing
+
+Each service has `priceFrom: null`. Leave it as `null` to show **"Pricing on request"**, or set a starting price such as `priceFrom: '$149'` and it will show **"From $149"** on the card and in the service dialog.
+
+### 3. Services
+
+Each entry in `site.services` has a name, short description, long description, "What's included" list, optional note, price placeholder, and image path + alt text. The layout assigns positions automatically: the first two services are large alternating rows, the third is the full-width feature, and the last three are tall cards.
+
+### 4. Gallery
+
+`site.work.items` holds the gallery images (`category`, `title`, `alt`, `image`, `size`). Categories are `foam`, `exterior`, `interior`, `paint`, `ceramic`, `wheels`. `size` can be `'wide'`, `'tall'` or `'normal'`.
+
+Replace the stock images with your own work:
+
+1. Put your images in `public/media/images/` (WebP or JPG, around 1600 px wide for landscape and 1200 px wide for portrait).
+2. Update the `image`, `alt`, `title` values in `site.work.items`.
+3. Update the before/after images in `site.work.comparison` (`before`, `after`) and keep the honest caption, or change it once they are real matched photos.
+4. When your own gallery is live, you can remove the `work.disclaimer` line and the footer credit "Photography: licensed stock imagery for illustration".
+
+Image dimensions used for layout: landscape 1600×1067 (3:2), portrait 1200×1500 (4:5), gallery wide/landscape items are cropped with `object-fit: cover`.
+
+### 4b. Brand logo
+
+The header and footer logo is `public/media/brand/logo-top-tier.svg`. It is a transparent vector recreation of the owner's logo on a compact horizontal layout: a blue sports sedan, the flowing "Top Tier" script and the blue "MOBILE DETAILING" subtitle. It has no phone number. The `Logo` component (`src/components/Logo.tsx`) displays it at 46 px high on desktop and 40 px on small screens; the width follows the artwork's 286:85 ratio.
+
+To swap in another version of the logo, replace the SVG with the same 286:85 viewBox (or update the `width` / `height` attributes in `Logo.tsx`).
+
+### 5. Service areas
+
+Edit `site.serviceArea.areas`. Each city has a name and `x` / `y` coordinates on a 600×520 map canvas, plus optional label offsets. If you add a city, place it on the canvas; if you only change names, leave coordinates alone.
+
+### 6. About section
+
+`site.about.paragraphs` holds the company copy. Add a personal note in `about.ownerNote` and it appears as a pull quote instead of the default brand line.
+
+### 7. Video
+
+Replace `public/media/video/hero-foam-cannon-1080.mp4`, `hero-foam-cannon-720.mp4`, `hero-poster.jpg` and `hero-still-1.webp` … `hero-still-4.webp` with your own footage (H.264 MP4, no audio, 8–15 s loop, 16:9). Keep the same file names and the site picks them up automatically. `hero.videoDesktop`, `hero.videoMobile`, `hero.poster` and `hero.stills` in `site.ts` point to these files.
+
+The current hero is a 12.12 s seamless-loop edit cut from licensed Pexels footage: a foam cannon covering a black luxury coupe and close-ups of foam on glossy paint. See [CREDITS.md](CREDITS.md) for the exact source clips and edits.
+
+**Playback behaviour (`Hero.tsx`):**
+
+- The video fades in only when it is really playing (the `playing` event). It is muted, looping, autoplaying and `playsinline`, and playback is attempted on `loadeddata`, `canplay`, when the tab becomes visible again and when the hero scrolls back into view.
+- If a browser refuses autoplay (`NotAllowedError`), the hero crossfades four film stills (`hero-still-*.webp`) with a slow push-in — so it still looks like a moving commercial without any click. The first tap, click, key press or scroll starts the real video automatically.
+- If the video fails to load or decode, the stills stay up and the source is reloaded up to three times with a short delay.
+- The video pauses when the hero is off screen and resumes when it returns.
+- With `prefers-reduced-motion: reduce`, no video and no stills are loaded: the poster is shown as a single static image.
+
+---
+
+## Booking form
+
+The form validates every field in the browser (required fields, phone, email, vehicle year, date not in the past), shows inline errors with `aria-invalid` / `aria-describedby`, focuses the first invalid field, shows a loading state, blocks double submissions, and offers a success/error/retry flow.
+
+### Demo mode vs. connected mode
+
+- **No endpoint set (default):** the form runs in **demo mode**. A blue notice tells visitors the form is not connected yet. After a valid submit, a confirmation panel states clearly that the request was **not sent**, shows what would have been sent, and offers "Start a New Request".
+- **Endpoint set:** the form sends a JSON `POST` to that URL and shows a real success message on `2xx`, or an error message with retry on failure.
+
+To connect a backend, create `.env` (or add the variable in Vercel → Project → Settings → Environment Variables):
+
+```bash
+VITE_BOOKING_ENDPOINT=https://formspree.io/f/your-form-id
+```
+
+See `.env.example`. Works with any endpoint that accepts JSON, such as Formspree, Basin, Getform, or your own API route. Payload fields:
+
+```json
+{
+  "fullName": "", "phone": "", "email": "",
+  "vehicleYear": "", "vehicleMake": "", "vehicleModel": "",
+  "service": "", "preferredDate": "", "preferredTime": "",
+  "location": "", "notes": "",
+  "source": "toptiermobiledetailing.com", "submittedAt": "ISO-8601"
+}
+```
+
+A hidden honeypot field is included for spam protection. No booking data is stored by this site itself. Rebuild/redeploy after changing the environment variable.
+
+---
+
+## Google Reviews
+
+The Google Reviews section shows **real reviews only**. It is driven by `/api/google-reviews`, a small Vercel serverless function in `api/google-reviews.js` that calls the official **Google Places API (New)**. No review, name, rating or count is written into this repository, and the section stays completely hidden until the API returns genuine data.
+
+### What the owner must provide
+
+1. **The Google Business Profile link (or Place ID)** of the verified Top Tier Mobile Detailing listing. There are look-alike listings in Temecula, so the Place ID must come from the owner's own profile.
+2. **A Google Maps Platform API key** with **Places API (New)** enabled and a billing account attached (Google's Places API is a paid service; Place Details with reviews uses the Enterprise + Atmosphere tier; Google's free monthly credit usually covers a small site). Restrict the key to Places API (New).
+
+### Setup
+
+1. Find the Place ID: [Google Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
+2. In Vercel → Project → **Settings → Environment Variables**, add for Production (and Preview if wanted):
+
+   ```bash
+   GOOGLE_MAPS_API_KEY=your-server-side-key
+   GOOGLE_PLACE_ID=ChIJ...
+   ```
+
+   Do not use the `VITE_` prefix for these. They are read only on the server and never reach the browser.
+3. Redeploy. The section appears between **Why Top Tier** and **About** as soon as the endpoint returns reviews.
+
+### How it works
+
+- `GET /api/google-reviews` → calls `https://places.googleapis.com/v1/places/{PLACE_ID}` with the field mask `displayName,rating,userRatingCount,googleMapsUri,reviews`.
+- The response contains the overall rating, total review count, up to **five** reviews (the Places API returns a maximum of five per place), each with the reviewer's public Google name, star rating, publish date, relative date and text trimmed to a short excerpt.
+- "Read All Google Reviews" links to the profile (`googleMapsUri`); "Leave Us a Review" opens Google's write-review form for the Place ID.
+- The same data also feeds a small Google rating badge beside the booking call to action (left column of the Booking section). The badge stays hidden until verified data loads; both places share one request through `src/hooks/useGoogleReviews.ts`.
+- Responses are cached for 12 hours at the edge (`s-maxage=43200`), within Google's 30-day caching limit.
+- If the variables are missing the endpoint answers `200 { configured: false }`; if Google fails it answers `502`. In both cases the website section stays hidden and nothing breaks.
+
+### Local development
+
+`npm run dev` and `npm run preview` serve the same function through a small Vite middleware (see `vite.config.ts`), so the endpoint behaves exactly as it does on Vercel. Without the two variables it answers `{ configured: false }` and the section stays hidden with no console errors. To test real reviews locally, put `GOOGLE_MAPS_API_KEY` and `GOOGLE_PLACE_ID` in `.env.local` (git-ignored) and restart the dev server.
+
+All section copy (eyebrow, heading, button labels) lives in `site.reviews` in `src/data/site.ts`.
+
+## SEO & domain
+
+Before going live on your final domain, replace `https://toptiermobiledetailing.com` with your real URL in:
+
+- `index.html` (canonical link, Open Graph `og:url` / `og:image`, Twitter image, JSON-LD `@id`, `url`, `image`, `logo`)
+- `public/robots.txt`
+- `public/sitemap.xml`
+- `site.siteUrl` in `src/data/site.ts`
+
+Included out of the box: unique title and meta description targeting mobile detailing in Temecula, Open Graph + Twitter cards, semantic headings, descriptive alt text and image filenames, `AutomotiveBusiness` JSON-LD with Temecula address locality, service catalog and `areaServed` cities, `robots.txt`, `sitemap.xml`, favicon and Apple touch icon. **No phone number or street address is included in the structured data** — add them only when they are real.
+
+---
+
+## Deploying to Vercel
+
+1. Push the repository to GitHub.
+2. In Vercel: **Add New → Project → Import** the repository.
+3. Vercel detects Vite automatically. Build command `npm run build`, output directory `dist`.
+4. Optional: add `VITE_BOOKING_ENDPOINT` under **Settings → Environment Variables** (Production).
+5. Deploy, then point your domain at the project and update the URLs listed in the SEO section.
+
+No `vercel.json` is needed because the site is a static single page with hash links only.
+
+---
+
+## Project structure
+
+```
+index.html                  Meta tags, Open Graph, JSON-LD structured data
+public/
+  media/brand/
+    logo-top-tier.svg       Header and footer brand logo (vector, transparent)
+  favicon.svg               Brand favicon
+  apple-touch-icon.png
+  og-image.jpg              Social share image (1200×630)
+  robots.txt
+  sitemap.xml
+  media/
+    video/                  Hero video (1080 / 720), poster
+    images/                 Optimised WebP photography
+src/
+  data/site.ts              All editable content (contact, services, gallery, copy)
+  styles/global.css         Design tokens, layout, components, responsive rules
+  components/
+    Header.tsx              Fixed header, scroll state, mobile menu
+    Hero.tsx                Full-screen video hero + poster fallback + reduced-motion handling
+    Intro.tsx               Trust section + four values
+    Services.tsx            Mixed service layouts + service detail dialog
+    Gallery.tsx             Filterable grid + lightbox
+    BeforeAfter.tsx         Accessible comparison slider
+    WhyChoose.tsx / About.tsx / ServiceArea.tsx (with SVG map)
+    GoogleReviews.tsx       Renders real Google reviews from /api/google-reviews (hidden until configured)
+    GoogleRatingBadge.tsx   Small Google rating badge beside the booking CTA (hidden until configured)
+    GoogleBrand.tsx         Google "G" mark and accessible star row
+    SocialLinks.tsx         Confirmed social profile icons (Footer, mobile menu) + shared profile hook
+    Booking.tsx             Form validation + demo/connected submit
+    Contact.tsx / Footer.tsx
+    Logo.tsx               Brand logo lockup (SVG asset in public/media/brand/)
+  hooks/
+    useModal.ts             Scroll lock, Escape, focus trap + restore for dialogs
+    useGoogleReviews.ts     One shared, cached request to /api/google-reviews
+    useBodyScrollLock.ts
+    useEscapeKey.ts
+  App.tsx / main.tsx
+api/
+  google-reviews.js         Vercel serverless function: Google Places API (New) proxy for reviews
+CREDITS.md                  Asset sources, licenses and edits
+```
+
+---
+
+## Motion & accessibility
+
+- Scroll reveals use `IntersectionObserver` and run once.
+- `prefers-reduced-motion: reduce` disables the hero video (the poster shows instead), scroll reveals, smooth scrolling and other transitions.
+- Service dialog, lightbox and mobile menu lock page scroll, trap focus, close on Escape and restore focus.
+- Skip link, landmark elements, labelled controls, `aria-expanded` / `aria-pressed` / `aria-invalid`, visible focus outlines, touch targets of at least 44 px.
+
+## Assets & licensing
+
+See [CREDITS.md](CREDITS.md) for every photo, video, font and their licenses. All stock imagery is illustrative and is labelled as such in the gallery; the before/after comparison is a stock illustration, not a customer vehicle.
