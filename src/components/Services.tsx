@@ -3,6 +3,7 @@ import { site, type Service } from '../data/site';
 import { Reveal } from './Reveal';
 import { ArrowRight, Check, Close, Info } from './Icons';
 import { useModal } from '../hooks/useModal';
+import { imageSrcSet } from '../lib/images';
 
 interface ServicesProps {
   onBook: (serviceName: string) => void;
@@ -150,6 +151,8 @@ export function Services({ onBook }: ServicesProps) {
             <Reveal className="service-row__media">
               <img
                 src={service.image}
+                srcSet={imageSrcSet(service.image, [640, 960, 1280])}
+                sizes="(max-width: 960px) calc(100vw - 40px), 700px"
                 alt={service.imageAlt}
                 width={1600}
                 height={1067}
@@ -197,6 +200,8 @@ export function Services({ onBook }: ServicesProps) {
           <img
             className="service-feature__bg"
             src={feature.image}
+            srcSet={imageSrcSet(feature.image, [640, 960, 1280])}
+            sizes="(max-width: 1320px) 100vw, 1320px"
             alt={feature.imageAlt}
             width={2000}
             height={1125}
@@ -245,6 +250,8 @@ export function Services({ onBook }: ServicesProps) {
               <div className="service-card__media">
                 <img
                   src={service.image}
+                  srcSet={imageSrcSet(service.image, [480, 800])}
+                  sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 960px) 45vw, 420px"
                   alt={service.imageAlt}
                   width={1200}
                   height={1500}

@@ -7,6 +7,8 @@ This site uses two kinds of photography:
 
 The old stock gallery images, the stock before/after comparison and the old stock About photo were removed when the real business photos were added.
 
+**Responsive variants:** the photos in `public/media/images/` also have smaller WebP copies generated from the same original files (PIL, quality 80, no crop or content changes): `-480` and `-960` for gallery photos, `-640`/`-960`/`-1280` for service rows and the About/Why Top Tier photos, and `-480`/`-800` for service cards. They are offered through `srcset`/`sizes` so phones and laptops download lighter files; the original WebP stays as `src` and as the lightbox image. No new stock or generated imagery was added.
+
 ---
 
 ## Business-supplied photos

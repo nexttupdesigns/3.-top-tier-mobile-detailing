@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { site } from '../data/site';
+import { resolveHref, type SitePage } from '../lib/navigation';
 import { Logo } from './Logo';
 import { ArrowRight, Phone } from './Icons';
 import { SocialLinks } from './SocialLinks';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 
-export function Header() {
+interface HeaderProps {
+  /** The home page uses in-page hash links; the Reviews page sends them back to the home page. */
+  page?: SitePage;
+}
+
+export function Header({ page = 'home' }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -32,6 +38,9 @@ export function Header() {
   const closeMenu = () => setOpen(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
+
+  const homeHref = page === 'home' ? '#top' : '/';
+  const bookHref = resolveHref('#booking', page);
 
   // Mobile menu: move focus into the menu on open, keep Tab inside the menu and the toggle,
   // and restore focus when the menu closes.
@@ -77,21 +86,28 @@ export function Header() {
 
   return (
     <>
-    <header className={`site-header${scrolled || open ? ' is-solid' : ''}`}>
+    <header className={`site-header${scrolled || open || page === 'reviews' ? ' is-solid' : ''}`}>
       <div className="container site-header__inner">
-        <a className="site-header__brand" href="#top" aria-label="Top Tier Mobile Detailing — back to top" onClick={closeMenu}>
+        <a className="site-header__brand" href={homeHref} aria-label="Top Tier Mobile Detailing — back to top" onClick={closeMenu}>
           <Logo />
         </a>
 
         <nav className="site-nav" aria-label="Primary">
           <ul className="site-nav__list">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <a className="site-nav__link" href={item.href}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {site.nav.map((item) => {
+              const current = page === 'reviews' && item.href === '/reviews/';
+              return (
+                <li key={item.href}>
+                  <a
+                    className="site-nav__link"
+                    href={resolveHref(item.href, page)}
+                    aria-current={current ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -109,7 +125,7 @@ export function Header() {
               <span className="site-header__phone-text">{site.contact.phoneDisplay || site.contact.phone}</span>
             </a>
           ) : null}
-          <a className="btn btn--primary btn--sm site-header__cta" href="#booking">
+          <a className="btn btn--primary btn--sm site-header__cta" href={bookHref}>
             Book Your Detail
             <ArrowRight className="btn__icon" />
           </a>
@@ -133,18 +149,26 @@ export function Header() {
       <div id="mobile-menu" ref={menuRef} className={`mobile-menu${open ? ' is-open' : ''}`} inert={!open}>
         <nav className="mobile-menu__nav container" aria-label="Mobile">
           <ul className="mobile-menu__list">
-            {site.nav.map((item, i) => (
-                              <li key={item.href} style={{ '--i': i } as CSSProperties}>
-                <a className="mobile-menu__link" href={item.href} onClick={closeMenu}>
-                  <span className="mobile-menu__index">{String(i + 1).padStart(2, '0')}</span>
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {site.nav.map((item, i) => {
+              const current = page === 'reviews' && item.href === '/reviews/';
+              return (
+                <li key={item.href} style={{ '--i': i } as CSSProperties}>
+                  <a
+                    className="mobile-menu__link"
+                    href={resolveHref(item.href, page)}
+                    aria-current={current ? 'page' : undefined}
+                    onClick={closeMenu}
+                  >
+                    <span className="mobile-menu__index">{String(i + 1).padStart(2, '0')}</span>
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mobile-menu__footer" style={{ '--i': site.nav.length } as CSSProperties}>
-            <a className="btn btn--primary btn--lg" href="#booking" onClick={closeMenu}>
+            <a className="btn btn--primary btn--lg" href={bookHref} onClick={closeMenu}>
               Book Your Detail
               <ArrowRight className="btn__icon" />
             </a>

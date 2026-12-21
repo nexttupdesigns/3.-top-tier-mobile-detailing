@@ -1,6 +1,6 @@
 # Top Tier Mobile Detailing — Website
 
-Premium single-page website for **Top Tier Mobile Detailing**, a mobile automotive detailing business based in Temecula, California.
+Premium multi-page website for **Top Tier Mobile Detailing**, a mobile automotive detailing business based in Temecula, California. It has the main home page (`/`) and a dedicated Google Reviews page (`/reviews/`).
 
 Built with React 19, TypeScript and Vite. No runtime backend is required. The site is a static build that deploys directly to Vercel (or any static host).
 
@@ -29,12 +29,13 @@ Requires Node.js 20.19+ (or 22.12+).
 | Services | `#services` | Six services, mixed layouts, detail dialog with "Book This Service" |
 | Gallery | `#work` | Portfolio masonry of business-supplied photos, category filters (All / Exterior / Interior / Details), lightbox |
 | Why Top Tier | `#why` | Five reasons + black supercar image |
-| Google Reviews | `#reviews` | **Genuine Google reviews (up to 5) with rating, count and Google Maps links when the Places API is configured; otherwise an honest "coming soon" state with live Google listing and write-review links** (see below) |
+| Google Reviews | `#reviews` | **Genuine Google reviews (up to 5) with rating, count and Google Maps links when the Places API is configured; otherwise an honest "coming soon" state with live Google listing and write-review links.** Links to the dedicated Reviews page (see below) |
+| Reviews page | `/reviews/` | Dedicated Google Reviews browser linked from the header, mobile menu and footer: full review feed (up to 5 from the Places API), rating summary, star filter, Google listing and write-review buttons, and an honest coming-soon state when the API is not configured |
 | About | `#about` | Company copy + business photo of the on-site mobile setup |
-| Service area | `#service-area` | City list + schematic SVG map centred on Temecula |
+| Service area | `#service-area` | City list (Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake, Perris) + schematic SVG map centred on Temecula |
 | Booking | `#booking` | Full inquiry form, validation, loading, success/error and demo mode |
 | Contact | `#contact` | Call/text tile with the verified phone, Instagram tile, email (coming soon) and Facebook (coming soon) |
-| Footer | — | Navigation, services, service area, contact, copyright |
+| Footer | — | Navigation, services, service area, contact, copyright, and the small centered credit "Website by Next Up Designs" (plain text, no link; no official Next Up Designs URL exists in the project) |
 
 ---
 
@@ -97,6 +98,8 @@ The gallery currently contains ten real business photos supplied by the owner, s
 3. Keep the item order balanced: the multi-column layout fills columns in order, and the current order balances column heights at 3 columns (desktop) and 2 columns (tablet / phone).
 4. `work.disclaimer` states that the gallery photos were supplied by Top Tier Mobile Detailing. The Footer credit says "Photography: business photos and licensed stock imagery for illustration" because the service and "Why Top Tier" sections still use licensed stock images (see CREDITS.md).
 
+**Responsive sizes:** every gallery photo also has `-480.webp` and `-960.webp` variants in `public/media/images/` (same image, resized to 480 px / 960 px wide, quality 80). `Gallery.tsx` offers them with `srcSet` + `sizes` through `imageSrcSet()` in `src/lib/images.ts`; the original file stays as `src` and the lightbox opens the full-size original. If you add a photo, generate the matching `-480` and `-960` WebP files with the same base name (or change the `variants` map in `src/lib/images.ts`). The Services, About and Why Top Tier images use the same helper with their own widths (480/640/800/960/1280 px, listed in `src/lib/images.ts`). Without the variants the browser falls back to the original `src`.
+
 ### 4b. Brand logo
 
 The header and footer logo is `public/media/brand/logo-top-tier.svg`. It is a transparent vector recreation of the owner's logo on a compact horizontal layout: a blue sports sedan, the flowing "Top Tier" script and the blue "MOBILE DETAILING" subtitle. It has no phone number. The `Logo` component (`src/components/Logo.tsx`) displays it at 46 px high on desktop and 40 px on small screens; the width follows the artwork's 286:85 ratio.
@@ -107,7 +110,7 @@ The browser favicons and home-screen icons are made from the car in the same log
 
 ### 5. Service areas
 
-Edit `site.serviceArea.areas`. Each city has a name and `x` / `y` coordinates on a 600×520 map canvas, plus optional label offsets. If you add a city, place it on the canvas; if you only change names, leave coordinates alone.
+Edit `site.serviceArea.areas`. Each city has a name and `x` / `y` coordinates on a 600×520 map canvas, plus optional label offsets. Current list: Temecula (home base), Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake and Perris. If you add a city, place it on the canvas; if you only change names, leave coordinates alone. The same city list is used in the section copy, the Footer, the Reviews page copy and the `areaServed` list in the JSON-LD in `index.html`.
 
 ### 6. About section
 
@@ -172,6 +175,18 @@ Verified business listing supplied by the owner:
 
 These values also live in `site.google` in `src/data/site.ts`. Keep `api/google-reviews.js` in sync if the listing ever changes.
 
+### Dedicated Reviews page (`/reviews/`)
+
+The header, mobile menu and footer link to `/reviews/`, a separate static page (`reviews/index.html` + `src/reviews-main.tsx` + `src/components/ReviewsPage.tsx`) built with the same design system. It is a real page URL for search engines and social sharing, with its own title, description, canonical URL and JSON-LD.
+
+- **When the API returns real data:** the hero shows the Google rating summary; the review browser has a sticky sidebar (Google profile card with listing name, rating, review count, **Read All Reviews**, **Leave a Google Review** and the "Reviews from Google Maps" attribution) and a single-column feed of the loaded reviews. Each card shows the reviewer's avatar or initial, name, star rating, full text, date, "Translated by Google" when applicable and a **Posted on Google** link. Star filter chips (All / 5 stars / 4 stars …) are built only from the reviews that are actually loaded, and the page says so. Below the feed is a note that the Places API returns up to 5 reviews and a link to every review on Google. Calls to action lead to `/booking`, the phone number and the services.
+- **When credentials are missing or Google is unavailable:** the hero shows a "Google reviews coming soon" panel and the browser shows an honest notice with links to the Google listing and the write-review form. It shows no stars, no rating, no count and no sample reviews.
+- **Shared card:** `src/components/ReviewCard.tsx` renders each review for both the home section and the `/reviews/` feed, so attribution, translation labels, dates and links stay consistent. `src/lib/navigation.ts` resolves the hash links (`/#services`, etc.) so they work from the Reviews page too.
+
+### Third-party widget providers
+
+Third-party Google review widgets were investigated (Elfsight, Trustindex, Featurable, EmbedSocial, SociableKIT, Taggbox, GR Widget, GetWidget). None is connected: each needs an account, paid plans are usually needed for more than 5–15 reviews, and none was verified against this listing. See [docs/google-reviews-providers.md](docs/google-reviews-providers.md) for the pricing/limits table, the data-source and Google-terms concerns, and a checklist to verify a provider before selecting it.
+
 ### What the section shows
 
 - **When the API returns real data:** the current Google rating, total review count, and up to **five** genuine reviews. Each card shows the reviewer's Google avatar (initials fallback), name linked to their Google profile, star rating, full untruncated review text, publication date where available, a "Translated by Google" label when Google returns a translation, and a **Posted on Google** link to the original review (`googleMapsUri`). Buttons: **Read All Reviews** (opens the Google Maps listing) and **Leave a Google Review** (opens Google's official write-review form for this Place ID). Google branding, "Reviews from Google Maps" attribution, the place name and a note that reviews appear in Google's order are shown.
@@ -191,7 +206,7 @@ The code is complete. Live reviews need **one** server-side credential:
    ```
 
    `GOOGLE_PLACE_ID` is optional: `api/google-reviews.js` already defaults to this verified Place ID. Never use the `VITE_` prefix, so the key never reaches the browser.
-4. Redeploy. The coming-soon state is replaced automatically as soon as the endpoint returns genuine reviews.
+4. Redeploy. Both the home section and the `/reviews/` page switch from the coming-soon state to genuine reviews automatically as soon as the endpoint returns them.
 
 ### How it works
 
@@ -222,11 +237,16 @@ All section copy (eyebrow, heading, button labels, fallback text, ordering note)
 The site is currently published on the temporary Vercel URL `https://top-tiermobile-detailing.vercel.app`. When the owner's real domain is ready, replace that URL in:
 
 - `index.html` (canonical link, Open Graph `og:url` / `og:image`, Twitter image, JSON-LD `@id`, `url`, `image`, `logo`)
+- `reviews/index.html` (canonical link, Open Graph `og:url`, JSON-LD `@id` / `url` / `isPartOf`)
 - `public/robots.txt`
 - `public/sitemap.xml`
 - `site.siteUrl` in `src/data/site.ts`
 
-Included out of the box: unique title and meta description targeting mobile detailing in Temecula, Open Graph + Twitter cards, semantic headings, descriptive alt text and image filenames, `AutomotiveBusiness` JSON-LD with Temecula address locality, service catalog, `areaServed` cities, the verified `telephone` (`+1-951-823-3207`), `sameAs` with the confirmed Instagram profile and the verified Google Maps listing, plus `hasMap`, `robots.txt`, `sitemap.xml`, a full favicon set (ICO, SVG, 16/32 PNG), Apple touch icon and a web app manifest for home-screen icons. **No street address is included in the structured data** (mobile service only), and no email or unconfirmed social profile is listed.
+What each page includes:
+
+- **Home (`/`):** title `Mobile Detailing Temecula, CA | Top Tier Mobile Detailing`; meta description naming Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake and Perris; canonical URL; Open Graph + Twitter cards; `AutomotiveBusiness` JSON-LD (Temecula locality, service catalog, 7 `areaServed` cities, verified `telephone` `+1-951-823-3207`, `sameAs` with the confirmed Instagram profile and the verified Google Maps listing, `hasMap`, no `aggregateRating` and no street address) plus a `WebSite` JSON-LD block linked to the business.
+- **Reviews (`/reviews/`):** its own title (`Google Reviews | Top Tier Mobile Detailing, Temecula CA`), its own meta description, canonical URL, Open Graph + Twitter cards, and `CollectionPage` + `BreadcrumbList` JSON-LD that describes only the page. No rating or review count is added to structured data.
+- **Site-wide:** `robots.txt` (allows all pages), `sitemap.xml` with `/` and `/reviews/`, semantic heading hierarchy, descriptive alt text and image filenames, a full favicon set (ICO, SVG, 16/32 PNG), Apple touch icon and a web app manifest. **No street address is included in the structured data** (mobile service only), and no email or unconfirmed social profile is listed.
 
 ---
 
@@ -236,16 +256,18 @@ Included out of the box: unique title and meta description targeting mobile deta
 2. In Vercel: **Add New → Project → Import** the repository.
 3. Vercel detects Vite automatically. Build command `npm run build`, output directory `dist`.
 4. Optional: add `VITE_BOOKING_ENDPOINT` under **Settings → Environment Variables** (Production).
-5. Deploy, then point your domain at the project and update the URLs listed in the SEO section.
+5. Optional, for live Google reviews: add `GOOGLE_MAPS_API_KEY` (and optionally `GOOGLE_PLACE_ID`) under **Settings → Environment Variables** (Production). Never use the `VITE_` prefix for these.
+6. Deploy, then point your domain at the project and update the URLs listed in the SEO section.
 
-No `vercel.json` is needed because the site is a static single page with hash links only.
+No `vercel.json` is needed: the build is a static multi-page site (`dist/index.html` and `dist/reviews/index.html`), Vercel serves `/reviews/` from the folder's `index.html`, and the function in `api/` is picked up automatically.
 
 ---
 
 ## Project structure
 
 ```
-index.html                  Meta tags, Open Graph, JSON-LD structured data
+index.html                  Home page meta tags, Open Graph, JSON-LD structured data
+reviews/index.html          Reviews page HTML entry: unique meta tags, canonical, JSON-LD
 public/
   media/brand/
     logo-top-tier.svg       Header and footer brand logo (vector, transparent)
@@ -258,13 +280,17 @@ public/
   site.webmanifest
   og-image.jpg              Social share image (1200×630)
   robots.txt
-  sitemap.xml
+  sitemap.xml                Lists / and /reviews/
+  terms.html / privacy.html  Terms and privacy pages (static, with footer credit)
   media/
     video/                  Hero video (1080 / 720), poster
-    images/                 Optimised WebP photography
+    images/                 Optimised WebP photography + responsive -480/-640/-800/-960/-1280 variants
 src/
-  data/site.ts              All editable content (contact, services, gallery, copy)
+  data/site.ts              All editable content (contact, services, gallery, areas, reviews copy, credit)
   styles/global.css         Design tokens, layout, components, responsive rules
+  lib/
+    navigation.ts           Resolves hash links on the home page and prefixes them on /reviews/
+    images.ts               srcSet/sizes helper for the responsive WebP variants
   components/
     Header.tsx              Fixed header, scroll state, mobile menu
     Hero.tsx                Full-screen video hero + poster fallback + reduced-motion handling
@@ -272,7 +298,9 @@ src/
     Services.tsx            Mixed service layouts + service detail dialog
     Gallery.tsx             Portfolio masonry + category filters + lightbox
     WhyChoose.tsx / About.tsx / ServiceArea.tsx (with SVG map)
-    GoogleReviews.tsx       Real Google reviews from /api/google-reviews, or an honest coming-soon state with a reserved Google listing link area until configured
+    GoogleReviews.tsx       Home reviews section: real Google reviews from /api/google-reviews, or an honest coming-soon state; links to /reviews/
+    ReviewsPage.tsx         Dedicated /reviews/ page: hero, rating summary, review browser with filters, fallback state, closing CTA
+    ReviewCard.tsx          Shared review card used by the home section (grid) and the Reviews page (feed)
     GoogleRatingBadge.tsx   Small Google rating badge beside the booking CTA (hidden until configured)
     GoogleBrand.tsx         Google "G" mark and accessible star row
     SocialLinks.tsx         Confirmed social profile icons (header, mobile menu, Footer) + shared profile hook
@@ -284,9 +312,12 @@ src/
     useGoogleReviews.ts     One shared, cached request to /api/google-reviews
     useBodyScrollLock.ts
     useEscapeKey.ts
-  App.tsx / main.tsx
+  App.tsx / main.tsx        Home page entry
+  reviews-main.tsx          Reviews page entry
 api/
   google-reviews.js         Vercel serverless function: Google Places API (New) proxy for reviews
+docs/
+  google-reviews-providers.md  Third-party review widget research (pricing, limits, setup, sources)
 CREDITS.md                  Asset sources, licenses and edits
 ```
 

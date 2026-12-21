@@ -11,7 +11,7 @@ function AreaMap() {
       className="area-map"
       viewBox="0 0 600 520"
       role="img"
-      aria-label="Stylised service area map centred on Temecula, California, showing Murrieta, Menifee, Wildomar and Lake Elsinore."
+      aria-label="Stylised service area map centred on Temecula, California, showing Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake and Perris."
     >
       <defs>
         <pattern id="area-grid" width="50" height="50" patternUnits="userSpaceOnUse">

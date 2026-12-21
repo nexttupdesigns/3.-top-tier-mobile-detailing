@@ -1,4 +1,5 @@
 import { site } from '../data/site';
+import { imageSrcSet } from '../lib/images';
 import { Reveal } from './Reveal';
 import { ArrowRight, Check, MapPin } from './Icons';
 
@@ -11,7 +12,16 @@ export function About() {
         <div className="about__grid">
           <Reveal className="about__media">
             <div className="about__frame">
-              <img src={about.image} alt={about.imageAlt} width={1600} height={1200} loading="lazy" decoding="async" />
+              <img
+                src={about.image}
+                srcSet={imageSrcSet(about.image, [640, 960])}
+                sizes="(max-width: 960px) calc(100vw - 40px), 640px"
+                alt={about.imageAlt}
+                width={1600}
+                height={1200}
+                loading="lazy"
+                decoding="async"
+              />
               <span className="about__tag">
                 <MapPin className="about__tag-icon" />
                 {about.tag}

@@ -1,11 +1,18 @@
 import { site } from '../data/site';
+import { resolveHref, type SitePage } from '../lib/navigation';
 import { Logo } from './Logo';
 import { SocialLinks } from './SocialLinks';
 import { Mail, MapPin, Phone } from './Icons';
 
-export function Footer() {
+interface FooterProps {
+  /** Keeps home-page links working from the Reviews page. */
+  page?: SitePage;
+}
+
+export function Footer({ page = 'home' }: FooterProps) {
   const year = new Date().getFullYear();
   const { contact } = site;
+  const homeHref = page === 'home' ? '#top' : '/';
 
   return (
     <footer className="site-footer" aria-labelledby="footer-heading">
@@ -16,7 +23,7 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <a href="#top" aria-label="Top Tier Mobile Detailing — back to top">
+            <a href={homeHref} aria-label="Top Tier Mobile Detailing — back to top">
               <Logo />
             </a>
             <p className="site-footer__description">{site.footer.description}</p>
@@ -29,11 +36,11 @@ export function Footer() {
             <ul>
               {site.nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href}>{item.label}</a>
+                  <a href={resolveHref(item.href, page)}>{item.label}</a>
                 </li>
               ))}
               <li>
-                <a href="#booking">Book Your Detail</a>
+                <a href={resolveHref('#booking', page)}>Book Your Detail</a>
               </li>
             </ul>
           </nav>
@@ -43,7 +50,7 @@ export function Footer() {
             <ul>
               {site.services.map((service) => (
                 <li key={service.id}>
-                  <a href="#services">{service.name}</a>
+                  <a href={resolveHref('#services', page)}>{service.name}</a>
                 </li>
               ))}
             </ul>
@@ -99,6 +106,8 @@ export function Footer() {
             Photography: business photos and licensed stock imagery for illustration
           </p>
         </div>
+
+        <p className="site-footer__credit">{site.footer.credit}</p>
       </div>
     </footer>
   );

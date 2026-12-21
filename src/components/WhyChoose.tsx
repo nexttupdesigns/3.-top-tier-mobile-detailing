@@ -1,4 +1,5 @@
 import { site } from '../data/site';
+import { imageSrcSet } from '../lib/images';
 import { Reveal } from './Reveal';
 import { ArrowRight, Award, Car, Clock, Shield, Sparkle } from './Icons';
 
@@ -51,7 +52,16 @@ export function WhyChoose() {
           </div>
 
           <Reveal className="why__media" delay={140}>
-            <img src={why.image} alt={why.imageAlt} width={1400} height={1050} loading="lazy" decoding="async" />
+            <img
+              src={why.image}
+              srcSet={imageSrcSet(why.image, [640, 960])}
+              sizes="(max-width: 960px) calc(100vw - 40px), 640px"
+              alt={why.imageAlt}
+              width={1400}
+              height={1050}
+              loading="lazy"
+              decoding="async"
+            />
             <div className="why__badge">
               <span className="why__badge-mark" aria-hidden="true" />
               <span className="why__badge-text">

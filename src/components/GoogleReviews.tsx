@@ -1,20 +1,11 @@
 import { site } from '../data/site';
-import { useGoogleReviews, type GoogleReview } from '../hooks/useGoogleReviews';
+import { useGoogleReviews } from '../hooks/useGoogleReviews';
 import { GoogleMark, Stars } from './GoogleBrand';
+import { ReviewCard } from './ReviewCard';
 import { Reveal } from './Reveal';
 import { ArrowRight, ArrowUpRight, Check } from './Icons';
 
 const MAX_VISIBLE_REVIEWS = 5;
-
-function formatReviewDate(review: GoogleReview): string {
-  if (review.date) {
-    const parsed = new Date(review.date);
-    if (!Number.isNaN(parsed.getTime())) {
-      return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    }
-  }
-  return review.relativeDate;
-}
 
 /**
  * Genuine Google reviews, loaded from /api/google-reviews (official Google Places API (New)).
@@ -83,74 +74,14 @@ export function GoogleReviews() {
             </Reveal>
 
             <ul className="reviews__grid">
-              {visible.map((review, i) => {
-                const dateLabel = formatReviewDate(review);
-                const authorHref = review.authorUrl || review.reviewUrl || listingUrl;
-                const initial = review.author.trim().charAt(0).toUpperCase() || 'G';
-                return (
-                  <Reveal as="li" key={`${review.author}-${review.date ?? i}`} className="review-card" delay={i * 80}>
-                    <div className="review-card__top">
-                      <a
-                        className="review-card__avatar"
-                        href={authorHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${review.author} on Google (opens in a new tab)`}
-                      >
-                        {review.photoUrl ? (
-                          <img
-                            src={review.photoUrl}
-                            alt=""
-                            decoding="async"
-                            referrerPolicy="no-referrer"
-                            onError={(event) => {
-                              event.currentTarget.style.display = 'none';
-                            }}
-                          />
-                        ) : null}
-                        <span aria-hidden="true">{initial}</span>
-                      </a>
-                      <span className="review-card__who">
-                        <a
-                          className="review-card__author"
-                          href={authorHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {review.author}
-                        </a>
-                        {dateLabel ? (
-                          review.date ? (
-                            <time className="review-card__date" dateTime={review.date}>
-                              {dateLabel}
-                            </time>
-                          ) : (
-                            <span className="review-card__date">{dateLabel}</span>
-                          )
-                        ) : null}
-                        {review.translated ? <span className="review-card__translated">Translated by Google</span> : null}
-                      </span>
-                      <GoogleMark className="review-card__g" />
-                    </div>
-                    <Stars rating={review.rating} className="review-card__stars" />
-                    {review.text ? (
-                      <blockquote className="review-card__text">
-                        <p>{review.text}</p>
-                      </blockquote>
-                    ) : null}
-                    <a
-                      className="review-card__source"
-                      href={review.reviewUrl || listingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${copy.postedOn} — ${review.author} (opens in a new tab)`}
-                    >
-                      {copy.postedOn}
-                      <ArrowUpRight className="review-card__source-icon" />
-                    </a>
-                  </Reveal>
-                );
-              })}
+              {visible.map((review, i) => (
+                <ReviewCard
+                  key={`${review.author}-${review.date ?? i}`}
+                  review={review}
+                  listingUrl={listingUrl}
+                  index={i}
+                />
+              ))}
             </ul>
 
             <p className="reviews__note">
@@ -159,6 +90,13 @@ export function GoogleReviews() {
                 {copy.attribution}
                 {place.name ? ` · ${place.name}` : ''}. {copy.orderNote}
               </span>
+            </p>
+
+            <p className="reviews__more">
+              <a className="reviews__link-secondary" href="/reviews/">
+                {copy.pageLink}
+                <ArrowRight className="reviews__link-secondary-icon" />
+              </a>
             </p>
           </>
         ) : (
@@ -222,6 +160,10 @@ export function GoogleReviews() {
                   <ArrowRight className="reviews__link-secondary-icon" />
                 </a>
               ) : null}
+              <a className="reviews__link-secondary" href="/reviews/">
+                {copy.empty.pageLabel}
+                <ArrowRight className="reviews__link-secondary-icon" />
+              </a>
               <p className="reviews__link-hint">{copy.empty.linkHint}</p>
             </aside>
           </Reveal>

@@ -73,6 +73,9 @@ function googleReviewsApi(): Plugin {
   };
 }
 
+// Two static HTML entries: the home site (/) and the dedicated Google Reviews page (/reviews/).
+// Both paths are resolved from the project root by Vite.
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), googleReviewsApi()],
@@ -91,5 +94,11 @@ export default defineConfig({
   build: {
     target: 'es2022',
     cssCodeSplit: true,
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        reviews: 'reviews/index.html',
+      },
+    },
   },
 });

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { site, type GalleryItem } from '../data/site';
 import { Reveal } from './Reveal';
 import { useModal } from '../hooks/useModal';
+import { imageSrcSet } from '../lib/images';
 import { ChevronLeft, ChevronRight, Close, Expand } from './Icons';
 
 const categoryLabels: Record<GalleryItem['category'], string> = {
@@ -146,6 +147,8 @@ export function Gallery() {
                 <img
                   className="gallery__img"
                   src={item.image}
+                  srcSet={imageSrcSet(item.image, [480, 960])}
+                  sizes="(max-width: 960px) 48vw, 440px"
                   alt={item.alt}
                   width={item.width}
                   height={item.height}

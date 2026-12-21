@@ -82,6 +82,8 @@ export const site = {
    * ------------------------------------------------------------------- */
   google: {
     placeId: 'ChIJH8J78Fqwb60RLlrnLu8R71Q',
+    /** Listing name supplied by the owner; replaced by the live Places API name when available. */
+    listingName: 'Top Tier Mobile Detail',
     listingUrl: 'https://maps.app.goo.gl/k3QCmxmWUvHZunGaA',
     writeReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJH8J78Fqwb60RLlrnLu8R71Q',
   },
@@ -110,6 +112,7 @@ export const site = {
     { label: 'Home', href: '#top' },
     { label: 'Services', href: '#services' },
     { label: 'Our Work', href: '#work' },
+    { label: 'Reviews', href: '/reviews/' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -333,7 +336,7 @@ export const site = {
     titleLineOne: 'Detailing Services',
     titleLineTwo: 'Built Around You.',
     intro:
-      'Six focused services, one standard of care. Every appointment is planned around your vehicle, its condition and what you want from it — at your location.',
+      'Six focused services, one standard of care. Every appointment is planned around your vehicle, its condition and what you want from it — at your home or workplace in Temecula, Murrieta, Menifee and nearby communities.',
     hintLead: 'Select',
     hint: 'Learn More on any service to see exactly what is included.',
   },
@@ -491,7 +494,7 @@ export const site = {
     titleLineOne: 'Every Panel.',
     titleLineTwo: 'Every Detail.',
     paragraphs: [
-      'Top Tier Mobile Detailing is a local, mobile detailing business based in Temecula, serving nearby communities across Southwest Riverside County. We come to your home, your workplace, or wherever your vehicle is parked.',
+      'Top Tier Mobile Detailing is a local, mobile detailing business based in Temecula, serving Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake, Perris and nearby communities across Southwest Riverside County. We come to your home, your workplace, or wherever your vehicle is parked.',
       'We work methodically: wheels first, then the paint, glass, trim and every reachable corner of the cabin. Every surface gets a product chosen for it. The goal is simple — a vehicle that looks properly cared for and feels good to get into.',
       'Because we bring the equipment and products to you, a proper detail fits around your day. Tell us what you drive and what is bothering you, and we will recommend the service that makes the most sense.',
     ],
@@ -515,15 +518,17 @@ export const site = {
     titleLineOne: 'Premium Detailing.',
     titleLineTwo: 'Brought to Your Door.',
     body:
-      'Top Tier Mobile Detailing is based in Temecula, California, and serves nearby communities across Southwest Riverside County. We come to you — so there is no shop to drive to and no waiting room.',
+      'Top Tier Mobile Detailing is based in Temecula, California, and serves Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake, Perris and nearby communities across Southwest Riverside County. We come to you — so there is no shop to drive to and no waiting room.',
     availability:
       'Availability depends on your service address. When you request a detail, include your city or ZIP code and we will confirm whether we can reach you — and when.',
     areas: [
       { name: 'Temecula', primary: true, x: 419, y: 438, labelDx: 0, labelDy: 30, anchor: 'middle' },
       { name: 'Murrieta', x: 310, y: 346, labelDx: -16, labelDy: 6, anchor: 'end' },
       { name: 'Menifee', x: 358, y: 127, labelDx: 16, labelDy: 6, anchor: 'start' },
-      { name: 'Wildomar', x: 200, y: 277, labelDx: -16, labelDy: 6, anchor: 'end' },
       { name: 'Lake Elsinore', x: 121, y: 171, labelDx: 16, labelDy: 6, anchor: 'start' },
+      { name: 'Wildomar', x: 200, y: 277, labelDx: -16, labelDy: 6, anchor: 'end' },
+      { name: 'Canyon Lake', x: 250, y: 196, labelDx: 0, labelDy: 27, anchor: 'middle' },
+      { name: 'Perris', x: 500, y: 58, labelDx: 0, labelDy: 27, anchor: 'middle' },
     ] satisfies ServiceArea[],
     surrounding: 'Plus surrounding communities',
     steps: [
@@ -588,6 +593,7 @@ export const site = {
     postedOn: 'Posted on Google',
     attribution: 'Reviews from Google Maps',
     orderNote: 'Shown in the order Google provides them.',
+    pageLink: 'Open the full Reviews page',
     empty: {
       lead: 'Genuine feedback from real customers, loaded directly from our Google Business Profile.',
       status: 'Google reviews coming soon',
@@ -596,6 +602,7 @@ export const site = {
       linkPending: 'Listing link coming soon',
       linkLabel: 'Open Our Google Business Profile',
       linkHint: 'See our listing on Google Maps, or leave a review of your own.',
+      pageLabel: 'Visit Our Reviews Page',
       expectTitle: 'What will appear here',
       expectations: [
         'The star rating shown on Google',
@@ -604,11 +611,54 @@ export const site = {
       ],
       cta: 'Book Your Detail',
     },
+    /** Copy for the dedicated /reviews/ page. Real rating, names, dates and review text come only from /api/google-reviews. */
+    page: {
+      eyebrow: 'Google Reviews',
+      titleLineOne: 'Real Reviews.',
+      titleLineTwo: 'Straight From Google.',
+      lead: 'Genuine feedback from drivers who booked a mobile detail with Top Tier across Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake and Perris.',
+      profileKicker: 'Google Business Profile',
+      profileMeta: 'Mobile detailing · Temecula, California',
+      connectNote: 'Our Google listing is live. The verified rating and genuine customer reviews load here automatically once the Google reviews connection is active.',
+      feedEyebrow: 'Review Feed',
+      feedTitle: 'What Drivers Say',
+      filterLabel: 'Filter loaded reviews by star rating',
+      allLabel: 'All',
+      loadedNote: 'Counts reflect only the reviews loaded on this page.',
+      showingAll: 'Showing all {count} loaded reviews',
+      showingFiltered: 'Showing {shown} of {total} loaded reviews',
+      feedNoteTitle: 'Read every review on Google',
+      feedNote:
+        'This page shows the reviews Google returns through its official Places API (up to five). Our full rating history and every review are on Google Maps.',
+      readAllGoogle: 'Read All Reviews on Google',
+      openListing: 'Open Our Google Listing',
+      coming: {
+        status: 'Google reviews coming soon',
+        title: 'Real reviews, straight from Google.',
+        body: 'Our Google Business Profile is live. This page will show our verified star rating and genuine customer reviews automatically once the Google reviews connection is active. Nothing is shown until then — no sample reviews and no invented stars.',
+        expectTitle: 'What will appear here',
+        expectations: [
+          'The star rating shown on Google',
+          'Genuine reviews from real customers',
+          'A direct link to each review on Google Maps',
+        ],
+      },
+      cta: {
+        eyebrow: 'Your Vehicle Next?',
+        title: 'Ready for Your Own Top Tier Detail?',
+        body: 'Mobile detailing at your home or workplace across Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake and Perris.',
+        book: 'Book Your Detail',
+        call: 'Call or Text',
+        services: 'Explore Our Services',
+      },
+    },
   },
 
   footer: {
     description:
-      'Mobile detailing for drivers in Temecula, Murrieta, Menifee, Wildomar, Lake Elsinore and surrounding communities. We bring professional vehicle care to your door — inside and out.',
+      'Mobile detailing for drivers in Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake, Perris and surrounding communities. We bring professional vehicle care to your door — inside and out.',
+    /** Exact website credit shown at the very bottom of every page. No URL is linked because none is confirmed. */
+    credit: 'Website by Next Up Designs',
   },
 };
 
