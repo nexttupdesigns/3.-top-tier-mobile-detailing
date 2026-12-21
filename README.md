@@ -124,7 +124,7 @@ The current hero is a 13.52 s seamless-loop edit cut from licensed Pexels footag
 - The film plays by itself on desktop, tablet and phone: `autoplay`, `muted`, `loop` and `playsinline`, with no play button and no click-to-play step. Before any `play()` call the `<video>` element gets `muted`, `defaultMuted`, `playsInline` and the matching `muted` / `playsinline` attributes, then `video.play()` is called directly and its Promise is handled. The poster shows while the video loads; the video fades in only when frames are really moving (the `playing` event, advancing `timeupdate` frames, or the watchdog).
 - If `play()` is rejected, the exact reason is kept on the hero (`data-video-state` and `data-video-reason` attributes), on the video (`data-play-failure`), and in one `console.warn` message with the error name and message. `NotAllowedError` means the browser blocked autoplay: the hero crossfades four film stills and the first real `pointerdown`, `pointerup`, `click`, `touchstart`, `touchend` or `keydown` anywhere on the page calls `play()` again. No button and no simulated click is used. `AbortError` is treated as an interrupted attempt (hidden tab, scrolled away, source reload) and retried when the hero is visible again. Other errors and media errors (`MEDIA_ERR_NETWORK`, `MEDIA_ERR_DECODE`, `MEDIA_ERR_SRC_NOT_SUPPORTED`) are recorded, and the source is reloaded up to three times with a short delay while the stills stay up.
 - The video pauses when the hero is off screen or the tab is hidden and resumes when it returns. An unexpected pause while the hero is visible clears the playing state and retries after 300 ms, so a frozen frame is never shown as if it were playing.
-- With `prefers-reduced-motion: reduce`, no video and no stills are loaded on page load: the poster is shown as a single static image and the hero reports `data-video-state="reduced-motion"`. The motion preference is read before the first render so no video bytes are fetched.
+- `prefers-reduced-motion: reduce` never blocks the hero film: it still loads and autoplays (muted, inline) like for every other visitor. The preference only removes non-essential animation: entrance motion, scroll reveals, smooth scrolling, the stills rotation/push-in, and the fade transitions. The hero reports the preference as `data-reduced-motion="true|false"`.
 
 ---
 
@@ -274,7 +274,7 @@ CREDITS.md                  Asset sources, licenses and edits
 ## Motion & accessibility
 
 - Scroll reveals use `IntersectionObserver` and run once.
-- `prefers-reduced-motion: reduce` keeps the hero as a static poster (no video, no stills, no play button) and disables scroll reveals, smooth scrolling and other transitions.
+- `prefers-reduced-motion: reduce` disables scroll reveals, smooth scrolling, entrance animations, stills motion and transition durations. The hero film still autoplays muted as the background; it is not gated on the motion preference.
 - Service dialog, lightbox and mobile menu lock page scroll, trap focus, close on Escape and restore focus.
 - Skip link, landmark elements, labelled controls, `aria-expanded` / `aria-pressed` / `aria-invalid`, visible focus outlines, touch targets of at least 44 px.
 

@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight, Phone } from './Icons';
 const STILL_INTERVAL_MS = 5600;
 const MAX_RELOAD_ATTEMPTS = 3;
 
-type PlaybackState = 'idle' | 'loading' | 'playing' | 'blocked' | 'error' | 'reduced-motion';
+type PlaybackState = 'idle' | 'loading' | 'playing' | 'blocked' | 'error';
 
 type PlayFailure = {
   trigger: string;
@@ -32,8 +32,9 @@ function describeMediaError(video: HTMLVideoElement): string {
 export function Hero() {
   const { hero, contact } = site;
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  // Read the visitor's motion preference before the first video request. With reduced motion the
-  // hero stays a calm poster; otherwise the film autoplays, muted and inline, with no click needed.
+  // Motion preference. The film itself always autoplays (muted, inline) because it is the hero
+  // background; reduced motion only removes non-essential animation (entrance motion, scroll
+  // reveals, stills rotation).
   const [reducedMotion, setReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -49,34 +50,25 @@ export function Hero() {
   const retryPlayTimer = useRef<number | null>(null);
   const pendingPlay = useRef<Promise<void> | null>(null);
   const reloads = useRef(0);
-  const inViewRef = useRef(true);
   const blockedRef = useRef(false);
   const sourceRef = useRef<string | null>(null);
-  const reducedMotionRef = useRef(reducedMotion);
 
   // Keep the motion preference in sync if the visitor changes it while the page is open.
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      reducedMotionRef.current = query.matches;
-      setReducedMotion(query.matches);
-    };
+    const update = () => setReducedMotion(query.matches);
     update();
     query.addEventListener?.('change', update);
     return () => query.removeEventListener?.('change', update);
   }, []);
 
-  // Pick the file for this device. With reduced motion, no video and no animated stills load:
-  // the poster stays as a single still image.
+  // Pick the file for this device. The film loads and autoplays on every device; the motion
+  // preference never blocks the hero video.
   useEffect(() => {
-    if (reducedMotion) {
-      setSource(null);
-      return;
-    }
     const small = window.matchMedia('(max-width: 1024px)').matches;
     const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
     setSource(small || saveData ? hero.videoMobile : hero.videoDesktop);
-  }, [hero.videoDesktop, hero.videoMobile, reducedMotion]);
+  }, [hero.videoDesktop, hero.videoMobile]);
 
   useEffect(() => {
     sourceRef.current = source;
@@ -97,6 +89,19 @@ export function Hero() {
       window.clearTimeout(retryPlayTimer.current);
       retryPlayTimer.current = null;
     }
+  }, []);
+
+  // Real viewport geometry, not only an observer flag: true when the tab is visible and at least
+  // 12% of the hero is on screen. This prevents a wrong observer callback from pausing the film
+  // while the visitor is looking at it.
+  const isHeroVisible = useCallback(() => {
+    if (typeof document === 'undefined' || document.hidden) return false;
+    const hero = videoRef.current?.closest('.hero');
+    if (!hero) return true;
+    const rect = hero.getBoundingClientRect();
+    if (rect.height <= 0 || rect.width <= 0) return true;
+    const overlap = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+    return overlap > 0 && overlap / rect.height >= 0.12;
   }, []);
 
   // Remember the exact reason when playback cannot start, and make it visible for debugging
@@ -131,13 +136,13 @@ export function Hero() {
   const attemptPlay = useCallback(
     (trigger: string) => {
       const video = videoRef.current;
-      if (!video || !sourceRef.current || reducedMotionRef.current) return;
+      if (!video || !sourceRef.current) return;
       video.defaultMuted = true;
       video.muted = true;
       video.playsInline = true;
       video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
-      if (document.hidden || !inViewRef.current) return;
+      if (!isHeroVisible()) return;
       if (!video.paused && !video.ended) return;
       // After a policy block, only a real user gesture may retry.
       if (blockedRef.current && !trigger.startsWith('user-gesture')) return;
@@ -187,7 +192,7 @@ export function Hero() {
             });
             clearPlayRetry();
             retryPlayTimer.current = window.setTimeout(() => {
-              if (!blockedRef.current && !document.hidden && inViewRef.current) attemptPlay('retry-after-abort');
+              if (!blockedRef.current && isHeroVisible()) attemptPlay('retry-after-abort');
             }, 350);
             return;
           }
@@ -195,7 +200,7 @@ export function Hero() {
         },
       );
     },
-    [clearPlayRetry, recordFailure],
+    [clearPlayRetry, isHeroVisible, recordFailure],
   );
 
   // Called by React when the <video> node is attached: set the native autoplay flags before the
@@ -240,14 +245,14 @@ export function Hero() {
   const handlePause = useCallback(() => {
     const video = videoRef.current;
     if (!video || !sourceRef.current) return;
-    if (document.hidden || !inViewRef.current) return;
+    if (!isHeroVisible()) return;
     setLive(false);
     setPhase('loading');
     clearPlayRetry();
     retryPlayTimer.current = window.setTimeout(() => {
-      if (!blockedRef.current && !document.hidden && inViewRef.current) attemptPlay('resume-after-pause');
+      if (!blockedRef.current && isHeroVisible()) attemptPlay('resume-after-pause');
     }, 300);
-  }, [attemptPlay, clearPlayRetry]);
+  }, [attemptPlay, clearPlayRetry, isHeroVisible]);
 
   // A media error is not final: record its exact code, reload the source a few times (for example
   // after a short network drop) while the animated stills keep the hero alive.
@@ -301,8 +306,8 @@ export function Hero() {
     if (!source) return;
     const id = window.setInterval(() => {
       const video = videoRef.current;
-      if (!video || reducedMotionRef.current) return;
-      if (document.hidden || !inViewRef.current) return;
+      if (!video) return;
+      if (!isHeroVisible()) return;
       if (!video.paused && video.currentTime > 0.02) {
         if (!video.className.includes('is-playing')) handlePlaying();
         return;
@@ -318,16 +323,15 @@ export function Hero() {
       if (video.readyState >= 2) attemptPlay('watchdog');
     }, 1000);
     return () => window.clearInterval(id);
-  }, [source, attemptPlay, handlePlaying]);
+  }, [source, attemptPlay, handlePlaying, isHeroVisible]);
 
   // Pause when the hero leaves the screen; resume when it comes back or the tab is shown again.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !source) return;
-    let inView = true;
 
     const sync = (trigger: string) => {
-      if (!inView || document.hidden) {
+      if (!isHeroVisible()) {
         if (!video.paused) video.pause();
       } else if (video.paused && !video.ended) {
         attemptPlay(trigger);
@@ -336,14 +340,7 @@ export function Hero() {
 
     let observer: IntersectionObserver | null = null;
     if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          inView = entries[entries.length - 1]?.isIntersecting ?? true;
-          inViewRef.current = inView;
-          sync('visibility-observer');
-        },
-        { threshold: 0.12 },
-      );
+      observer = new IntersectionObserver(() => sync('visibility-observer'), { threshold: 0.12 });
       observer.observe(video.closest('.hero') ?? video);
     }
 
@@ -356,34 +353,33 @@ export function Hero() {
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pageshow', onPageShow);
     };
-  }, [source, attemptPlay]);
+  }, [source, attemptPlay, isHeroVisible]);
 
   // If autoplay does not start (blocked policy, tab restored, stalled start), the first real tap,
   // click or key press anywhere on the page starts the film. No button, no simulated clicks.
   useEffect(() => {
-    if (!source || live || reducedMotion) return;
+    if (!source || live) return;
     const gestures: Array<keyof WindowEventMap> = ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend', 'keydown'];
     const unlock = (event: Event) => attemptPlay(`user-gesture:${event.type}`);
     gestures.forEach((name) => window.addEventListener(name, unlock, { passive: true }));
     return () => gestures.forEach((name) => window.removeEventListener(name, unlock));
-  }, [source, live, reducedMotion, attemptPlay]);
+  }, [source, live, attemptPlay]);
 
-  // Slow crossfade between film stills while the video is loading or cannot autoplay.
+  // Slow crossfade between film stills while the video is loading or cannot autoplay. With reduced
+  // motion the first still stays static (no rotation).
   useEffect(() => {
-    if (!source || live) return;
+    if (!source || live || reducedMotion) return;
     const id = window.setInterval(() => {
       setStill((state) => ({ current: (state.current + 1) % hero.stills.length, previous: state.current }));
     }, STILL_INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [source, live, hero.stills.length]);
+  }, [source, live, reducedMotion, hero.stills.length]);
 
-  const playbackState: PlaybackState = reducedMotion
-    ? 'reduced-motion'
-    : live
-      ? 'playing'
-      : blocked
-        ? 'blocked'
-        : phase;
+  useEffect(() => {
+    if (reducedMotion) setStill({ current: 0, previous: -1 });
+  }, [reducedMotion]);
+
+  const playbackState: PlaybackState = live ? 'playing' : blocked ? 'blocked' : phase;
 
   // Split the supporting line so the second sentence gets the blue accent.
   const supportParts = hero.supporting.split('. ');
@@ -395,6 +391,7 @@ export function Hero() {
       aria-label="Top Tier Mobile Detailing — mobile car detailing in Temecula, California"
       data-video-state={playbackState}
       data-video-reason={failure ? `${failure.trigger}:${failure.name}` : undefined}
+      data-reduced-motion={reducedMotion ? 'true' : 'false'}
     >
       <div className="hero__media" aria-hidden="true">
         <img
