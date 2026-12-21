@@ -12,13 +12,7 @@
  * ---------------------------------------------------------------------------
  */
 
-export type GalleryCategory =
-  | 'foam'
-  | 'exterior'
-  | 'interior'
-  | 'paint'
-  | 'ceramic'
-  | 'wheels';
+export type GalleryCategory = 'exterior' | 'interior' | 'details';
 
 export interface Service {
   id: string;
@@ -41,9 +35,7 @@ export interface GalleryItem {
   category: GalleryCategory;
   image: string;
   alt: string;
-  /** Layout size inside the gallery grid. */
-  size: 'wide' | 'tall' | 'normal';
-  /** Natural pixel size of the image file, used for width/height attributes. */
+  /** Natural pixel size of the image file, used for the aspect ratio and width/height attributes. */
   width: number;
   height: number;
 }
@@ -67,12 +59,13 @@ export const site = {
   siteUrl: 'https://top-tiermobile-detailing.vercel.app',
 
   /* ---------------------------------------------------------------------
-   * CONTACT DETAILS — add real details here when available.
-   * phone: digits with country code, e.g. "+19515550100" (used for click-to-call)
+   * CONTACT DETAILS — verified with the owner.
+   * phone: digits with country code, used for click-to-call.
+   * email stays '' until the owner provides a real address (never invented).
    * ------------------------------------------------------------------- */
   contact: {
-    phone: '',
-    phoneDisplay: '',
+    phone: '+19518233207',
+    phoneDisplay: '(951) 823-3207',
     email: '',
   },
 
@@ -87,7 +80,7 @@ export const site = {
   social: {
     pendingLabel: 'Social profiles coming soon',
     profiles: [
-      { id: 'instagram', label: 'Instagram', url: '' },
+      { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/top.tier.mobiledetailing/' },
       { id: 'facebook', label: 'Facebook', url: '' },
       { id: 'tiktok', label: 'TikTok', url: '' },
       { id: 'google', label: 'Google Business Profile', url: '' },
@@ -292,176 +285,110 @@ export const site = {
   },
 
   work: {
-    /** How many photos appear before the before/after block in the "All" view. */
-    comparisonAfter: 7,
     eyebrow: 'Our Work',
     titleLineOne: 'The Results',
     titleLineTwo: 'Speak for Themselves.',
     body:
-      'A closer look at the process — snow foam, hand-finished details, corrected paint, and protected surfaces.',
-    disclaimer:
-      'Photography on this site is licensed stock imagery used for illustration — not photographs of completed customer work.',
+      'A closer look at the vehicles, interiors, and finishing details in the Top Tier portfolio.',
+    disclaimer: 'All photos in this gallery were supplied by Top Tier Mobile Detailing.',
     filters: [
       { id: 'all', label: 'All' },
-      { id: 'foam', label: 'Foam Wash' },
       { id: 'exterior', label: 'Exterior' },
       { id: 'interior', label: 'Interior' },
-      { id: 'paint', label: 'Paint Correction' },
-      { id: 'ceramic', label: 'Ceramic Coating' },
-      { id: 'wheels', label: 'Wheels & Tires' },
-      { id: 'comparison', label: 'Before & After' },
+      { id: 'details', label: 'Details' },
     ],
     items: [
       {
-        id: 'foam-sedan',
-        title: 'Foam cannon wash — luxury sedan',
-        category: 'foam',
-        image: '/media/images/gallery-foam-cannon-wash-luxury-sedan-temecula.webp',
-        alt: 'A black luxury sedan covered in thick white snow foam during a foam cannon wash.',
-        width: 1600,
-        height: 1067,
-        size: 'wide',
-      },
-      {
-        id: 'foam-headlight',
-        title: 'Foam wash — headlight detail',
-        category: 'foam',
-        image: '/media/images/gallery-foam-wash-headlight-detail-temecula.webp',
-        alt: 'Close-up of a car headlight and bonnet covered in white foam.',
-        width: 1200,
-        height: 1500,
-        size: 'tall',
-      },
-      {
-        id: 'interior-cabin',
-        title: 'Interior — cabin & leather care',
-        category: 'interior',
-        image: '/media/images/gallery-interior-cabin-leather-care-temecula.webp',
-        alt: 'A detailer wiping down the leather door panel and rear seat of a luxury SUV cabin.',
-        width: 1200,
-        height: 1500,
-        size: 'tall',
-      },
-      {
-        id: 'foam-door',
-        title: 'Snow foam — door handle detail',
-        category: 'foam',
-        image: '/media/images/gallery-snow-foam-door-handle-detail-temecula.webp',
-        alt: 'Foam and water droplets running over the door handle of a black car.',
-        width: 1600,
-        height: 1067,
-        size: 'normal',
-      },
-      {
-        id: 'wheel-foam',
-        title: 'Wheel & tire — foam clean',
-        category: 'wheels',
-        image: '/media/images/gallery-wheel-tire-foam-clean-temecula.webp',
-        alt: 'A black alloy wheel and tire covered in soap foam during cleaning.',
-        width: 1600,
-        height: 1067,
-        size: 'wide',
-      },
-      {
-        id: 'foam-grille',
-        title: 'Foam wash — grille close-up',
-        category: 'foam',
-        image: '/media/images/gallery-foam-wash-grille-close-up-temecula.webp',
-        alt: 'Close-up of a luxury car grille and bonnet covered in thick white foam.',
-        width: 1600,
-        height: 1067,
-        size: 'normal',
-      },
-      {
-        id: 'ceramic-beading',
-        title: 'Ceramic coating — water beading',
-        category: 'ceramic',
-        image: '/media/images/gallery-ceramic-coating-water-beading-temecula.webp',
-        alt: 'Tight water beads sitting on the headlight and bonnet of a freshly coated dark car.',
-        width: 1600,
-        height: 1067,
-        size: 'wide',
-      },
-      {
-        id: 'interior-glass',
-        title: 'Interior — glass & door detail',
-        category: 'interior',
-        image: '/media/images/gallery-interior-glass-door-detail-temecula.webp',
-        alt: 'A hand cleaning a car door window with a sponge and soapy water.',
-        width: 1600,
-        height: 1067,
-        size: 'wide',
-      },
-      {
-        id: 'exterior-finished',
-        title: 'Exterior — finished black paint',
+        id: 'classic-coupe-front',
+        title: 'Classic coupe — front view',
         category: 'exterior',
-        image: '/media/images/gallery-exterior-finished-black-paint-temecula.webp',
-        alt: 'A clean black luxury coupe with deep gloss reflections parked on a city street.',
-        width: 1200,
-        height: 1500,
-        size: 'tall',
+        image: '/media/images/gallery-classic-coupe-front-temecula.webp',
+        alt: 'Front view of a lime-green classic sports coupe with round headlights and a chrome bumper, parked under a canopy.',
+        width: 1500,
+        height: 2000,
       },
       {
-        id: 'interior-dashboard',
-        title: 'Interior — dashboard wipe-down',
+        id: 'white-pickup-exterior',
+        title: 'White pickup — exterior',
+        category: 'exterior',
+        image: '/media/images/gallery-white-pickup-exterior-temecula.webp',
+        alt: 'A clean white GMC pickup truck with chrome wheels and grille parked on a concrete driveway in bright sun.',
+        width: 1125,
+        height: 2000,
+      },
+      {
+        id: 'towel-business-cards-armrest',
+        title: 'Finishing touches — towel and cards',
+        category: 'details',
+        image: '/media/images/gallery-towel-business-cards-armrest-temecula.webp',
+        alt: 'A folded grey microfiber towel and two Top Tier Mobile Detailing business cards on a black leather armrest.',
+        width: 2000,
+        height: 1500,
+      },
+      {
+        id: 'classic-coupe-rear',
+        title: 'Classic coupe — rear quarter',
+        category: 'exterior',
+        image: '/media/images/gallery-classic-coupe-rear-temecula.webp',
+        alt: 'Rear three-quarter view of a lime-green classic sports coupe with a chrome bumper and tail lights under a canopy.',
+        width: 1500,
+        height: 2000,
+      },
+      {
+        id: 'classic-coupe-hatch-cabin',
+        title: 'Classic coupe — hatch and cabin',
         category: 'interior',
-        image: '/media/images/gallery-interior-dashboard-wipe-down-temecula.webp',
-        alt: 'A hand wiping the dashboard and centre screen of a car with a microfibre cloth.',
-        width: 1600,
-        height: 900,
-        size: 'wide',
-      },
-      {
-        id: 'paint-polish',
-        title: 'Paint correction — machine polish',
-        category: 'paint',
-        image: '/media/images/gallery-paint-correction-machine-polish-temecula.webp',
-        alt: 'A rotary polisher with a soft pad working over a glossy black car fender.',
-        width: 1600,
-        height: 1067,
-        size: 'wide',
-      },
-      {
-        id: 'wheel-hand',
-        title: 'Wheel & tire — hand clean',
-        category: 'wheels',
-        image: '/media/images/gallery-wheel-tire-hand-clean-temecula.webp',
-        alt: 'A hand cleaning an alloy wheel with a sponge and soapy water.',
-        width: 1200,
+        image: '/media/images/gallery-classic-coupe-hatch-cabin-temecula.webp',
+        alt: 'Open rear hatch of a lime-green classic sports coupe showing the black cargo area, front seats and dashboard.',
+        width: 2000,
         height: 1500,
-        size: 'normal',
       },
       {
-        id: 'mobile-driveway',
-        title: 'Mobile service — driveway foam wash',
-        category: 'foam',
-        image: '/media/images/gallery-mobile-driveway-foam-wash-temecula.webp',
-        alt: 'A car covered in foam outside a home during a mobile detailing visit.',
-        width: 1600,
-        height: 1067,
-        size: 'wide',
+        id: 'ram-pickup-steering-wheel',
+        title: 'RAM pickup — steering wheel',
+        category: 'interior',
+        image: '/media/images/gallery-ram-pickup-steering-wheel-temecula.webp',
+        alt: 'Black leather RAM steering wheel and clean dashboard inside a pickup truck.',
+        width: 1500,
+        height: 2000,
       },
       {
-        id: 'ceramic-gloss',
-        title: 'Ceramic coating — gloss finish',
-        category: 'ceramic',
-        image: '/media/images/gallery-ceramic-coating-gloss-finish-temecula.webp',
-        alt: 'Glossy black sports car front with crisp reflections after ceramic coating.',
-        width: 1200,
+        id: 'leather-armrest-detail',
+        title: 'Leather armrest — stitch detail',
+        category: 'details',
+        image: '/media/images/gallery-leather-armrest-detail-temecula.webp',
+        alt: 'Close-up of a clean black leather door armrest with double stitching beside grey fabric trim.',
+        width: 2000,
         height: 1500,
-        size: 'normal',
+      },
+      {
+        id: 'classic-coupe-gloss-roof',
+        title: 'Classic coupe — gloss finish',
+        category: 'exterior',
+        image: '/media/images/gallery-classic-coupe-gloss-roof-temecula.webp',
+        alt: 'High-angle view of the glossy lime-green roof and open door of a classic sports coupe with a wooden steering wheel.',
+        width: 1500,
+        height: 2000,
+      },
+      {
+        id: 'pickup-cabin-rear-seats',
+        title: 'Pickup cabin — rear seats',
+        category: 'interior',
+        image: '/media/images/gallery-pickup-cabin-rear-seats-temecula.webp',
+        alt: 'View through an open rear door of a black leather pickup cabin with rear bench seats and rubber floor mats.',
+        width: 1500,
+        height: 2000,
+      },
+      {
+        id: 'ram-pickup-air-vent',
+        title: 'RAM pickup — vent detail',
+        category: 'details',
+        image: '/media/images/gallery-ram-pickup-air-vent-temecula.webp',
+        alt: 'Close-up of a clean black dashboard air vent with silver trim and controls in a RAM pickup.',
+        width: 1500,
+        height: 2000,
       },
     ] satisfies GalleryItem[],
-    comparison: {
-      title: 'Paint enhancement — polishing stage to finished gloss',
-      before: '/media/images/comparison-before-paint-enhancement-temecula.webp',
-      beforeAlt: 'A technician machine polishing glossy black car paint with a dual-action polisher.',
-      after: '/media/images/comparison-after-gloss-finish-temecula.webp',
-      afterAlt: 'Glossy black sports car front with sharp reflections after finishing.',
-      caption:
-        'Illustrative comparison using licensed stock photography — not a customer vehicle.',
-    },
   },
 
   why: {
@@ -516,9 +443,9 @@ export const site = {
     ownerNote: '',
     /** Pull quote shown when no owner note is set. */
     quote: 'More than a clean car. It’s a standard.',
-    image: '/media/images/about-mobile-detailer-foam-wash-temecula.webp',
-    imageAlt: 'A mobile detailer hand-washing the bonnet of a foam-covered car by hand.',
-    imageCaption: 'Careful, hands-on workmanship — every visit, every vehicle.',
+    image: '/media/images/about-mobile-detailing-setup-temecula.webp',
+    imageAlt: 'Mobile detailing setup in a commercial lot: a canopy over a green classic coupe, with a pressure washer, vacuum and generator in the foreground.',
+    imageCaption: 'Mobile setup on site — canopy, pressure washer, vacuum and generator.',
   },
 
   serviceArea: {
@@ -562,7 +489,7 @@ export const site = {
     titleLineOne: "Let's Get Your Vehicle",
     titleLineTwo: 'Looking Its Best.',
     body:
-      'Questions about a service, your paint, or your location? Reach out with the details below, or send a booking request and we will take it from there.',
+      'Questions about a service, your paint, or your location? Call or text (951) 823-3207, message us on Instagram, or send a booking request and we will take it from there.',
     bannerTitle: 'Ready when you are.',
     bannerBody: 'Send your vehicle details and location in the booking request — we confirm availability for your area.',
   },

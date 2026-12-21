@@ -301,8 +301,15 @@ export function Booking({ serviceRequest }: BookingProps) {
 
             <Reveal delay={180} className="booking__aside">
               <p>
-                <strong>Prefer to talk it through?</strong> Send the request with a note and we will reply with a
-                recommendation for your vehicle.
+                <strong>Prefer to talk it through?</strong>{' '}
+                {site.contact.phone ? (
+                  <>
+                    Call or text <a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay || site.contact.phone}</a>, or
+                    send the request with a note and we will reply with a recommendation for your vehicle.
+                  </>
+                ) : (
+                  'Send the request with a note and we will reply with a recommendation for your vehicle.'
+                )}
               </p>
             </Reveal>
           </div>

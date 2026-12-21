@@ -1,16 +1,40 @@
 # Asset sources & licensing
 
-All photography and video on this site are **licensed stock assets used for illustration**. They are not photographs of Top Tier Mobile Detailing customer vehicles, and they are not presented as such. Replace them with the company's own photos and footage whenever they are available.
+This site uses two kinds of photography:
 
-- **Photos & video source:** [Pexels](https://www.pexels.com/)
-- **License:** [Pexels License](https://www.pexels.com/license/) — free to use, no attribution required, commercial use allowed. The license does not allow selling unaltered copies, or suggesting that the people or brands shown endorse this business. Do not reuse the images with identifiable people in a way that implies endorsement.
-- **No watermarks or overlays** were removed from any asset. Images were cropped/resized and lightly sharpened; the video was trimmed, color graded and resized (see below).
+- **Business photos (gallery and About section):** real photographs supplied by Top Tier Mobile Detailing and stored locally as WebP files in `public/media/images/`. They were downloaded from the image links the owner supplied (Google Business Profile photo links), converted to WebP (long edge 2000 px, quality 82, metadata removed) and, for the About photo only, cropped to 4:3. No image content was generated, retouched or replaced. The originals are not hotlinked.
+- **Licensed stock media (hero video, service cards, "Why Top Tier" photo):** illustrative Pexels assets, not photographs of Top Tier Mobile Detailing work. They are labelled as illustrative where relevant.
 
-> Note: some photos show vehicles or tools with manufacturer badges or product labels. These are inherent to the stock images. If you prefer to show no third-party branding at all, swap those images for your own.
+The old stock gallery images, the stock before/after comparison and the old stock About photo were removed when the real business photos were added.
 
 ---
 
-## Video
+## Business-supplied photos
+
+Local files in `public/media/images/`. Titles and alt text describe only what is visible in each photo.
+
+| Local file | Supplied photo | What it shows | Processing |
+| --- | --- | --- | --- |
+| `gallery-classic-coupe-front-temecula.webp` | Photo 3 (3024×4032) | Front view of a lime-green classic sports coupe under a canopy | Resized 1500×2000, WebP q82 |
+| `gallery-white-pickup-exterior-temecula.webp` | Photo 5 (1242×2208) | Clean white GMC pickup truck on a concrete driveway | Resized 1125×2000, WebP q82 |
+| `gallery-towel-business-cards-armrest-temecula.webp` | Photo 8 (2048×1536) | Folded grey microfiber towel and Top Tier business cards on a black leather armrest | Resized 2000×1500, WebP q82 |
+| `gallery-classic-coupe-rear-temecula.webp` | Photo 6 (3024×4032) | Rear three-quarter view of the lime-green classic coupe under a canopy | Resized 1500×2000, WebP q82 |
+| `gallery-classic-coupe-hatch-cabin-temecula.webp` | Photo 10 (4032×3024) | Open rear hatch of the classic coupe showing the cargo area, seats and dashboard | Resized 2000×1500, WebP q82 |
+| `gallery-ram-pickup-steering-wheel-temecula.webp` | Photo 1 (1536×2048) | Black leather RAM steering wheel and dashboard | Resized 1500×2000, WebP q82 |
+| `gallery-leather-armrest-detail-temecula.webp` | Photo 4 (2048×1536) | Close-up of a black leather door armrest with double stitching | Resized 2000×1500, WebP q82 |
+| `gallery-classic-coupe-gloss-roof-temecula.webp` | Photo 12 (3024×4032) | Glossy lime-green roof and open door of the classic coupe | Resized 1500×2000, WebP q82 |
+| `gallery-pickup-cabin-rear-seats-temecula.webp` | Photo 9 (3024×4032) | Black leather pickup cabin with rear bench seats seen through the open rear door | Resized 1500×2000, WebP q82 |
+| `gallery-ram-pickup-air-vent-temecula.webp` | Photo 2 (1536×2048) | Close-up of a dashboard air vent with silver trim in a RAM pickup | Resized 1500×2000, WebP q82 |
+| `about-mobile-detailing-setup-temecula.webp` | Photo 11 (3024×4032) | Mobile detailing setup: canopy over the green classic coupe, with pressure washer, vacuum and generator in the foreground | Cropped to 4:3 (kept the canopy, car and equipment), resized 1600×1200, WebP q82 |
+
+Two supplied images are intentionally not used on the site:
+
+- **Photo 7** (rear floor area with loose paper and scissors): not strong enough for the portfolio and not clear about the service shown.
+- **Photo 13** (business logo graphic with phone number): it is a logo card, not a vehicle photo; the site already uses the vector logo and logo-based favicons.
+
+---
+
+## Video (licensed stock)
 
 The hero video is a 12-second cinematic edit cut from four clips of the same shoot. All four are by **Tima Miroshnichenko** on Pexels, under the [Pexels License](https://www.pexels.com/license/), and all were recorded in 3840×2160 (4K), 25 fps, 16:9.
 
@@ -33,37 +57,21 @@ Editing applied to all clips: slowed to 0.87× (1.15× longer, 25 fps kept), sca
 
 > Note: the stock footage shows a Bentley grille badge and a small wall sign in the garage. These belong to the stock location and cars; they are not Top Tier Mobile Detailing branding and do not imply endorsement.
 
-## Photography
+## Stock photography (services and "Why Top Tier" section only)
 
 All files are in `public/media/images/`. Pexels page URLs follow the pattern `https://www.pexels.com/photo/<slug>-<id>/`.
 
-| Local file(s) | Pexels ID | Creator | What it shows |
+| Local file | Pexels ID | Creator | What it shows |
 | --- | --- | --- | --- |
 | `service-exterior-detailing-foam-wash-temecula.webp` | [4876648](https://www.pexels.com/photo/luxury-car-under-foam-at-car-wash-4876648/) | Erik Mclean | Black sports car covered in snow foam in a driveway |
 | `service-interior-detailing-cabin-cleaning-temecula.webp` | [6873185](https://www.pexels.com/photo/a-man-in-black-jacket-cleaning-the-seat-of-a-car-6873185/) | Tima Miroshnichenko | Detailer wiping the steering wheel and dashboard |
 | `service-full-interior-exterior-detailing-temecula.webp` | [6873174](https://www.pexels.com/photo/a-mercedes-benz-getting-washed-6873174/) | Tima Miroshnichenko | Luxury coupe covered in foam, front view |
-| `service-paint-enhancement-machine-polishing-temecula.webp`, `gallery-paint-correction-machine-polish-temecula.webp`, `comparison-before-paint-enhancement-temecula.webp` | [6870296](https://www.pexels.com/photo/a-person-buffing-a-car-6870296/) | Gustavo Fring | Dual-action polisher working on a glossy black fender |
+| `service-paint-enhancement-machine-polishing-temecula.webp` | [6870296](https://www.pexels.com/photo/a-person-buffing-a-car-6870296/) | Gustavo Fring | Dual-action polisher working on a glossy black fender |
 | `service-ceramic-coating-application-temecula.webp` | [29909550](https://www.pexels.com/photo/close-up-of-sleek-car-hood-with-water-droplets-29909550/) | Kagan Karatay | Water beading on a glossy black bonnet |
 | `service-maintenance-detailing-mobile-wash-temecula.webp` | [4876652](https://www.pexels.com/photo/4876652/) | Erik Mclean | Car covered in foam outside a home (mobile wash) |
-| `gallery-foam-cannon-wash-luxury-sedan-temecula.webp` | [6873191](https://www.pexels.com/photo/a-mercedes-benz-getting-washed-6873191/) | Tima Miroshnichenko | Luxury sedan during a foam wash |
-| `gallery-foam-wash-headlight-detail-temecula.webp` | [15469368](https://www.pexels.com/photo/close-up-of-an-audi-a5-headlight-and-hood-covered-in-foam-at-a-car-wash-15469368/) | Lukzy | Headlight and bonnet covered in foam |
-| `gallery-snow-foam-door-handle-detail-temecula.webp` | [4870724](https://www.pexels.com/photo/black-car-with-soap-bubbles-4870724/) | Karola G | Snow foam and water over a black door handle |
-| `gallery-foam-wash-grille-close-up-temecula.webp` | [6873121](https://www.pexels.com/photo/a-black-car-covered-with-soap-6873121/) | Tima Miroshnichenko | Grille and bonnet covered in foam |
-| `gallery-wheel-tire-foam-clean-temecula.webp` | [14231678](https://www.pexels.com/photo/close-up-shot-of-a-car-wheel-during-car-wash-14231678/) | by_lukemiller | Alloy wheel and tire covered in foam |
-| `gallery-wheel-tire-hand-clean-temecula.webp` | [4870664](https://www.pexels.com/photo/close-up-photo-of-cleaning-on-car-rim-and-tire-4870664/) | Karola G | Hand cleaning an alloy wheel with a sponge |
-| `gallery-interior-cabin-leather-care-temecula.webp` | [31389821](https://www.pexels.com/photo/person-cleaning-car-interior-with-cloth-for-maintenance-31389821/) | Bulat843 | Detailer wiping leather door panel and seat |
-| `gallery-interior-glass-door-detail-temecula.webp` | [4870692](https://www.pexels.com/photo/4870692/) | Karola G | Car door window being cleaned with a sponge |
-| `gallery-interior-dashboard-wipe-down-temecula.webp` | [4218867](https://www.pexels.com/photo/crop-person-wiping-modern-car-panel-4218867/) | Ariyo | Hand wiping a dashboard with a microfibre cloth |
-| `gallery-ceramic-coating-water-beading-temecula.webp` | [17216297](https://www.pexels.com/photo/17216297/) | Adonyi Foto | Water beads on a headlight and bonnet |
-| `gallery-ceramic-coating-gloss-finish-temecula.webp`, `comparison-after-gloss-finish-temecula.webp` | [14231686](https://www.pexels.com/photo/glossy-car-on-white-concrete-pavement-14231686/) | by_lukemiller | Glossy black sports car front with sharp reflections |
-| `gallery-exterior-finished-black-paint-temecula.webp` | [8343503](https://www.pexels.com/photo/a-black-bentley-luxury-car-parked-in-front-of-a-building-8343503/) | Kristof Sass-Kovan | Clean black luxury coupe on a city street |
-| `gallery-mobile-driveway-foam-wash-temecula.webp` | [4876654](https://www.pexels.com/photo/faceless-black-man-standing-near-automobile-at-car-wash-4876654/) | Erik Mclean | Worker and foam-covered car outside a home |
-| `about-mobile-detailer-foam-wash-temecula.webp` | [6873006](https://www.pexels.com/photo/6873006/) | Tima Miroshnichenko | Detailer hand-washing a foam-covered car by hand |
 | `why-choose-top-tier-black-luxury-cars-temecula.webp` | [4756885](https://www.pexels.com/photo/black-cars-parked-in-a-garage-4756885/) | SVJAE | Black Lamborghini front with deep gloss paintwork and orange brake calipers (tight crop of a wider workshop photo, to leave out shelving and boxes) |
 
-## Before / after comparison
-
-The comparison slider in the gallery uses two different stock photographs (IDs 6870296 and 14231686) to illustrate a polishing stage and a finished gloss finish. It is **not** the same vehicle, and the caption in the site says so. Replace both files with real matched before/after photos from your own work when available.
+> Note: some stock photos show vehicles or tools with manufacturer badges or product labels. These are inherent to the stock images.
 
 ## Fonts
 

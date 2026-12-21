@@ -96,6 +96,19 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
+          {/* Confirmed Instagram profile only; renders nothing when no profile URL is set. */}
+          <SocialLinks className="site-header__social" />
+          {site.contact.phone ? (
+            <a
+              className="site-header__phone"
+              href={`tel:${site.contact.phone}`}
+              aria-label={`Call ${site.name} at ${site.contact.phoneDisplay || site.contact.phone}`}
+              title={`Call ${site.contact.phoneDisplay || site.contact.phone}`}
+            >
+              <Phone className="site-header__phone-icon" />
+              <span className="site-header__phone-text">{site.contact.phoneDisplay || site.contact.phone}</span>
+            </a>
+          ) : null}
           <a className="btn btn--primary btn--sm site-header__cta" href="#booking">
             Book Your Detail
             <ArrowRight className="btn__icon" />

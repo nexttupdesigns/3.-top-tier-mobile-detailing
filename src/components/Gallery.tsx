@@ -1,17 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { site, type GalleryItem } from '../data/site';
 import { Reveal } from './Reveal';
-import { BeforeAfter } from './BeforeAfter';
 import { useModal } from '../hooks/useModal';
 import { ChevronLeft, ChevronRight, Close, Expand } from './Icons';
 
 const categoryLabels: Record<GalleryItem['category'], string> = {
-  foam: 'Foam Wash',
   exterior: 'Exterior',
   interior: 'Interior',
-  paint: 'Paint Correction',
-  ceramic: 'Ceramic Coating',
-  wheels: 'Wheels & Tires',
+  details: 'Details',
 };
 
 function Lightbox({
@@ -79,65 +75,6 @@ export function Gallery() {
 
   const photos = useMemo(() => work.items.filter((item) => filter === 'all' || item.category === filter), [filter, work.items]);
 
-  // Photos shown before the before/after block ("All" view) and after it.
-  const [firstGroup, secondGroup] = useMemo(() => {
-    if (filter === 'comparison') return [[], []];
-    if (filter === 'all') {
-      return [work.items.slice(0, work.comparisonAfter), work.items.slice(work.comparisonAfter)];
-    }
-    return [work.items.filter((item) => item.category === filter), []];
-  }, [filter, work.items, work.comparisonAfter]);
-
-  const renderGrid = (items: GalleryItem[], offset: number, key: string) => (
-    <div className="gallery__grid" key={key}>
-      {items.map((item, i) => {
-        const photoIndex = offset + i;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            className={`gallery__item gallery__item--${item.size}`}
-            onClick={() => setLightboxIndex(photoIndex)}
-            aria-label={`Open image in viewer: ${item.title}`}
-            style={{ '--enter-delay': `${Math.min(i, 8) * 45}ms` } as CSSProperties}
-          >
-            <img
-              className="gallery__img"
-              src={item.image}
-              alt={item.alt}
-              width={item.width}
-              height={item.height}
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="gallery__scrim" aria-hidden="true" />
-            <span className="gallery__caption">
-              <span className="gallery__category">{categoryLabels[item.category]}</span>
-              <span className="gallery__title">{item.title}</span>
-            </span>
-            <span className="gallery__expand" aria-hidden="true">
-              <Expand />
-            </span>
-          </button>
-        );
-      })}
-    </div>
-  );
-
-  const comparison = (
-    <Reveal key={`comparison-${filter}`}>
-      <BeforeAfter
-        className="gallery__comparison"
-        title={work.comparison.title}
-        before={work.comparison.before}
-        beforeAlt={work.comparison.beforeAlt}
-        after={work.comparison.after}
-        afterAlt={work.comparison.afterAlt}
-        caption={work.comparison.caption}
-      />
-    </Reveal>
-  );
-
   const stepLightbox = (direction: -1 | 1) => {
     setLightboxIndex((current) => {
       if (current === null || photos.length === 0) return current;
@@ -181,15 +118,43 @@ export function Gallery() {
           </div>
         </Reveal>
 
-        {filter === 'comparison' ? (
-          comparison
-        ) : (
-          <div className="gallery__body" key={filter}>
-            {renderGrid(firstGroup, 0, 'gallery-a')}
-            {filter === 'all' ? comparison : null}
-            {secondGroup.length > 0 ? renderGrid(secondGroup, firstGroup.length, 'gallery-b') : null}
+        <div className="gallery__body" key={filter}>
+          <div className="gallery__grid">
+            {photos.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                className="gallery__item"
+                onClick={() => setLightboxIndex(i)}
+                aria-label={`Open image in viewer: ${item.title}`}
+                style={
+                  {
+                    aspectRatio: `${item.width} / ${item.height}`,
+                    '--enter-delay': `${Math.min(i, 8) * 45}ms`,
+                  } as CSSProperties
+                }
+              >
+                <img
+                  className="gallery__img"
+                  src={item.image}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="gallery__scrim" aria-hidden="true" />
+                <span className="gallery__caption">
+                  <span className="gallery__category">{categoryLabels[item.category]}</span>
+                  <span className="gallery__title">{item.title}</span>
+                </span>
+                <span className="gallery__expand" aria-hidden="true">
+                  <Expand />
+                </span>
+              </button>
+            ))}
           </div>
-        )}
+        </div>
 
         <p className="gallery__disclaimer">
           <span className="gallery__disclaimer-mark" aria-hidden="true" />

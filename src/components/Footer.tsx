@@ -63,7 +63,9 @@ export function Footer() {
               {contact.phone ? (
                 <li>
                   <Phone aria-hidden="true" />
-                  <a href={`tel:${contact.phone}`}>{contact.phoneDisplay || contact.phone}</a>
+                  <a href={`tel:${contact.phone}`} aria-label={`Call ${site.name} at ${contact.phoneDisplay || contact.phone}`}>
+                    {contact.phoneDisplay || contact.phone}
+                  </a>
                 </li>
               ) : null}
               {contact.email ? (
@@ -89,7 +91,7 @@ export function Footer() {
           <p className="site-footer__bottom-meta">
             Mobile detailing in Temecula, California
             <span aria-hidden="true"> · </span>
-            Photography: licensed stock imagery for illustration
+            Photography: business photos and licensed stock imagery for illustration
           </p>
         </div>
       </div>

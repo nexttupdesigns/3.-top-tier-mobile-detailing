@@ -11,7 +11,7 @@ export function About() {
         <div className="about__grid">
           <Reveal className="about__media">
             <div className="about__frame">
-              <img src={about.image} alt={about.imageAlt} width={1400} height={1050} loading="lazy" decoding="async" />
+              <img src={about.image} alt={about.imageAlt} width={1600} height={1200} loading="lazy" decoding="async" />
             </div>
             <p className="about__caption">
               <span className="about__caption-mark" aria-hidden="true" />

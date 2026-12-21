@@ -27,13 +27,13 @@ Requires Node.js 20.19+ (or 22.12+).
 | Cinematic hero | `#top` | Full-screen autoplaying, muted, looping foam-cannon video with poster fallback, animated film stills while loading or when autoplay is blocked, and automatic retry |
 | Trust / values | `#intro` | Four values |
 | Services | `#services` | Six services, mixed layouts, detail dialog with "Book This Service" |
-| Gallery | `#work` | Filterable grid, lightbox, before/after comparison slider |
+| Gallery | `#work` | Portfolio masonry of business-supplied photos, category filters (All / Exterior / Interior / Details), lightbox |
 | Why Top Tier | `#why` | Five reasons + black supercar image |
 | Google Reviews | `#reviews` | **Only appears when real reviews are connected** (see below) |
-| About | `#about` | Company copy, easy to personalise |
+| About | `#about` | Company copy + business photo of the on-site mobile setup |
 | Service area | `#service-area` | City list + schematic SVG map centred on Temecula |
 | Booking | `#booking` | Full inquiry form, validation, loading, success/error and demo mode |
-| Contact | `#contact` | Phone, email, Instagram and Facebook tiles (plus TikTok / Google / YouTube when confirmed URLs exist) |
+| Contact | `#contact` | Call/text tile with the verified phone, Instagram tile, email (coming soon) and Facebook (coming soon) |
 | Footer | — | Navigation, services, service area, contact, copyright |
 
 ---
@@ -44,17 +44,17 @@ Almost everything is in one file: **`src/data/site.ts`**.
 
 ### 1. Contact details
 
-Fill in real details at the top of `src/data/site.ts`:
+Verified details are set at the top of `src/data/site.ts`:
 
 ```ts
 contact: {
-  phone: '+19515550100',          // used for the click-to-call link
-  phoneDisplay: '(951) 555-0100', // text shown on the page
-  email: 'hello@example.com',
+  phone: '+19518233207',          // used for the click-to-call link (tel:+19518233207)
+  phoneDisplay: '(951) 823-3207', // text shown on the page
+  email: '',                      // not provided yet — shown as "Coming Soon"
 },
 ```
 
-Any value left as `''` is shown as a clearly disabled **"Coming Soon"** state. Nothing is invented for you. As soon as a value is added, the button becomes a working link (click-to-call or mailto) in the Contact section and Footer.
+The phone number is clickable in the header, mobile menu, booking sidebar, Contact section and Footer. Any value left as `''` (currently the email) is shown as a clearly disabled **"Coming Soon"** state. Nothing is invented.
 
 ### 1b. Social profiles
 
@@ -64,7 +64,7 @@ Social links live in `site.social.profiles` in `src/data/site.ts`:
 social: {
   pendingLabel: 'Social profiles coming soon',
   profiles: [
-    { id: 'instagram', label: 'Instagram', url: '' },
+    { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/top.tier.mobiledetailing/' },
     { id: 'facebook', label: 'Facebook', url: '' },
     { id: 'tiktok', label: 'TikTok', url: '' },
     { id: 'google', label: 'Google Business Profile', url: '' },
@@ -74,7 +74,7 @@ social: {
 ```
 
 - Add the **full profile URL** only after the owner confirms the exact, business-owned account. Leave `''` while it is unknown — nothing is guessed and no similarly named business is linked.
-- A confirmed profile shows as a clickable icon (new tab, `rel="noopener noreferrer"`) in the Footer and the mobile menu. Instagram and Facebook have Contact tiles; TikTok, Google Business Profile and YouTube appear as Contact tiles too once a URL is set.
+- A confirmed profile shows as a clickable icon (new tab, `rel="noopener noreferrer"`) in the header (desktop), the mobile menu and the Footer. Instagram also has a Contact tile; Facebook has a "coming soon" tile. TikTok, Google Business Profile and YouTube appear as Contact tiles too once a URL is set.
 - The **Google Business Profile** URL does not need to be typed: when `GOOGLE_PLACE_ID` is configured (see Google Reviews below), the verified profile link from the Places API is used automatically.
 - **Structured data (`sameAs`)**: after the URLs are confirmed, add them to `site.social.profiles` and add the same URLs as `"sameAs": [ ... ]` inside the `AutomotiveBusiness` object in `index.html` (a reminder comment sits next to it). Never add unverified profiles.
 
@@ -88,16 +88,14 @@ Each entry in `site.services` has a name, short description, long description, "
 
 ### 4. Gallery
 
-`site.work.items` holds the gallery images (`category`, `title`, `alt`, `image`, `size`). Categories are `foam`, `exterior`, `interior`, `paint`, `ceramic`, `wheels`. `size` can be `'wide'`, `'tall'` or `'normal'`.
+`site.work.items` holds the gallery images (`id`, `category`, `title`, `alt`, `image`, `width`, `height`). Categories are `exterior`, `interior` and `details`; the filter bar offers All / Exterior / Interior / Details. The gallery uses a CSS multi-column (masonry-style) layout: each card keeps the photo's real aspect ratio, so no photo is cropped. `width` and `height` are the real pixel size of each WebP file.
 
-Replace the stock images with your own work:
+The gallery currently contains ten real business photos supplied by the owner, stored locally in `public/media/images/` as WebP (long edge 2000 px, quality 82). To add or replace photos:
 
-1. Put your images in `public/media/images/` (WebP or JPG, around 1600 px wide for landscape and 1200 px wide for portrait).
-2. Update the `image`, `alt`, `title` values in `site.work.items`.
-3. Update the before/after images in `site.work.comparison` (`before`, `after`) and keep the honest caption, or change it once they are real matched photos.
-4. When your own gallery is live, you can remove the `work.disclaimer` line and the footer credit "Photography: licensed stock imagery for illustration".
-
-Image dimensions used for layout: landscape 1600×1067 (3:2), portrait 1200×1500 (4:5), gallery wide/landscape items are cropped with `object-fit: cover`.
+1. Optimise the image to WebP and put it in `public/media/images/`.
+2. Add or update the entry in `site.work.items` with the local path, real `width` / `height`, a factual title and descriptive alt text that describes only what is visible.
+3. Keep the item order balanced: the multi-column layout fills columns in order, and the current order balances column heights at 3 columns (desktop) and 2 columns (tablet / phone).
+4. `work.disclaimer` states that the gallery photos were supplied by Top Tier Mobile Detailing. The Footer credit says "Photography: business photos and licensed stock imagery for illustration" because the service and "Why Top Tier" sections still use licensed stock images (see CREDITS.md).
 
 ### 4b. Brand logo
 
@@ -208,7 +206,7 @@ The site is currently published on the temporary Vercel URL `https://top-tiermob
 - `public/sitemap.xml`
 - `site.siteUrl` in `src/data/site.ts`
 
-Included out of the box: unique title and meta description targeting mobile detailing in Temecula, Open Graph + Twitter cards, semantic headings, descriptive alt text and image filenames, `AutomotiveBusiness` JSON-LD with Temecula address locality, service catalog and `areaServed` cities, `robots.txt`, `sitemap.xml`, a full favicon set (ICO, SVG, 16/32 PNG), Apple touch icon and a web app manifest for home-screen icons. **No phone number or street address is included in the structured data** — add them only when they are real.
+Included out of the box: unique title and meta description targeting mobile detailing in Temecula, Open Graph + Twitter cards, semantic headings, descriptive alt text and image filenames, `AutomotiveBusiness` JSON-LD with Temecula address locality, service catalog, `areaServed` cities, the verified `telephone` (`+1-951-823-3207`) and `sameAs` with only the confirmed Instagram profile, `robots.txt`, `sitemap.xml`, a full favicon set (ICO, SVG, 16/32 PNG), Apple touch icon and a web app manifest for home-screen icons. **No street address is included in the structured data** (mobile service only), and no email or unconfirmed social profile is listed.
 
 ---
 
@@ -252,13 +250,12 @@ src/
     Hero.tsx                Full-screen video hero + poster fallback + reduced-motion handling
     Intro.tsx               Trust section + four values
     Services.tsx            Mixed service layouts + service detail dialog
-    Gallery.tsx             Filterable grid + lightbox
-    BeforeAfter.tsx         Accessible comparison slider
+    Gallery.tsx             Portfolio masonry + category filters + lightbox
     WhyChoose.tsx / About.tsx / ServiceArea.tsx (with SVG map)
     GoogleReviews.tsx       Renders real Google reviews from /api/google-reviews (hidden until configured)
     GoogleRatingBadge.tsx   Small Google rating badge beside the booking CTA (hidden until configured)
     GoogleBrand.tsx         Google "G" mark and accessible star row
-    SocialLinks.tsx         Confirmed social profile icons (Footer, mobile menu) + shared profile hook
+    SocialLinks.tsx         Confirmed social profile icons (header, mobile menu, Footer) + shared profile hook
     Booking.tsx             Form validation + demo/connected submit
     Contact.tsx / Footer.tsx
     Logo.tsx               Brand logo lockup (SVG asset in public/media/brand/)
@@ -284,4 +281,4 @@ CREDITS.md                  Asset sources, licenses and edits
 
 ## Assets & licensing
 
-See [CREDITS.md](CREDITS.md) for every photo, video, font and their licenses. All stock imagery is illustrative and is labelled as such in the gallery; the before/after comparison is a stock illustration, not a customer vehicle.
+See [CREDITS.md](CREDITS.md) for every photo, video, font and their licenses. The gallery and About photo are real business photos supplied by Top Tier Mobile Detailing. The service cards, "Why Top Tier" image and hero video are licensed stock media used for illustration.

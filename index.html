@@ -46,7 +46,7 @@
     />
     <meta name="twitter:image" content="https://top-tiermobile-detailing.vercel.app/og-image.jpg" />
 
-    <!-- LocalBusiness structured data. No street address or phone is listed until the owner supplies real details. -->
+    <!-- LocalBusiness structured data. Only verified details are listed: mobile service (no street address), confirmed phone and Instagram. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -57,6 +57,8 @@
         "url": "https://top-tiermobile-detailing.vercel.app/",
         "image": "https://top-tiermobile-detailing.vercel.app/og-image.jpg",
         "logo": "https://top-tiermobile-detailing.vercel.app/icon-512.png",
+        "telephone": "+1-951-823-3207",
+        "sameAs": ["https://www.instagram.com/top.tier.mobiledetailing/"],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Temecula",
@@ -94,10 +96,11 @@
     </script>
     <!--
       Social profiles and sameAs:
-      When the owner confirms the official accounts, add those exact URLs to site.social.profiles in
-      src/data/site.ts AND add a "sameAs" array with the same URLs inside the AutomotiveBusiness
-      object above. Do not add unverified profiles or similarly named businesses.
-      The Google Business Profile link is verified through the Places API (Place ID) before use.
+      Only confirmed, business-owned profiles are listed. Instagram is confirmed and is set in both
+      site.social.profiles (src/data/site.ts) and "sameAs" above. Facebook, TikTok and YouTube are
+      not added until the owner confirms those exact accounts. Do not add unverified profiles or
+      similarly named businesses. The Google Business Profile link is verified through the Places
+      API (Place ID) before use and is added to the UI automatically when available.
     -->
   </head>
   <body>
