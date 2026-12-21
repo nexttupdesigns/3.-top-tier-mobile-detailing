@@ -32,7 +32,9 @@ export function Intro() {
               <Reveal as="li" key={value.index} className="value" delay={i * 90}>
                 <div className="value__top">
                   <span className="value__index">{value.index}</span>
-                  <Icon className="value__icon" />
+                  <span className="value__icon-box">
+                    <Icon className="value__icon" />
+                  </span>
                 </div>
                 <h3 className="value__title">{value.title}</h3>
                 <p className="value__text">{value.text}</p>

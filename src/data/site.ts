@@ -22,6 +22,10 @@ export interface Service {
   description: string;
   longDescription: string;
   includes: string[];
+  /** Short, plain-language description of the vehicle or situation this service suits. */
+  bestFor: string;
+  /** Customer benefits, grounded in the service description. */
+  benefits: string[];
   note?: string;
   /** Optional starting price, e.g. "$149". Leave null to show "Pricing on request". */
   priceFrom: string | null;
@@ -163,6 +167,12 @@ export const site = {
         'Streak-free exterior glass',
         'Tire dressing and trim finish',
       ],
+      bestFor: 'Maintained vehicles that need a sharper, cleaner exterior.',
+      benefits: [
+        'Brings back depth and gloss to the paint',
+        'Clean wheels, tires, glass and trim',
+        'Done at your home or workplace',
+      ],
       note: 'Vehicle size and condition affect the time and price. We confirm the scope and cost with you before we start.',
       priceFrom: null,
       image: '/media/images/service-exterior-detailing-foam-wash-temecula.webp',
@@ -184,10 +194,16 @@ export const site = {
         'Interior glass cleaned streak-free',
         'Light stain treatment as needed',
       ],
+      bestFor: 'Cars with dusty cabins, marked touchpoints or everyday buildup.',
+      benefits: [
+        'Lifts dust and daily wear from the surfaces you touch most',
+        'Products matched to leather, fabric, plastic and glass',
+        'A fresher, more comfortable cabin to get back into',
+      ],
       note: 'Heavy stains, pet hair and odour treatment may need extra time and care. We will advise you before we begin.',
       priceFrom: null,
       image: '/media/images/service-interior-detailing-cabin-cleaning-temecula.webp',
-      imageAlt: 'A detailer carefully wiping down the steering wheel and dashboard of a luxury car interior.',
+      imageAlt: 'Clean black and light leather interior of a BMW with a detailed steering wheel, dashboard and centre console.',
     },
     {
       id: 'full-detailing',
@@ -204,6 +220,12 @@ export const site = {
         'Wheels, tires, glass, and trim finished',
         'Full cabin deep clean and vacuum',
         'Final inspection with you before we pack up',
+      ],
+      bestFor: 'Cars that have not been detailed in a while, recent purchases or pre-sale preparation.',
+      benefits: [
+        'Complete inside-and-out detail in one visit',
+        'Exterior wash plus a full cabin deep clean',
+        'Final walkaround together before we pack up',
       ],
       note: 'This service takes the most time. We confirm your time window when we confirm the booking.',
       priceFrom: null,
@@ -226,10 +248,16 @@ export const site = {
         'Gloss and reflection enhancement',
         'Panel wipe and final inspection under proper lighting',
       ],
+      bestFor: 'Paint that is in good condition but looks dull or lightly swirled.',
+      benefits: [
+        'Reduces light swirl marks and haze',
+        'Sharper reflections and deeper colour',
+        'A measured, single-stage machine polish',
+      ],
       note: 'Paint condition varies from vehicle to vehicle. After inspecting your car, we will recommend the level of work it actually needs.',
       priceFrom: null,
       image: '/media/images/service-paint-enhancement-machine-polishing-temecula.webp',
-      imageAlt: 'A detailing technician using a dual-action polisher on the glossy black fender of a car.',
+      imageAlt: 'Gloved hands guiding a dual-action polisher across glossy dark paint in a detailing studio.',
     },
     {
       id: 'ceramic-coating',
@@ -246,6 +274,12 @@ export const site = {
         'Professional ceramic coating applied to prepared surfaces',
         'Curing guidance and aftercare instructions',
         'Follow-up advice on safe washing',
+      ],
+      bestFor: 'Drivers who want added protection and easier washing for prepared paint.',
+      benefits: [
+        'Deeper gloss and easier washing',
+        'Water-repellent layer on prepared paint',
+        'Aftercare guidance to protect the finish',
       ],
       note: 'Coating options and durability vary. We will recommend the right package after inspecting your vehicle and its paint.',
       priceFrom: null,
@@ -267,10 +301,16 @@ export const site = {
         'Glass cleaned inside and out',
         'Walkaround check and maintenance notes',
       ],
+      bestFor: 'Vehicles we already look after, or cars with an existing coating.',
+      benefits: [
+        'Keeps a coated or freshly detailed car in shape',
+        'Safe foam wash with wheel and tire care',
+        'Quick interior refresh between full details',
+      ],
       note: 'Recommended for vehicles with an existing coating or a recently completed full detail. We can set up a schedule that suits you.',
       priceFrom: null,
       image: '/media/images/service-maintenance-detailing-mobile-wash-temecula.webp',
-      imageAlt: 'A car covered in foam in a residential driveway during a mobile maintenance detailing visit.',
+      imageAlt: 'Snow foam and rinse water running off a detailed alloy wheel beside a pressure washer hose in a driveway.',
     },
   ] satisfies Service[],
 
@@ -291,6 +331,8 @@ export const site = {
     body:
       'A closer look at the vehicles, cabins and finishing details in the Top Tier portfolio — real work from real appointments.',
     disclaimer: 'All photos in this gallery were supplied by Top Tier Mobile Detailing.',
+    viewerHint: 'Select any image to view it full size.',
+    featuredLabel: 'Featured',
     filters: [
       { id: 'all', label: 'All' },
       { id: 'exterior', label: 'Exterior' },
@@ -299,11 +341,11 @@ export const site = {
     ],
     items: [
       {
-        id: 'classic-coupe-front',
-        title: 'Classic coupe — front view',
+        id: 'classic-coupe-gloss-roof',
+        title: 'Classic coupe — gloss finish',
         category: 'exterior',
-        image: '/media/images/gallery-classic-coupe-front-temecula.webp',
-        alt: 'Front view of a lime-green classic sports coupe with round headlights and a chrome bumper, parked under a canopy.',
+        image: '/media/images/gallery-classic-coupe-gloss-roof-temecula.webp',
+        alt: 'High-angle view of the glossy lime-green roof and open door of a classic sports coupe with a wooden steering wheel.',
         width: 1500,
         height: 2000,
       },
@@ -317,29 +359,11 @@ export const site = {
         height: 2000,
       },
       {
-        id: 'towel-business-cards-armrest',
-        title: 'Finishing touches — towel and cards',
+        id: 'leather-armrest-detail',
+        title: 'Leather armrest — stitch detail',
         category: 'details',
-        image: '/media/images/gallery-towel-business-cards-armrest-temecula.webp',
-        alt: 'A folded grey microfiber towel and two Top Tier Mobile Detailing business cards on a black leather armrest.',
-        width: 2000,
-        height: 1500,
-      },
-      {
-        id: 'classic-coupe-rear',
-        title: 'Classic coupe — rear quarter',
-        category: 'exterior',
-        image: '/media/images/gallery-classic-coupe-rear-temecula.webp',
-        alt: 'Rear three-quarter view of a lime-green classic sports coupe with a chrome bumper and tail lights under a canopy.',
-        width: 1500,
-        height: 2000,
-      },
-      {
-        id: 'classic-coupe-hatch-cabin',
-        title: 'Classic coupe — hatch and cabin',
-        category: 'interior',
-        image: '/media/images/gallery-classic-coupe-hatch-cabin-temecula.webp',
-        alt: 'Open rear hatch of a lime-green classic sports coupe showing the black cargo area, front seats and dashboard.',
+        image: '/media/images/gallery-leather-armrest-detail-temecula.webp',
+        alt: 'Close-up of a clean black leather door armrest with double stitching beside grey fabric trim.',
         width: 2000,
         height: 1500,
       },
@@ -353,29 +377,38 @@ export const site = {
         height: 2000,
       },
       {
-        id: 'leather-armrest-detail',
-        title: 'Leather armrest — stitch detail',
+        id: 'towel-business-cards-armrest',
+        title: 'Finishing touches — towel and cards',
         category: 'details',
-        image: '/media/images/gallery-leather-armrest-detail-temecula.webp',
-        alt: 'Close-up of a clean black leather door armrest with double stitching beside grey fabric trim.',
+        image: '/media/images/gallery-towel-business-cards-armrest-temecula.webp',
+        alt: 'A folded grey microfiber towel and two Top Tier Mobile Detailing business cards on a black leather armrest.',
         width: 2000,
         height: 1500,
       },
       {
-        id: 'classic-coupe-gloss-roof',
-        title: 'Classic coupe — gloss finish',
+        id: 'classic-coupe-front',
+        title: 'Classic coupe — front view',
         category: 'exterior',
-        image: '/media/images/gallery-classic-coupe-gloss-roof-temecula.webp',
-        alt: 'High-angle view of the glossy lime-green roof and open door of a classic sports coupe with a wooden steering wheel.',
+        image: '/media/images/gallery-classic-coupe-front-temecula.webp',
+        alt: 'Front view of a lime-green classic sports coupe with round headlights and a chrome bumper, parked under a canopy.',
         width: 1500,
         height: 2000,
       },
       {
-        id: 'pickup-cabin-rear-seats',
-        title: 'Pickup cabin — rear seats',
+        id: 'classic-coupe-hatch-cabin',
+        title: 'Classic coupe — hatch and cabin',
         category: 'interior',
-        image: '/media/images/gallery-pickup-cabin-rear-seats-temecula.webp',
-        alt: 'View through an open rear door of a black leather pickup cabin with rear bench seats and rubber floor mats.',
+        image: '/media/images/gallery-classic-coupe-hatch-cabin-temecula.webp',
+        alt: 'Open rear hatch of a lime-green classic sports coupe showing the black cargo area, front seats and dashboard.',
+        width: 2000,
+        height: 1500,
+      },
+      {
+        id: 'classic-coupe-rear',
+        title: 'Classic coupe — rear quarter',
+        category: 'exterior',
+        image: '/media/images/gallery-classic-coupe-rear-temecula.webp',
+        alt: 'Rear three-quarter view of a lime-green classic sports coupe with a chrome bumper and tail lights under a canopy.',
         width: 1500,
         height: 2000,
       },
@@ -385,6 +418,15 @@ export const site = {
         category: 'details',
         image: '/media/images/gallery-ram-pickup-air-vent-temecula.webp',
         alt: 'Close-up of a clean black dashboard air vent with silver trim and controls in a RAM pickup.',
+        width: 1500,
+        height: 2000,
+      },
+      {
+        id: 'pickup-cabin-rear-seats',
+        title: 'Pickup cabin — rear seats',
+        category: 'interior',
+        image: '/media/images/gallery-pickup-cabin-rear-seats-temecula.webp',
+        alt: 'View through an open rear door of a black leather pickup cabin with rear bench seats and rubber floor mats.',
         width: 1500,
         height: 2000,
       },
@@ -398,7 +440,7 @@ export const site = {
     body:
       'Anyone can rinse a car. A proper detail is a process — and the difference shows in the paint, the cabin and how the car feels to get back into.',
     image: '/media/images/why-choose-top-tier-black-luxury-cars-temecula.webp',
-    imageAlt: 'A black Lamborghini with deep glossy paintwork and orange brake calipers parked in a detailing garage.',
+    imageAlt: 'Close-up of a foam-covered black alloy wheel with an orange brake caliper on a car being washed.',
     badgeTitle: 'We come to you',
     badgeText: 'Mobile detailing across Temecula & nearby',
     reasons: [
@@ -435,9 +477,15 @@ export const site = {
     titleLineOne: 'Every Panel.',
     titleLineTwo: 'Every Detail.',
     paragraphs: [
-      'Top Tier Mobile Detailing is a mobile detailing business based in Temecula, serving nearby communities across Southwest Riverside County. We come to your home, your workplace, or wherever your vehicle is parked.',
-      'We work methodically: wheels first, then the paint, glass, trim and every reachable corner of the cabin. The goal is simple — a vehicle that looks properly cared for and feels good to get into.',
-      'Because we bring the equipment and products to you, a proper detail fits around your day. Tell us about your vehicle and what is bothering you, and we will recommend the service that makes the most sense.',
+      'Top Tier Mobile Detailing is a local, mobile detailing business based in Temecula, serving nearby communities across Southwest Riverside County. We come to your home, your workplace, or wherever your vehicle is parked.',
+      'We work methodically: wheels first, then the paint, glass, trim and every reachable corner of the cabin. Every surface gets a product chosen for it. The goal is simple — a vehicle that looks properly cared for and feels good to get into.',
+      'Because we bring the equipment and products to you, a proper detail fits around your day. Tell us what you drive and what is bothering you, and we will recommend the service that makes the most sense.',
+    ],
+    tag: 'Temecula based · Mobile service',
+    expectations: [
+      'We come to your home or workplace with the equipment and products.',
+      'Paint, glass, leather, fabric and trim each get a product chosen for that surface.',
+      'We inspect the finished work with you before we pack up.',
     ],
     /** Optional personal note from the owner — add text here and it appears as a pull quote. */
     ownerNote: '',
@@ -453,7 +501,7 @@ export const site = {
     titleLineOne: 'Premium Detailing.',
     titleLineTwo: 'Brought to Your Door.',
     body:
-      'Top Tier Mobile Detailing is based in Temecula, California, and serves nearby communities across Southwest Riverside County. We come to your location, so there is no shop to drive to and no waiting room.',
+      'Top Tier Mobile Detailing is based in Temecula, California, and serves nearby communities across Southwest Riverside County. We come to you — so there is no shop to drive to and no waiting room.',
     availability:
       'Availability depends on your service address. When you request a detail, include your city or ZIP code and we will confirm whether we can reach you — and when.',
     areas: [
@@ -464,6 +512,20 @@ export const site = {
       { name: 'Lake Elsinore', x: 121, y: 171, labelDx: 16, labelDy: 6, anchor: 'start' },
     ] satisfies ServiceArea[],
     surrounding: 'Plus surrounding communities',
+    steps: [
+      {
+        title: 'Share your address',
+        text: 'Send your city or ZIP code with your booking request.',
+      },
+      {
+        title: 'We confirm coverage',
+        text: 'We check availability for your service address and reply.',
+      },
+      {
+        title: 'Pick your time',
+        text: 'You receive a clear quote and a time window for your detail.',
+      },
+    ],
   },
 
   booking: {
@@ -494,7 +556,12 @@ export const site = {
     bannerBody: 'Send your vehicle details and location in the booking request. We will confirm availability for your area.',
   },
 
-  /** Copy for the Google Reviews section. The section only renders when /api/google-reviews returns real reviews. */
+  /**
+   * Copy for the Google Reviews section.
+   * When /api/google-reviews returns real reviews, the rating, count and review cards render.
+   * Until then the section shows an honest "coming soon" state with a reserved link area and
+   * never displays invented reviews, names, stars or counts.
+   */
   reviews: {
     eyebrow: 'Google Reviews',
     titleLineOne: 'Trusted by Drivers.',
@@ -505,6 +572,23 @@ export const site = {
     writeReview: 'Leave Us a Review',
     postedOn: 'Posted on Google',
     excerptNote: 'Excerpts shown. Read the full reviews on Google.',
+    googleProfileUrlNote: 'Set the confirmed Google Business Profile URL in site.social.profiles (google) to turn the link area into a live link before the API is connected.',
+    empty: {
+      lead: 'Genuine feedback from real customers, loaded directly from our Google Business Profile once the listing is live.',
+      status: 'Google Business Profile coming soon',
+      body: 'We are setting up our Google Business Profile. Once the listing is live, genuine customer reviews and the link to our Google listing will appear here. Nothing is shown until then.',
+      linkTitle: 'Our Google listing',
+      linkPending: 'Listing link coming soon',
+      linkLabel: 'Open Our Google Business Profile',
+      linkHint: 'This space is reserved for the link to our verified Google Business Profile.',
+      expectTitle: 'What will appear here',
+      expectations: [
+        'The star rating shown on Google',
+        'Genuine reviews from real customers',
+        'A direct link to our Google listing',
+      ],
+      cta: 'Book Your Detail',
+    },
   },
 
   footer: {

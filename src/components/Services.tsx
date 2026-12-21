@@ -63,11 +63,26 @@ function ServiceDialog({
           </h3>
           <p className="service-dialog__lead">{service.longDescription}</p>
 
+          <p className="service-dialog__best">
+            <span>Best for</span>
+            {service.bestFor}
+          </p>
+
           <h4 className="service-dialog__sub">What&rsquo;s included</h4>
           <ul className="check-list">
             {service.includes.map((line) => (
               <li key={line}>
                 <Check className="check-list__icon" />
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+
+          <h4 className="service-dialog__sub">Customer benefits</h4>
+          <ul className="service-dialog__benefits">
+            {service.benefits.map((line) => (
+              <li key={line}>
+                <Check className="service-dialog__benefit-icon" />
                 <span>{line}</span>
               </li>
             ))}
@@ -153,6 +168,10 @@ export function Services({ onBook }: ServicesProps) {
               </p>
               <h3 className="service-row__title">{service.name}</h3>
               <p className="service-row__text">{service.description}</p>
+              <p className="service-row__best">
+                <span>Best for</span>
+                {service.bestFor}
+              </p>
               <ul className="service-row__points">
                 {service.includes.slice(0, 3).map((point) => (
                   <li key={point}>
@@ -193,6 +212,18 @@ export function Services({ onBook }: ServicesProps) {
             </p>
             <h3 className="service-feature__title">{feature.name}</h3>
             <p className="service-feature__text">{feature.description}</p>
+            <ul className="service-feature__benefits">
+              {feature.benefits.slice(0, 2).map((benefit) => (
+                <li key={benefit}>
+                  <Check className="service-feature__check" />
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+            <p className="service-feature__best">
+              <span>Best for</span>
+              {feature.bestFor}
+            </p>
             <div className="service-feature__actions">
               <button type="button" className="btn btn--primary" onClick={() => setActiveService(feature)}>
                 Learn More
@@ -226,6 +257,18 @@ export function Services({ onBook }: ServicesProps) {
               </div>
               <h3 className="service-card__title">{service.name}</h3>
               <p className="service-card__text">{service.description}</p>
+              <ul className="service-card__benefits">
+                {service.benefits.slice(0, 2).map((benefit) => (
+                  <li key={benefit}>
+                    <Check className="service-card__check" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="service-card__best">
+                <span>Best for</span>
+                {service.bestFor}
+              </p>
               <div className="service-card__footer">
                 <button type="button" className="link-arrow" onClick={() => setActiveService(service)}>
                   Learn More

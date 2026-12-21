@@ -100,21 +100,30 @@ export function Gallery() {
         </div>
 
         <Reveal className="gallery__filters" delay={60}>
-          <div className="filter-bar" role="group" aria-label="Filter gallery by category">
-            {work.filters.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`filter-chip${filter === item.id ? ' is-active' : ''}`}
-                aria-pressed={filter === item.id}
-                onClick={() => {
-                  setFilter(item.id);
-                  setLightboxIndex(null);
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="gallery__toolbar">
+            <div className="filter-bar" role="group" aria-label="Filter gallery by category">
+              {work.filters.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`filter-chip${filter === item.id ? ' is-active' : ''}`}
+                  aria-pressed={filter === item.id}
+                  onClick={() => {
+                    setFilter(item.id);
+                    setLightboxIndex(null);
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <p className="gallery__count" aria-live="polite">
+              <span className="gallery__count-num">
+                {String(photos.length).padStart(2, '0')} {photos.length === 1 ? 'photo' : 'photos'}
+              </span>
+              <span className="gallery__count-sep" aria-hidden="true" />
+              {work.viewerHint}
+            </p>
           </div>
         </Reveal>
 
@@ -124,7 +133,7 @@ export function Gallery() {
               <button
                 key={item.id}
                 type="button"
-                className="gallery__item"
+                className={`gallery__item${i === 0 && filter === 'all' ? ' gallery__item--featured' : ''}`}
                 onClick={() => setLightboxIndex(i)}
                 aria-label={`Open image in viewer: ${item.title}`}
                 style={
@@ -144,6 +153,12 @@ export function Gallery() {
                   decoding="async"
                 />
                 <span className="gallery__scrim" aria-hidden="true" />
+                {i === 0 && filter === 'all' ? (
+                  <span className="gallery__tag">
+                    <span className="gallery__tag-dot" aria-hidden="true" />
+                    {work.featuredLabel}
+                  </span>
+                ) : null}
                 <span className="gallery__caption">
                   <span className="gallery__category">{categoryLabels[item.category]}</span>
                   <span className="gallery__title">{item.title}</span>

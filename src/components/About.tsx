@@ -1,6 +1,6 @@
 import { site } from '../data/site';
 import { Reveal } from './Reveal';
-import { ArrowRight, MapPin } from './Icons';
+import { ArrowRight, Check, MapPin } from './Icons';
 
 export function About() {
   const { about } = site;
@@ -12,6 +12,10 @@ export function About() {
           <Reveal className="about__media">
             <div className="about__frame">
               <img src={about.image} alt={about.imageAlt} width={1600} height={1200} loading="lazy" decoding="async" />
+              <span className="about__tag">
+                <MapPin className="about__tag-icon" />
+                {about.tag}
+              </span>
             </div>
             <p className="about__caption">
               <span className="about__caption-mark" aria-hidden="true" />
@@ -33,6 +37,18 @@ export function About() {
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
+            </Reveal>
+
+            <Reveal delay={150} className="about__expect">
+              <p className="about__expect-title">What you can expect</p>
+              <ul>
+                {about.expectations.map((item) => (
+                  <li key={item}>
+                    <Check className="about__expect-icon" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
 
             <Reveal delay={180} className="about__quote">

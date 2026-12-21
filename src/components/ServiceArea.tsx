@@ -146,7 +146,21 @@ export function ServiceArea() {
               <p>{serviceArea.availability}</p>
             </Reveal>
 
-            <Reveal delay={220}>
+            <Reveal as="ol" delay={200} className="area__steps" aria-label="How we confirm your service address">
+              {serviceArea.steps.map((step, i) => (
+                <li key={step.title} className="area__step">
+                  <span className="area__step-index" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="area__step-body">
+                    <span className="area__step-title">{step.title}</span>
+                    <span className="area__step-text">{step.text}</span>
+                  </span>
+                </li>
+              ))}
+            </Reveal>
+
+            <Reveal delay={240}>
               <a className="btn btn--primary" href="#booking">
                 Check Availability For Your Address
                 <ArrowRight className="btn__icon" />

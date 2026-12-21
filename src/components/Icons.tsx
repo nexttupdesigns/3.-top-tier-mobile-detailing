@@ -173,6 +173,16 @@ export function Car(props: IconProps) {
   );
 }
 
+export function Award(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="M8.5 13.5L7 21l5-2.6L17 21l-1.5-7.5" />
+      <path d="M9.8 9l1.5 1.5 3-3" />
+    </svg>
+  );
+}
+
 export function Expand(props: IconProps) {
   return (
     <svg {...base} {...props}>

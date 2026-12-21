@@ -66,12 +66,12 @@ All files are in `public/media/images/`. Pexels page URLs follow the pattern `ht
 | Local file | Pexels ID | Creator | What it shows |
 | --- | --- | --- | --- |
 | `service-exterior-detailing-foam-wash-temecula.webp` | [4876648](https://www.pexels.com/photo/luxury-car-under-foam-at-car-wash-4876648/) | Erik Mclean | Black sports car covered in snow foam in a driveway |
-| `service-interior-detailing-cabin-cleaning-temecula.webp` | [6873185](https://www.pexels.com/photo/a-man-in-black-jacket-cleaning-the-seat-of-a-car-6873185/) | Tima Miroshnichenko | Detailer wiping the steering wheel and dashboard |
+| `service-interior-detailing-cabin-cleaning-temecula.webp` | [35010402](https://www.pexels.com/photo/luxury-car-interior-with-steering-wheel-detail-35010402/) | Andrea Prochilo | Clean black and light leather interior with steering wheel, dashboard and centre console |
 | `service-full-interior-exterior-detailing-temecula.webp` | [6873174](https://www.pexels.com/photo/a-mercedes-benz-getting-washed-6873174/) | Tima Miroshnichenko | Luxury coupe covered in foam, front view |
-| `service-paint-enhancement-machine-polishing-temecula.webp` | [6870296](https://www.pexels.com/photo/a-person-buffing-a-car-6870296/) | Gustavo Fring | Dual-action polisher working on a glossy black fender |
+| `service-paint-enhancement-machine-polishing-temecula.webp` | [14615262](https://www.pexels.com/photo/person-polishing-the-surface-of-a-car-14615262/) | Dextar Studio | Gloved hands guiding a dual-action polisher across glossy dark paint; cropped to 4:5, resized 1200×1500 |
 | `service-ceramic-coating-application-temecula.webp` | [29909550](https://www.pexels.com/photo/close-up-of-sleek-car-hood-with-water-droplets-29909550/) | Kagan Karatay | Water beading on a glossy black bonnet |
-| `service-maintenance-detailing-mobile-wash-temecula.webp` | [4876652](https://www.pexels.com/photo/4876652/) | Erik Mclean | Car covered in foam outside a home (mobile wash) |
-| `why-choose-top-tier-black-luxury-cars-temecula.webp` | [4756885](https://www.pexels.com/photo/black-cars-parked-in-a-garage-4756885/) | SVJAE | Black Lamborghini front with deep gloss paintwork and orange brake calipers (tight crop of a wider workshop photo, to leave out shelving and boxes) |
+| `service-maintenance-detailing-mobile-wash-temecula.webp` | [5693651](https://www.pexels.com/photo/luxury-car-in-foam-on-outdoor-wash-5693651/) | Jarne Aerts | Foam-covered alloy wheel and rinse water beside a pressure washer hose; cropped to 4:5, resized 1200×1500 |
+| `why-choose-top-tier-black-luxury-cars-temecula.webp` | [14231678](https://www.pexels.com/photo/close-up-shot-of-a-car-wheel-during-car-wash-14231678/) | Luke Miller | Foam-covered black alloy wheel with an orange brake caliper during a wash; resized 1400×1050 |
 
 > Note: some stock photos show vehicles or tools with manufacturer badges or product labels. These are inherent to the stock images.
 

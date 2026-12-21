@@ -1,6 +1,8 @@
 import { site } from '../data/site';
 import { Reveal } from './Reveal';
-import { ArrowRight } from './Icons';
+import { ArrowRight, Award, Car, Clock, Shield, Sparkle } from './Icons';
+
+const reasonIcons = [Car, Sparkle, Shield, Clock, Award];
 
 export function WhyChoose() {
   const { why } = site;
@@ -21,17 +23,23 @@ export function WhyChoose() {
             </Reveal>
 
             <ol className="why__list">
-              {why.reasons.map((reason, i) => (
-                <Reveal as="li" key={reason.index} className="why__item" delay={i * 80}>
-                  <span className="why__index" aria-hidden="true">
-                    {reason.index}
-                  </span>
-                  <div className="why__item-body">
-                    <h3 className="why__item-title">{reason.title}</h3>
-                    <p className="why__item-text">{reason.text}</p>
-                  </div>
-                </Reveal>
-              ))}
+              {why.reasons.map((reason, i) => {
+                const Icon = reasonIcons[i % reasonIcons.length];
+                return (
+                  <Reveal as="li" key={reason.index} className="why__item" delay={i * 80}>
+                    <span className="why__index" aria-hidden="true">
+                      {reason.index}
+                    </span>
+                    <div className="why__item-body">
+                      <h3 className="why__item-title">{reason.title}</h3>
+                      <p className="why__item-text">{reason.text}</p>
+                    </div>
+                    <span className="why__icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                  </Reveal>
+                );
+              })}
             </ol>
 
             <Reveal delay={120}>

@@ -29,7 +29,7 @@ Requires Node.js 20.19+ (or 22.12+).
 | Services | `#services` | Six services, mixed layouts, detail dialog with "Book This Service" |
 | Gallery | `#work` | Portfolio masonry of business-supplied photos, category filters (All / Exterior / Interior / Details), lightbox |
 | Why Top Tier | `#why` | Five reasons + black supercar image |
-| Google Reviews | `#reviews` | **Only appears when real reviews are connected** (see below) |
+| Google Reviews | `#reviews` | **Real reviews when connected; otherwise an honest "coming soon" state with a reserved Google listing link area** (see below) |
 | About | `#about` | Company copy + business photo of the on-site mobile setup |
 | Service area | `#service-area` | City list + schematic SVG map centred on Temecula |
 | Booking | `#booking` | Full inquiry form, validation, loading, success/error and demo mode |
@@ -161,7 +161,9 @@ A hidden honeypot field is included for spam protection. No booking data is stor
 
 ## Google Reviews
 
-The Google Reviews section shows **real reviews only**. It is driven by `/api/google-reviews`, a small Vercel serverless function in `api/google-reviews.js` that calls the official **Google Places API (New)**. No review, name, rating or count is written into this repository, and the section stays completely hidden until the API returns genuine data.
+The Google Reviews section shows **real reviews only**. It is driven by `/api/google-reviews`, a small Vercel serverless function in `api/google-reviews.js` that calls the official **Google Places API (New)**. No review, name, rating or count is written into this repository. Until the API returns genuine data, the section shows a polished, clearly labelled "Google Business Profile coming soon" state with a link area reserved for the verified Google listing — never placeholder reviews, stars or counts.
+
+When the owner supplies the verified Google Business Profile URL, add it to `site.social.profiles` (the `google` entry) in `src/data/site.ts`: the reserved link area then becomes a live link immediately, even before the Places API is connected. Add the same verified URL to `sameAs` in `index.html`.
 
 ### What the owner must provide
 
@@ -179,7 +181,7 @@ The Google Reviews section shows **real reviews only**. It is driven by `/api/go
    ```
 
    Do not use the `VITE_` prefix for these. They are read only on the server and never reach the browser.
-3. Redeploy. The section appears between **Why Top Tier** and **About** as soon as the endpoint returns reviews.
+3. Redeploy. As soon as the endpoint returns genuine reviews, the coming-soon state between **Why Top Tier** and **About** is replaced by the live rating summary and review cards.
 
 ### How it works
 
@@ -192,7 +194,7 @@ The Google Reviews section shows **real reviews only**. It is driven by `/api/go
 
 ### Local development
 
-`npm run dev` and `npm run preview` serve the same function through a small Vite middleware (see `vite.config.ts`), so the endpoint behaves exactly as it does on Vercel. Without the two variables it answers `{ configured: false }` and the section stays hidden with no console errors. To test real reviews locally, put `GOOGLE_MAPS_API_KEY` and `GOOGLE_PLACE_ID` in `.env.local` (git-ignored) and restart the dev server.
+`npm run dev` and `npm run preview` serve the same function through a small Vite middleware (see `vite.config.ts`), so the endpoint behaves exactly as it does on Vercel. Without the two variables it answers `{ configured: false }` and the section shows its coming-soon state with no console errors. To test real reviews locally, put `GOOGLE_MAPS_API_KEY` and `GOOGLE_PLACE_ID` in `.env.local` (git-ignored) and restart the dev server.
 
 All section copy (eyebrow, heading, button labels) lives in `site.reviews` in `src/data/site.ts`.
 
@@ -251,7 +253,7 @@ src/
     Services.tsx            Mixed service layouts + service detail dialog
     Gallery.tsx             Portfolio masonry + category filters + lightbox
     WhyChoose.tsx / About.tsx / ServiceArea.tsx (with SVG map)
-    GoogleReviews.tsx       Renders real Google reviews from /api/google-reviews (hidden until configured)
+    GoogleReviews.tsx       Real Google reviews from /api/google-reviews, or an honest coming-soon state with a reserved Google listing link area until configured
     GoogleRatingBadge.tsx   Small Google rating badge beside the booking CTA (hidden until configured)
     GoogleBrand.tsx         Google "G" mark and accessible star row
     SocialLinks.tsx         Confirmed social profile icons (header, mobile menu, Footer) + shared profile hook
