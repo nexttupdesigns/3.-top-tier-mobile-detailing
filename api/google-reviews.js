@@ -7,9 +7,9 @@
 //   GOOGLE_MAPS_API_KEY  Required. Server-side Google Maps Platform key with "Places API (New)" enabled.
 //   GOOGLE_PLACE_ID      Optional. Defaults to the verified Top Tier Mobile Detail place below.
 //
-// Without GOOGLE_MAPS_API_KEY the endpoint answers 200 { configured: false }. The website then
-// keeps its honest "coming soon" state with the Google listing link. No review content is
-// hard-coded here and no API key ever leaves the server.
+// Without GOOGLE_MAPS_API_KEY the endpoint answers 200 { configured: false }. The /reviews/ page
+// then shows the official Google Maps listing embed and Google Maps links, and the home page
+// directs visitors to it. No review content is hard-coded here and no API key ever leaves the server.
 
 const PLACES_ENDPOINT = 'https://places.googleapis.com/v1/places/';
 // Verified Top Tier Mobile Detail listing (Temecula, CA) — provided by the business owner.

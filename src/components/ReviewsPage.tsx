@@ -6,9 +6,13 @@ import { Header } from './Header';
 import { GoogleMark, Stars } from './GoogleBrand';
 import { ReviewCard } from './ReviewCard';
 import { Reveal } from './Reveal';
-import { ArrowRight, ArrowUpRight, Check, Phone } from './Icons';
+import { ArrowRight, ArrowUpRight, Phone } from './Icons';
 
 const MAX_VISIBLE_REVIEWS = 5;
+
+/** Official Google Maps embed for the Top Tier Mobile Detail listing (code supplied by the business owner). */
+const GOOGLE_MAPS_EMBED =
+  'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d53204.906381700224!2d-117.2193165!3d33.5454082!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xad6fb05af07bc21f%3A0x54ef11ef2ee75a2e!2sTop%20Tier%20Mobile%20Detail!5e0!3m2!1sen!2sus!4v1797829558350!5m2!1sen!2sus';
 
 function ratingOf(review: GoogleReview): number {
   return Math.max(1, Math.min(5, Math.round(review.rating)));
@@ -19,11 +23,11 @@ function fillTemplate(template: string, values: Record<string, string>): string 
 }
 
 /**
- * Dedicated /reviews/ page: a Google Reviews browser.
- * When /api/google-reviews returns real data, it shows the Google rating summary, a vertical feed
- * of the genuine reviews, a filter by star rating, and links to the original reviews and listing.
- * Without credentials it shows an honest coming-soon panel and the verified Google listing links.
- * It never shows sample reviews, invented stars or an invented count.
+ * Dedicated /reviews/ page.
+ * It always shows the official Google Maps listing embed with clear buttons to read every review
+ * on Google Maps and to leave a review. When /api/google-reviews returns real data, it also shows
+ * the Google rating summary, a feed of genuine reviews and a filter by star rating. It never
+ * shows sample reviews, invented stars or an invented count.
  */
 export function ReviewsPage() {
   const { reviews: copy, google, contact } = site;
@@ -83,13 +87,13 @@ export function ReviewsPage() {
                 </h1>
                 <p className="lead reviews-hero__lead">{page.lead}</p>
                 <div className="reviews-hero__actions">
-                  <a className="btn btn--primary" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">
+                  <a className="btn btn--primary" href={listingUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.readReviews}
+                    <ArrowUpRight className="btn__icon" />
+                  </a>
+                  <a className="btn btn--outline" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">
                     {copy.writeReview}
                     <ArrowRight className="btn__icon" />
-                  </a>
-                  <a className="btn btn--outline" href={listingUrl} target="_blank" rel="noopener noreferrer">
-                    {page.openListing}
-                    <ArrowUpRight className="btn__icon" />
                   </a>
                 </div>
               </Reveal>
@@ -132,9 +136,9 @@ export function ReviewsPage() {
                     </div>
                     <p className="reviews__status reviews-hero__status">
                       <span className="reviews__status-dot" aria-hidden="true" />
-                      {page.coming.status}
+                      {page.listingStatus}
                     </p>
-                    <p className="reviews-hero__panel-note">{page.connectNote}</p>
+                    <p className="reviews-hero__panel-note">{page.listingNote}</p>
                   </>
                 )}
               </Reveal>
@@ -142,8 +146,62 @@ export function ReviewsPage() {
           </div>
         </section>
 
+        {/* Official Google Maps listing: framed embed + clear review buttons (always shown). */}
+        <section className="section reviews-map" aria-labelledby="reviews-map-title">
+          <div className="container">
+            <Reveal className="reviews-map__panel">
+              <div className="reviews-map__head">
+                <div className="reviews-map__intro">
+                  <p className="eyebrow">{page.map.eyebrow}</p>
+                  <h2 id="reviews-map-title" className="reviews-browser__title reviews-map__title">
+                    {page.map.titleLineOne}
+                    <br />
+                    <span className="text-silver">{page.map.titleLineTwo}</span>
+                  </h2>
+                  <p className="reviews-map__lead">{page.map.lead}</p>
+                </div>
+                <div className="reviews-map__actions">
+                  <a className="btn btn--primary btn--lg" href={listingUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.readReviews}
+                    <ArrowUpRight className="btn__icon" />
+                  </a>
+                  <a className="btn btn--outline btn--lg" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.writeReview}
+                    <ArrowRight className="btn__icon" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="reviews-map__frame">
+                <iframe
+                  title={`Google Maps listing for ${listingName}`}
+                  src={GOOGLE_MAPS_EMBED}
+                  width="600"
+                  height="450"
+                  style={{ border: '0' }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+
+              <div className="reviews-map__foot">
+                <div className="reviews-map__identity">
+                  <GoogleMark className="reviews-map__g" />
+                  <div>
+                    <p className="reviews-map__kicker">{page.profileKicker}</p>
+                    <p className="reviews-map__name">{listingName}</p>
+                    <p className="reviews-map__meta">{page.profileMeta}</p>
+                  </div>
+                </div>
+                <p className="reviews-map__note">{page.map.note}</p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         {hasLiveReviews && place ? (
-          /* Live review browser: profile sidebar + scrollable single-column feed. */
+          /* Live review browser (only when the Places API returns real data): profile sidebar + feed. */
           <section className="section reviews-browser" aria-labelledby="reviews-feed-title">
             <div className="container">
               <div className="reviews-browser__layout">
@@ -287,76 +345,7 @@ export function ReviewsPage() {
               </div>
             </div>
           </section>
-        ) : (
-          /* Honest coming-soon state: no sample reviews, stars or counts. */
-          <section className="section reviews-browser" aria-labelledby="reviews-coming-title">
-            <div className="container">
-              <Reveal className="reviews__empty reviews-page__coming">
-                <div className="reviews__empty-main">
-                  <p className="reviews__status">
-                    <span className="reviews__status-dot" aria-hidden="true" />
-                    {page.coming.status}
-                  </p>
-                  <div className="reviews__empty-brand">
-                    <GoogleMark className="reviews__empty-g" />
-                    <span>Google Reviews</span>
-                  </div>
-                  <h2 id="reviews-coming-title" className="reviews__empty-title">
-                    {page.coming.title}
-                  </h2>
-                  <p className="reviews__empty-text">{page.coming.body}</p>
-                  <p className="reviews__expect-title">{page.coming.expectTitle}</p>
-                  <ul className="reviews__expect">
-                    {page.coming.expectations.map((item) => (
-                      <li key={item}>
-                        <Check className="reviews__expect-icon" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="reviews-page__coming-actions">
-                    <a className="btn btn--primary" href="/#booking">
-                      {copy.empty.cta}
-                      <ArrowRight className="btn__icon" />
-                    </a>
-                    <a className="btn btn--outline" href="/#services">
-                      {page.cta.services}
-                      <ArrowRight className="btn__icon" />
-                    </a>
-                  </div>
-                </div>
-
-                <aside className="reviews__link-card" aria-label={copy.empty.linkTitle}>
-                  <div className="reviews__link-top">
-                    <GoogleMark className="reviews__link-g" />
-                    <span className="reviews__link-kicker">{page.profileKicker}</span>
-                  </div>
-                  <p className="reviews__link-title">{listingName}</p>
-                  <p className="reviews__link-hint reviews-page__profile-hint">{page.profileMeta}</p>
-                  <a
-                    className="btn btn--outline reviews__link-action"
-                    href={listingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {copy.empty.linkLabel}
-                    <ArrowUpRight className="btn__icon" />
-                  </a>
-                  <a
-                    className="reviews__link-secondary"
-                    href={writeReviewUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {copy.writeReview}
-                    <ArrowRight className="reviews__link-secondary-icon" />
-                  </a>
-                  <p className="reviews__link-hint">{copy.empty.linkHint}</p>
-                </aside>
-              </Reveal>
-            </div>
-          </section>
-        )}
+        ) : null}
 
         {/* Closing call to action, always available on this page. */}
         <section className="reviews-cta" aria-labelledby="reviews-cta-title">

@@ -576,11 +576,11 @@ export const site = {
   },
 
   /**
-   * Copy for the Google Reviews section.
-   * When /api/google-reviews returns real place data and reviews (official Google Places API
-   * (New)), the rating, count and up to five review cards render with Google Maps attribution.
-   * Until then the section shows an honest coming-soon state with the verified Google listing
-   * link. Never hard-code reviews, names, stars or counts here.
+   * Copy for the Google Reviews section and the dedicated /reviews/ page.
+   * The /reviews/ page always shows the official Google Maps listing embed and links to Google
+   * Maps for every review and for leaving a review. When /api/google-reviews returns real place
+   * data and reviews (official Google Places API (New)), the rating, count and up to five review
+   * cards also render. Never hard-code reviews, names, stars or counts here.
    */
   reviews: {
     eyebrow: 'Google Reviews',
@@ -589,37 +589,45 @@ export const site = {
     body: 'Genuine feedback from customers who booked a mobile detail with Top Tier, loaded from Google Maps.',
     basedOn: 'Google reviews',
     readAll: 'Read All Reviews',
+    readReviews: 'Read Google Reviews',
     writeReview: 'Leave a Google Review',
     postedOn: 'Posted on Google',
     attribution: 'Reviews from Google Maps',
     orderNote: 'Shown in the order Google provides them.',
-    pageLink: 'Open the full Reviews page',
+    pageLink: 'Visit Our Reviews Page',
     empty: {
-      lead: 'Genuine feedback from real customers, loaded directly from our Google Business Profile.',
-      status: 'Google reviews coming soon',
-      body: 'Our Google Business Profile is live. The verified star rating and latest customer reviews will appear here automatically once the Google reviews connection is active. Nothing is shown until then.',
-      linkTitle: 'Our Google listing',
-      linkPending: 'Listing link coming soon',
-      linkLabel: 'Open Our Google Business Profile',
-      linkHint: 'See our listing on Google Maps, or leave a review of your own.',
-      pageLabel: 'Visit Our Reviews Page',
-      expectTitle: 'What will appear here',
+      lead: 'See what drivers say about Top Tier on Google. Visit our Reviews page to open our Google Maps listing.',
+      status: 'Official Google Maps listing',
+      title: 'Read Our Reviews on Google.',
+      body: 'Customer feedback lives on our Google Business Profile. Visit our dedicated Reviews page to see our listing, then open Google Maps to read every review.',
+      linkTitle: 'Top Tier Mobile Detail',
+      linkLabel: 'Read Google Reviews',
+      linkHint: 'Opens our Google Maps listing in a new tab, where every review is shown.',
+      expectTitle: 'On our Reviews page',
       expectations: [
-        'The star rating shown on Google',
-        'Genuine reviews from real customers',
-        'A direct link to our Google listing',
+        'Our official Google Maps listing',
+        'A direct button to read every review on Google',
+        'A direct button to leave your own review',
       ],
-      cta: 'Book Your Detail',
+      cta: 'Visit Our Reviews Page',
     },
-    /** Copy for the dedicated /reviews/ page. Real rating, names, dates and review text come only from /api/google-reviews. */
+    /** Copy for the dedicated /reviews/ page. Rating, names, dates and review text come only from /api/google-reviews, never from static data. */
     page: {
       eyebrow: 'Google Reviews',
       titleLineOne: 'Real Reviews.',
       titleLineTwo: 'Straight From Google.',
-      lead: 'Genuine feedback from drivers who booked a mobile detail with Top Tier across Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake and Perris.',
+      lead: 'See what drivers say about Top Tier Mobile Detailing across Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake and Perris. Read every review on Google Maps, or leave your own.',
       profileKicker: 'Google Business Profile',
       profileMeta: 'Mobile detailing · Temecula, California',
-      connectNote: 'Our Google listing is live. The verified rating and genuine customer reviews load here automatically once the Google reviews connection is active.',
+      listingStatus: 'Official Google Maps listing',
+      listingNote: 'Open Google Maps to read every review, or leave your own. Our Google Maps listing is just below.',
+      map: {
+        eyebrow: 'Google Maps',
+        titleLineOne: 'See Our Listing.',
+        titleLineTwo: 'On Google Maps.',
+        lead: 'This map shows our official Top Tier Mobile Detail listing on Google Maps. The map is a preview. Open Google Maps to read every customer review, or leave your own.',
+        note: 'Google Maps may show only a summary of our listing here. The buttons open Google Maps, where every review and the full profile are shown.',
+      },
       feedEyebrow: 'Review Feed',
       feedTitle: 'What Drivers Say',
       filterLabel: 'Filter loaded reviews by star rating',
@@ -631,18 +639,6 @@ export const site = {
       feedNote:
         'This page shows the reviews Google returns through its official Places API (up to five). Our full rating history and every review are on Google Maps.',
       readAllGoogle: 'Read All Reviews on Google',
-      openListing: 'Open Our Google Listing',
-      coming: {
-        status: 'Google reviews coming soon',
-        title: 'Real reviews, straight from Google.',
-        body: 'Our Google Business Profile is live. This page will show our verified star rating and genuine customer reviews automatically once the Google reviews connection is active. Nothing is shown until then — no sample reviews and no invented stars.',
-        expectTitle: 'What will appear here',
-        expectations: [
-          'The star rating shown on Google',
-          'Genuine reviews from real customers',
-          'A direct link to each review on Google Maps',
-        ],
-      },
       cta: {
         eyebrow: 'Your Vehicle Next?',
         title: 'Ready for Your Own Top Tier Detail?',

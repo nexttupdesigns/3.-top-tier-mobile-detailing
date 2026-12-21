@@ -29,8 +29,8 @@ Requires Node.js 20.19+ (or 22.12+).
 | Services | `#services` | Six services, mixed layouts, detail dialog with "Book This Service" |
 | Gallery | `#work` | Portfolio masonry of business-supplied photos, category filters (All / Exterior / Interior / Details), lightbox |
 | Why Top Tier | `#why` | Five reasons + black supercar image |
-| Google Reviews | `#reviews` | **Genuine Google reviews (up to 5) with rating, count and Google Maps links when the Places API is configured; otherwise an honest "coming soon" state with live Google listing and write-review links.** Links to the dedicated Reviews page (see below) |
-| Reviews page | `/reviews/` | Dedicated Google Reviews browser linked from the header, mobile menu and footer: full review feed (up to 5 from the Places API), rating summary, star filter, Google listing and write-review buttons, and an honest coming-soon state when the API is not configured |
+| Google Reviews | `#reviews` | When the Places API is configured: genuine Google rating, count and up to 5 review cards. Otherwise: an "Official Google Maps listing" panel that directs visitors to the dedicated Reviews page and the real Google Maps listing and write-review links. Never shows invented data |
+| Reviews page | `/reviews/` | Dedicated Google Reviews page linked from the header, mobile menu and footer: official Google Maps listing embed, **Read Google Reviews** and **Leave a Google Review** buttons, and (when the Places API is configured) rating summary, review feed up to 5 reviews and star filter |
 | About | `#about` | Company copy + business photo of the on-site mobile setup |
 | Service area | `#service-area` | City list (Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, Canyon Lake, Perris) + schematic SVG map centred on Temecula |
 | Booking | `#booking` | Full inquiry form, validation, loading, success/error and demo mode |
@@ -164,7 +164,7 @@ A hidden honeypot field is included for spam protection. No booking data is stor
 
 ## Google Reviews
 
-The Google Reviews section shows **genuine reviews only**, loaded live from the official **Google Places API (New)** through `/api/google-reviews` (a Vercel serverless function in `api/google-reviews.js`). No review, name, date, rating or count is hard-coded in this repository.
+The Google Reviews experience shows **genuine reviews only**. The `/reviews/` page always embeds the official Google Maps listing for Top Tier Mobile Detail (embed code supplied by the business owner) with clear buttons to open Google Maps and read or leave reviews. It works with no API key. When the optional **Google Places API (New)** connection is configured through `/api/google-reviews` (a Vercel serverless function in `api/google-reviews.js`), the page also shows the live rating summary and up to five review cards. No review, name, date, rating or count is hard-coded in this repository.
 
 Verified business listing supplied by the owner:
 
@@ -179,8 +179,9 @@ These values also live in `site.google` in `src/data/site.ts`. Keep `api/google-
 
 The header, mobile menu and footer link to `/reviews/`, a separate static page (`reviews/index.html` + `src/reviews-main.tsx` + `src/components/ReviewsPage.tsx`) built with the same design system. It is a real page URL for search engines and social sharing, with its own title, description, canonical URL and JSON-LD.
 
-- **When the API returns real data:** the hero shows the Google rating summary; the review browser has a sticky sidebar (Google profile card with listing name, rating, review count, **Read All Reviews**, **Leave a Google Review** and the "Reviews from Google Maps" attribution) and a single-column feed of the loaded reviews. Each card shows the reviewer's avatar or initial, name, star rating, full text, date, "Translated by Google" when applicable and a **Posted on Google** link. Star filter chips (All / 5 stars / 4 stars …) are built only from the reviews that are actually loaded, and the page says so. Below the feed is a note that the Places API returns up to 5 reviews and a link to every review on Google. Calls to action lead to `/booking`, the phone number and the services.
-- **When credentials are missing or Google is unavailable:** the hero shows a "Google reviews coming soon" panel and the browser shows an honest notice with links to the Google listing and the write-review form. It shows no stars, no rating, no count and no sample reviews.
+- **Always shown (no API key needed):** the hero has **Read Google Reviews** (verified Google Maps listing) and **Leave a Google Review** (Google's write-review form for the Place ID). Below it, a framed official Google Maps embed of the Top Tier Mobile Detail listing sits in a premium panel with the same two buttons and a note that the map may show only a summary, so the buttons open Google Maps for every review and the full profile. The hero also shows the listing name and an "Official Google Maps listing" status.
+- **When the API returns real data:** the hero also shows the Google rating summary, and a review browser below the map has a sticky sidebar (listing name, rating, review count, **Read All Reviews**, **Leave a Google Review** and the "Reviews from Google Maps" attribution) and a single-column feed of the loaded reviews. Each card shows the reviewer's avatar or initial, name, star rating, full text, date, "Translated by Google" when applicable and a **Posted on Google** link. Star filter chips (All / 5 stars / 4 stars …) are built only from the reviews that are actually loaded, and the page says so. Below the feed is a note that the Places API returns up to 5 reviews and a link to every review on Google. Calls to action lead to `/booking`, the phone number and the services.
+- **When credentials are missing or Google is unavailable:** the Google Maps embed and the two Google buttons stay on the page. No stars, rating, count, review cards or sample reviews are shown. There is no "coming soon" message.
 - **Shared card:** `src/components/ReviewCard.tsx` renders each review for both the home section and the `/reviews/` feed, so attribution, translation labels, dates and links stay consistent. `src/lib/navigation.ts` resolves the hash links (`/#services`, etc.) so they work from the Reviews page too.
 
 ### Third-party widget providers
@@ -190,11 +191,11 @@ Third-party Google review widgets were investigated (Elfsight, Trustindex, Featu
 ### What the section shows
 
 - **When the API returns real data:** the current Google rating, total review count, and up to **five** genuine reviews. Each card shows the reviewer's Google avatar (initials fallback), name linked to their Google profile, star rating, full untruncated review text, publication date where available, a "Translated by Google" label when Google returns a translation, and a **Posted on Google** link to the original review (`googleMapsUri`). Buttons: **Read All Reviews** (opens the Google Maps listing) and **Leave a Google Review** (opens Google's official write-review form for this Place ID). Google branding, "Reviews from Google Maps" attribution, the place name and a note that reviews appear in Google's order are shown.
-- **When credentials are missing or Google is unavailable:** the section keeps its honest **"Google reviews coming soon"** state with live links to the Google Maps listing and the write-review form. It never shows placeholder reviews, stars or counts. The booking rating badge also stays hidden until real data loads.
+- **When credentials are missing or Google is unavailable:** the section shows an **"Official Google Maps listing"** panel. Its main button leads to the dedicated `/reviews/` page, and the side card links to the real Google Maps listing (**Read Google Reviews**) and Google's write-review form (**Leave a Google Review**). It never shows placeholder reviews, stars or counts. The booking rating badge also stays hidden until real data loads.
 
 ### Credentials and setup
 
-The code is complete. Live reviews need **one** server-side credential:
+The site works without any Google API key (embed + Google Maps links). The live rating summary and review feed need **one** optional server-side credential:
 
 1. In Google Cloud, create (or select) a project, enable **Places API (New)**, and attach a billing account. Place Details with reviews uses the Enterprise + Atmosphere tier; Google's free monthly credit usually covers a small site.
 2. Create an API key and restrict it to **Places API (New)**.
@@ -206,7 +207,7 @@ The code is complete. Live reviews need **one** server-side credential:
    ```
 
    `GOOGLE_PLACE_ID` is optional: `api/google-reviews.js` already defaults to this verified Place ID. Never use the `VITE_` prefix, so the key never reaches the browser.
-4. Redeploy. Both the home section and the `/reviews/` page switch from the coming-soon state to genuine reviews automatically as soon as the endpoint returns them.
+4. Redeploy. Both the home section and the `/reviews/` page add the live rating summary and genuine review cards automatically as soon as the endpoint returns them. The Google Maps embed stays on the page.
 
 ### How it works
 
@@ -214,12 +215,12 @@ The code is complete. Live reviews need **one** server-side credential:
 - The server returns the place name, rating, review count, Maps listing URL, write-review URL, and at most five reviews. Each review carries the reviewer's public Google name, profile URL, avatar photo URL, star rating, publish date, relative date, full text, a `translated` flag and the Google Maps review link (`reviewUrl`).
 - The API key is read only on the server (`process.env.GOOGLE_MAPS_API_KEY`) and is never returned to the browser.
 - Responses use `Cache-Control: no-store`. Google's Places API terms only allow storing the place ID, so each visit fetches fresh rating and review data from Google; no review content is cached or saved by this site.
-- If `GOOGLE_MAPS_API_KEY` is missing, the endpoint answers `200 { configured: false }`. If Google fails, it answers `502`. In both cases the website section shows the coming-soon fallback and nothing breaks.
+- If `GOOGLE_MAPS_API_KEY` is missing, the endpoint answers `200 { configured: false }`. If Google fails, it answers `502`. In both cases the site keeps working: the home section shows the Google listing panel, and `/reviews/` shows the Google Maps embed and review links with no invented data.
 - The same data feeds a small Google rating badge beside the booking call to action (left column of the Booking section). It shares one request through `src/hooks/useGoogleReviews.ts`.
 
 ### Local development
 
-`npm run dev` and `npm run preview` serve the same function through a small Vite middleware (see `vite.config.ts`). Without `GOOGLE_MAPS_API_KEY` the endpoint answers `{ configured: false }` and the section shows its coming-soon state with no console errors. To test real reviews locally, put `GOOGLE_MAPS_API_KEY` in `.env.local` (git-ignored) and restart the dev server.
+`npm run dev` and `npm run preview` serve the same function through a small Vite middleware (see `vite.config.ts`). Without `GOOGLE_MAPS_API_KEY` the endpoint answers `{ configured: false }` and the site shows the Google Maps embed and links with no console errors. To test the live review cards locally, put `GOOGLE_MAPS_API_KEY` in `.env.local` (git-ignored) and restart the dev server.
 
 All section copy (eyebrow, heading, button labels, fallback text, ordering note) lives in `site.reviews` in `src/data/site.ts`.
 
@@ -227,7 +228,7 @@ All section copy (eyebrow, heading, button labels, fallback text, ordering note)
 
 - **Author credit:** each review shows the reviewer's avatar, name and a link to their Google profile, or the review link if Google provides no profile URL. Initials replace a missing or broken avatar.
 - **Source access:** every card links to that review on Google Maps via `googleMapsUri`, and the section links to the full listing.
-- **Google Maps attribution:** the Google mark and "Reviews from Google Maps" text appear with the rating and with each set of reviews; no Google Map is embedded or combined with a non-Google map.
+- **Google Maps attribution:** the Google mark and "Reviews from Google Maps" text appear with the rating and with each set of reviews. The Google Maps embed on `/reviews/` is the official embed code supplied by the business owner and is not combined with any non-Google map.
 - **Ordering disclosure:** the section notes that reviews appear in the order Google provides them.
 - **No caching:** review content is fetched fresh with `Cache-Control: no-store`; only the Place ID is stored.
 - **Terms and Privacy:** `/terms.html` and `/privacy.html` (in `public/`, linked in the footer) state the site's terms and privacy practices, credit Google Maps content, and link to Google's Terms of Service and Privacy Policy.
@@ -298,8 +299,8 @@ src/
     Services.tsx            Mixed service layouts + service detail dialog
     Gallery.tsx             Portfolio masonry + category filters + lightbox
     WhyChoose.tsx / About.tsx / ServiceArea.tsx (with SVG map)
-    GoogleReviews.tsx       Home reviews section: real Google reviews from /api/google-reviews, or an honest coming-soon state; links to /reviews/
-    ReviewsPage.tsx         Dedicated /reviews/ page: hero, rating summary, review browser with filters, fallback state, closing CTA
+    GoogleReviews.tsx       Home reviews section: real Google reviews from /api/google-reviews when configured, otherwise a Google listing panel that links to /reviews/
+    ReviewsPage.tsx         Dedicated /reviews/ page: hero, official Google Maps embed with Read/Leave review buttons, optional live rating summary and review browser with filters, closing CTA
     ReviewCard.tsx          Shared review card used by the home section (grid) and the Reviews page (feed)
     GoogleRatingBadge.tsx   Small Google rating badge beside the booking CTA (hidden until configured)
     GoogleBrand.tsx         Google "G" mark and accessible star row

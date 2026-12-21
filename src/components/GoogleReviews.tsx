@@ -10,9 +10,9 @@ const MAX_VISIBLE_REVIEWS = 5;
 /**
  * Genuine Google reviews, loaded from /api/google-reviews (official Google Places API (New)).
  * When the API returns real place data and reviews, the rating summary and up to five review
- * cards render with Google Maps attribution and links. Otherwise the section shows an honest
- * "coming soon" state with the verified Google listing link. No invented reviews, names,
- * stars or counts are ever shown.
+ * cards render with Google Maps attribution and links. Otherwise the section directs visitors
+ * to the dedicated /reviews/ page (official Google Maps listing) and the verified Google listing
+ * and write-review links. No invented reviews, names, stars or counts are ever shown.
  */
 export function GoogleReviews() {
   const { reviews: copy, google } = site;
@@ -24,7 +24,6 @@ export function GoogleReviews() {
 
   const listingUrl = place?.mapsUrl || google.listingUrl;
   const writeReviewUrl = place?.writeReviewUrl || google.writeReviewUrl;
-  const googleProfileUrl = google.listingUrl;
 
   return (
     <section className="section reviews" id="reviews" aria-labelledby="reviews-title">
@@ -110,7 +109,7 @@ export function GoogleReviews() {
                 <GoogleMark className="reviews__empty-g" />
                 <span>Google Reviews</span>
               </div>
-              <h3 className="reviews__empty-title">Real reviews, straight from Google.</h3>
+              <h3 className="reviews__empty-title">{copy.empty.title}</h3>
               <p className="reviews__empty-text">{copy.empty.body}</p>
               <p className="reviews__expect-title">{copy.empty.expectTitle}</p>
               <ul className="reviews__expect">
@@ -121,7 +120,7 @@ export function GoogleReviews() {
                   </li>
                 ))}
               </ul>
-              <a className="btn btn--primary reviews__empty-cta" href="#booking">
+              <a className="btn btn--primary reviews__empty-cta" href="/reviews/">
                 {copy.empty.cta}
                 <ArrowRight className="btn__icon" />
               </a>
@@ -133,22 +132,15 @@ export function GoogleReviews() {
                 <span className="reviews__link-kicker">Google Business Profile</span>
               </div>
               <p className="reviews__link-title">{copy.empty.linkTitle}</p>
-              {googleProfileUrl ? (
-                <a
-                  className="btn btn--outline reviews__link-action"
-                  href={googleProfileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {copy.empty.linkLabel}
-                  <ArrowUpRight className="btn__icon" />
-                </a>
-              ) : (
-                <span className="reviews__link-pending" aria-disabled="true">
-                  <span className="reviews__link-dot" aria-hidden="true" />
-                  {copy.empty.linkPending}
-                </span>
-              )}
+              <a
+                className="btn btn--outline reviews__link-action"
+                href={listingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.empty.linkLabel}
+                <ArrowUpRight className="btn__icon" />
+              </a>
               {writeReviewUrl ? (
                 <a
                   className="reviews__link-secondary"
@@ -160,10 +152,6 @@ export function GoogleReviews() {
                   <ArrowRight className="reviews__link-secondary-icon" />
                 </a>
               ) : null}
-              <a className="reviews__link-secondary" href="/reviews/">
-                {copy.empty.pageLabel}
-                <ArrowRight className="reviews__link-secondary-icon" />
-              </a>
               <p className="reviews__link-hint">{copy.empty.linkHint}</p>
             </aside>
           </Reveal>

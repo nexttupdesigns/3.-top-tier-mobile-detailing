@@ -44,7 +44,7 @@ function fetchGoogleReviews(): Promise<GoogleReviewsResponse | null> {
     try {
       const response = await fetch(ENDPOINT, { headers: { Accept: 'application/json' }, signal: controller.signal });
       const type = response.headers.get('content-type') || '';
-      // On hosts without the API function the route returns HTML: use the coming-soon fallback.
+      // On hosts without the API function the route returns HTML: keep the Google Maps listing view (no live cards).
       if (!response.ok || !type.includes('application/json')) return null;
       const json = (await response.json()) as GoogleReviewsResponse;
       if (json?.configured && json.place && Array.isArray(json.reviews) && json.reviews.length > 0) {
@@ -53,7 +53,7 @@ function fetchGoogleReviews(): Promise<GoogleReviewsResponse | null> {
       }
       return null;
     } catch {
-      // Reviews are optional. Use the coming-soon fallback when offline or not configured.
+      // Live review cards are optional. The Google Maps embed and links stay available when offline or not configured.
       return null;
     } finally {
       window.clearTimeout(timer);
