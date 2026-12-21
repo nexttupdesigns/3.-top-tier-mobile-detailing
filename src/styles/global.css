@@ -4791,6 +4791,128 @@ a.contact-tile__action:hover {
   }
 }
 
+/* Google Reviews live details */
+.reviews__note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a1a1aa;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.reviews__note-g {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.review-card__text p {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  white-space: pre-line;
+}
+
+a.review-card__avatar {
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+a.review-card__avatar:hover,
+a.review-card__avatar:focus-visible {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.22);
+}
+
+.review-card__avatar img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-card__avatar span {
+  position: relative;
+  z-index: 0;
+}
+
+a.review-card__author {
+  display: block;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a.review-card__author:hover,
+a.review-card__author:focus-visible {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.review-card__translated {
+  color: #8f9199;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.site-footer__legal {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+}
+
+.site-footer__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.site-footer__legal a:hover,
+.site-footer__legal a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reviews__link-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent-bright);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    gap 0.3s var(--ease);
+}
+
+.reviews__link-secondary:hover {
+  color: #fff;
+  gap: 11px;
+}
+
+.reviews__link-secondary-icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
 /* 16. MOTION & ACCESSIBILITY ----------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {

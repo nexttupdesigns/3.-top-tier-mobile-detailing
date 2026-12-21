@@ -1,42 +1,44 @@
 // Vercel Serverless Function — GET /api/google-reviews
 //
-// Returns REAL reviews for the business from the official Google Places API (New).
+// Returns REAL reviews for Top Tier Mobile Detailing from the official Google Places API (New).
 // The API key stays on the server and is never sent to the browser.
 //
-// Required environment variables (Vercel → Project → Settings → Environment Variables):
-//   GOOGLE_MAPS_API_KEY  Server-side Google Maps Platform key with "Places API (New)" enabled
-//   GOOGLE_PLACE_ID      Google Place ID of the verified Top Tier Mobile Detailing profile
+// Environment variables (Vercel → Project → Settings → Environment Variables):
+//   GOOGLE_MAPS_API_KEY  Required. Server-side Google Maps Platform key with "Places API (New)" enabled.
+//   GOOGLE_PLACE_ID      Optional. Defaults to the verified Top Tier Mobile Detail place below.
 //
-// If either variable is missing the endpoint answers 200 { configured: false } and the
-// reviews section on the website stays hidden. No review content is ever hard-coded here.
+// Without GOOGLE_MAPS_API_KEY the endpoint answers 200 { configured: false }. The website then
+// keeps its honest "coming soon" state with the Google listing link. No review content is
+// hard-coded here and no API key ever leaves the server.
 
 const PLACES_ENDPOINT = 'https://places.googleapis.com/v1/places/';
+// Verified Top Tier Mobile Detail listing (Temecula, CA) — provided by the business owner.
+const DEFAULT_PLACE_ID = 'ChIJH8J78Fqwb60RLlrnLu8R71Q';
+// Owner-supplied Google Maps listing link, used only if Google omits googleMapsUri.
+const LISTING_URL = 'https://maps.app.goo.gl/k3QCmxmWUvHZunGaA';
 // Ask only for the fields the website needs (keeps the response small).
 const FIELD_MASK = 'displayName,rating,userRatingCount,googleMapsUri,reviews';
-const EXCERPT_LENGTH = 260;
-// Google allows cached place content for up to 30 days. 12 hours keeps reviews fresh within that limit.
-const CACHE_CONTROL = 'public, s-maxage=43200, stale-while-revalidate=86400';
+const REVIEW_LIMIT = 5;
+// Google Maps Platform terms do not allow caching Places content (only the place ID may be stored).
+// Every request fetches fresh data from Google. Set Cache-Control: no-store on all responses.
 
-function toExcerpt(value) {
-  const clean = String(value ?? '').replace(/\s+/g, ' ').trim();
-  if (clean.length <= EXCERPT_LENGTH) return { text: clean, truncated: false };
-  const cut = clean.slice(0, EXCERPT_LENGTH);
-  const lastSpace = cut.lastIndexOf(' ');
-  return { text: `${cut.slice(0, lastSpace > 120 ? lastSpace : EXCERPT_LENGTH).trimEnd()}…`, truncated: true };
+function cleanText(value) {
+  return String(value ?? '').replace(/\r\n/g, '\n').trim();
 }
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
+    res.setHeader('Cache-Control', 'no-store');
     res.status(405).json({ configured: false, error: 'Method not allowed.' });
     return;
   }
 
   const apiKey = (process.env.GOOGLE_MAPS_API_KEY || '').trim();
-  const placeId = (process.env.GOOGLE_PLACE_ID || '').trim();
+  const placeId = (process.env.GOOGLE_PLACE_ID || '').trim() || DEFAULT_PLACE_ID;
 
-  if (!apiKey || !placeId) {
-    // A normal 200 response keeps the browser console clean while the section stays hidden.
+  if (!apiKey) {
+    // A normal 200 response keeps the browser console clean while the site shows its fallback.
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({ configured: false });
     return;
@@ -54,40 +56,52 @@ export default async function handler(req, res) {
     if (!response.ok) {
       const detail = await response.text();
       console.error('[google-reviews] Places API error', response.status, detail.slice(0, 300));
+      res.setHeader('Cache-Control', 'no-store');
       res.status(502).json({ configured: true, error: 'Google reviews are temporarily unavailable.' });
       return;
     }
 
     const place = await response.json();
+    const mapsUrl = typeof place.googleMapsUri === 'string' && place.googleMapsUri ? place.googleMapsUri : LISTING_URL;
+
     const reviews = (Array.isArray(place.reviews) ? place.reviews : [])
+      .slice(0, REVIEW_LIMIT)
       .map((review) => {
-        const excerpt = toExcerpt(review?.originalText?.text ?? review?.text?.text ?? '');
+        const localizedText = cleanText(review?.text?.text);
+        const originalText = cleanText(review?.originalText?.text);
+        const localizedLanguage = review?.text?.languageCode || '';
+        const originalLanguage = review?.originalText?.languageCode || '';
+        const translated = Boolean(
+          localizedText && originalText && localizedLanguage && originalLanguage && localizedLanguage !== originalLanguage,
+        );
         return {
           author: review?.authorAttribution?.displayName || 'Google user',
           authorUrl: review?.authorAttribution?.uri || null,
+          photoUrl: review?.authorAttribution?.photoUri || null,
           rating: Number(review?.rating) || 0,
           relativeDate: review?.relativePublishTimeDescription || '',
           date: review?.publishTime || null,
-          text: excerpt.text,
-          truncated: excerpt.truncated,
+          text: localizedText || originalText,
+          translated,
+          reviewUrl: review?.googleMapsUri || mapsUrl,
         };
-      })
-      .filter((review) => review.text.length > 0);
+      });
 
-    res.setHeader('Cache-Control', CACHE_CONTROL);
+    res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({
       configured: true,
       place: {
         name: place.displayName?.text || '',
         rating: typeof place.rating === 'number' ? place.rating : null,
         total: typeof place.userRatingCount === 'number' ? place.userRatingCount : 0,
-        mapsUrl: place.googleMapsUri || null,
+        mapsUrl,
         writeReviewUrl: `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`,
       },
       reviews,
     });
   } catch (error) {
     console.error('[google-reviews] request failed', error);
+    res.setHeader('Cache-Control', 'no-store');
     res.status(502).json({ configured: true, error: 'Google reviews are temporarily unavailable.' });
   }
 }

@@ -7,7 +7,12 @@ export interface GoogleReview {
   relativeDate: string;
   date: string | null;
   text: string;
-  truncated: boolean;
+  /** Google profile photo of the reviewer when Google returns one. */
+  photoUrl?: string | null;
+  /** True when Google returned a translated version of the review text. */
+  translated?: boolean;
+  /** Google Maps link to this review when Google returns one. */
+  reviewUrl?: string | null;
 }
 
 export interface GoogleReviewsResponse {
@@ -39,7 +44,7 @@ function fetchGoogleReviews(): Promise<GoogleReviewsResponse | null> {
     try {
       const response = await fetch(ENDPOINT, { headers: { Accept: 'application/json' }, signal: controller.signal });
       const type = response.headers.get('content-type') || '';
-      // On hosts without the API function the route returns HTML: stay hidden.
+      // On hosts without the API function the route returns HTML: use the coming-soon fallback.
       if (!response.ok || !type.includes('application/json')) return null;
       const json = (await response.json()) as GoogleReviewsResponse;
       if (json?.configured && json.place && Array.isArray(json.reviews) && json.reviews.length > 0) {
@@ -48,7 +53,7 @@ function fetchGoogleReviews(): Promise<GoogleReviewsResponse | null> {
       }
       return null;
     } catch {
-      // Reviews are optional. Stay hidden when the endpoint is not configured or offline.
+      // Reviews are optional. Use the coming-soon fallback when offline or not configured.
       return null;
     } finally {
       window.clearTimeout(timer);

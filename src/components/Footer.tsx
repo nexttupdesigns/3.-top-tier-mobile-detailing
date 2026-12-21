@@ -88,6 +88,11 @@ export function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
+          <nav className="site-footer__legal" aria-label="Legal">
+            <a href="/terms.html">Terms of Use</a>
+            <span aria-hidden="true"> · </span>
+            <a href="/privacy.html">Privacy Policy</a>
+          </nav>
           <p className="site-footer__bottom-meta">
             Mobile detailing in Temecula, California
             <span aria-hidden="true"> · </span>

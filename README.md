@@ -29,7 +29,7 @@ Requires Node.js 20.19+ (or 22.12+).
 | Services | `#services` | Six services, mixed layouts, detail dialog with "Book This Service" |
 | Gallery | `#work` | Portfolio masonry of business-supplied photos, category filters (All / Exterior / Interior / Details), lightbox |
 | Why Top Tier | `#why` | Five reasons + black supercar image |
-| Google Reviews | `#reviews` | **Real reviews when connected; otherwise an honest "coming soon" state with a reserved Google listing link area** (see below) |
+| Google Reviews | `#reviews` | **Genuine Google reviews (up to 5) with rating, count and Google Maps links when the Places API is configured; otherwise an honest "coming soon" state with live Google listing and write-review links** (see below) |
 | About | `#about` | Company copy + business photo of the on-site mobile setup |
 | Service area | `#service-area` | City list + schematic SVG map centred on Temecula |
 | Booking | `#booking` | Full inquiry form, validation, loading, success/error and demo mode |
@@ -161,42 +161,61 @@ A hidden honeypot field is included for spam protection. No booking data is stor
 
 ## Google Reviews
 
-The Google Reviews section shows **real reviews only**. It is driven by `/api/google-reviews`, a small Vercel serverless function in `api/google-reviews.js` that calls the official **Google Places API (New)**. No review, name, rating or count is written into this repository. Until the API returns genuine data, the section shows a polished, clearly labelled "Google Business Profile coming soon" state with a link area reserved for the verified Google listing — never placeholder reviews, stars or counts.
+The Google Reviews section shows **genuine reviews only**, loaded live from the official **Google Places API (New)** through `/api/google-reviews` (a Vercel serverless function in `api/google-reviews.js`). No review, name, date, rating or count is hard-coded in this repository.
 
-When the owner supplies the verified Google Business Profile URL, add it to `site.social.profiles` (the `google` entry) in `src/data/site.ts`: the reserved link area then becomes a live link immediately, even before the Places API is connected. Add the same verified URL to `sameAs` in `index.html`.
+Verified business listing supplied by the owner:
 
-### What the owner must provide
+- **Listing name:** Top Tier Mobile Detail
+- **Google Maps:** https://maps.app.goo.gl/k3QCmxmWUvHZunGaA
+- **Place ID:** `ChIJH8J78Fqwb60RLlrnLu8R71Q`
+- **Phone:** (951) 823-3207
 
-1. **The Google Business Profile link (or Place ID)** of the verified Top Tier Mobile Detailing listing. There are look-alike listings in Temecula, so the Place ID must come from the owner's own profile.
-2. **A Google Maps Platform API key** with **Places API (New)** enabled and a billing account attached (Google's Places API is a paid service; Place Details with reviews uses the Enterprise + Atmosphere tier; Google's free monthly credit usually covers a small site). Restrict the key to Places API (New).
+These values also live in `site.google` in `src/data/site.ts`. Keep `api/google-reviews.js` in sync if the listing ever changes.
 
-### Setup
+### What the section shows
 
-1. Find the Place ID: [Google Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
-2. In Vercel → Project → **Settings → Environment Variables**, add for Production (and Preview if wanted):
+- **When the API returns real data:** the current Google rating, total review count, and up to **five** genuine reviews. Each card shows the reviewer's Google avatar (initials fallback), name linked to their Google profile, star rating, full untruncated review text, publication date where available, a "Translated by Google" label when Google returns a translation, and a **Posted on Google** link to the original review (`googleMapsUri`). Buttons: **Read All Reviews** (opens the Google Maps listing) and **Leave a Google Review** (opens Google's official write-review form for this Place ID). Google branding, "Reviews from Google Maps" attribution, the place name and a note that reviews appear in Google's order are shown.
+- **When credentials are missing or Google is unavailable:** the section keeps its honest **"Google reviews coming soon"** state with live links to the Google Maps listing and the write-review form. It never shows placeholder reviews, stars or counts. The booking rating badge also stays hidden until real data loads.
+
+### Credentials and setup
+
+The code is complete. Live reviews need **one** server-side credential:
+
+1. In Google Cloud, create (or select) a project, enable **Places API (New)**, and attach a billing account. Place Details with reviews uses the Enterprise + Atmosphere tier; Google's free monthly credit usually covers a small site.
+2. Create an API key and restrict it to **Places API (New)**.
+3. In **Vercel → Project → Settings → Environment Variables**, add for Production (and Preview if wanted):
 
    ```bash
    GOOGLE_MAPS_API_KEY=your-server-side-key
-   GOOGLE_PLACE_ID=ChIJ...
+   GOOGLE_PLACE_ID=ChIJH8J78Fqwb60RLlrnLu8R71Q
    ```
 
-   Do not use the `VITE_` prefix for these. They are read only on the server and never reach the browser.
-3. Redeploy. As soon as the endpoint returns genuine reviews, the coming-soon state between **Why Top Tier** and **About** is replaced by the live rating summary and review cards.
+   `GOOGLE_PLACE_ID` is optional: `api/google-reviews.js` already defaults to this verified Place ID. Never use the `VITE_` prefix, so the key never reaches the browser.
+4. Redeploy. The coming-soon state is replaced automatically as soon as the endpoint returns genuine reviews.
 
 ### How it works
 
-- `GET /api/google-reviews` → calls `https://places.googleapis.com/v1/places/{PLACE_ID}` with the field mask `displayName,rating,userRatingCount,googleMapsUri,reviews`.
-- The response contains the overall rating, total review count, up to **five** reviews (the Places API returns a maximum of five per place), each with the reviewer's public Google name, star rating, publish date, relative date and text trimmed to a short excerpt.
-- "Read All Google Reviews" links to the profile (`googleMapsUri`); "Leave Us a Review" opens Google's write-review form for the Place ID.
-- The same data also feeds a small Google rating badge beside the booking call to action (left column of the Booking section). The badge stays hidden until verified data loads; both places share one request through `src/hooks/useGoogleReviews.ts`.
-- Responses are cached for 12 hours at the edge (`s-maxage=43200`), within Google's 30-day caching limit.
-- If the variables are missing the endpoint answers `200 { configured: false }`; if Google fails it answers `502`. In both cases the website section stays hidden and nothing breaks.
+- `GET /api/google-reviews` → calls `https://places.googleapis.com/v1/places/{PLACE_ID}?languageCode=en` with the field mask `displayName,rating,userRatingCount,googleMapsUri,reviews`.
+- The server returns the place name, rating, review count, Maps listing URL, write-review URL, and at most five reviews. Each review carries the reviewer's public Google name, profile URL, avatar photo URL, star rating, publish date, relative date, full text, a `translated` flag and the Google Maps review link (`reviewUrl`).
+- The API key is read only on the server (`process.env.GOOGLE_MAPS_API_KEY`) and is never returned to the browser.
+- Responses use `Cache-Control: no-store`. Google's Places API terms only allow storing the place ID, so each visit fetches fresh rating and review data from Google; no review content is cached or saved by this site.
+- If `GOOGLE_MAPS_API_KEY` is missing, the endpoint answers `200 { configured: false }`. If Google fails, it answers `502`. In both cases the website section shows the coming-soon fallback and nothing breaks.
+- The same data feeds a small Google rating badge beside the booking call to action (left column of the Booking section). It shares one request through `src/hooks/useGoogleReviews.ts`.
 
 ### Local development
 
-`npm run dev` and `npm run preview` serve the same function through a small Vite middleware (see `vite.config.ts`), so the endpoint behaves exactly as it does on Vercel. Without the two variables it answers `{ configured: false }` and the section shows its coming-soon state with no console errors. To test real reviews locally, put `GOOGLE_MAPS_API_KEY` and `GOOGLE_PLACE_ID` in `.env.local` (git-ignored) and restart the dev server.
+`npm run dev` and `npm run preview` serve the same function through a small Vite middleware (see `vite.config.ts`). Without `GOOGLE_MAPS_API_KEY` the endpoint answers `{ configured: false }` and the section shows its coming-soon state with no console errors. To test real reviews locally, put `GOOGLE_MAPS_API_KEY` in `.env.local` (git-ignored) and restart the dev server.
 
-All section copy (eyebrow, heading, button labels) lives in `site.reviews` in `src/data/site.ts`.
+All section copy (eyebrow, heading, button labels, fallback text, ordering note) lives in `site.reviews` in `src/data/site.ts`.
+
+### Google policy compliance
+
+- **Author credit:** each review shows the reviewer's avatar, name and a link to their Google profile, or the review link if Google provides no profile URL. Initials replace a missing or broken avatar.
+- **Source access:** every card links to that review on Google Maps via `googleMapsUri`, and the section links to the full listing.
+- **Google Maps attribution:** the Google mark and "Reviews from Google Maps" text appear with the rating and with each set of reviews; no Google Map is embedded or combined with a non-Google map.
+- **Ordering disclosure:** the section notes that reviews appear in the order Google provides them.
+- **No caching:** review content is fetched fresh with `Cache-Control: no-store`; only the Place ID is stored.
+- **Terms and Privacy:** `/terms.html` and `/privacy.html` (in `public/`, linked in the footer) state the site's terms and privacy practices, credit Google Maps content, and link to Google's Terms of Service and Privacy Policy.
 
 ## SEO & domain
 
@@ -207,7 +226,7 @@ The site is currently published on the temporary Vercel URL `https://top-tiermob
 - `public/sitemap.xml`
 - `site.siteUrl` in `src/data/site.ts`
 
-Included out of the box: unique title and meta description targeting mobile detailing in Temecula, Open Graph + Twitter cards, semantic headings, descriptive alt text and image filenames, `AutomotiveBusiness` JSON-LD with Temecula address locality, service catalog, `areaServed` cities, the verified `telephone` (`+1-951-823-3207`) and `sameAs` with only the confirmed Instagram profile, `robots.txt`, `sitemap.xml`, a full favicon set (ICO, SVG, 16/32 PNG), Apple touch icon and a web app manifest for home-screen icons. **No street address is included in the structured data** (mobile service only), and no email or unconfirmed social profile is listed.
+Included out of the box: unique title and meta description targeting mobile detailing in Temecula, Open Graph + Twitter cards, semantic headings, descriptive alt text and image filenames, `AutomotiveBusiness` JSON-LD with Temecula address locality, service catalog, `areaServed` cities, the verified `telephone` (`+1-951-823-3207`), `sameAs` with the confirmed Instagram profile and the verified Google Maps listing, plus `hasMap`, `robots.txt`, `sitemap.xml`, a full favicon set (ICO, SVG, 16/32 PNG), Apple touch icon and a web app manifest for home-screen icons. **No street address is included in the structured data** (mobile service only), and no email or unconfirmed social profile is listed.
 
 ---
 

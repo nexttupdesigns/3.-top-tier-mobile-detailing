@@ -1,24 +1,39 @@
 import { site } from '../data/site';
-import { useGoogleReviews } from '../hooks/useGoogleReviews';
+import { useGoogleReviews, type GoogleReview } from '../hooks/useGoogleReviews';
 import { GoogleMark, Stars } from './GoogleBrand';
 import { Reveal } from './Reveal';
 import { ArrowRight, ArrowUpRight, Check } from './Icons';
 
+const MAX_VISIBLE_REVIEWS = 5;
+
+function formatReviewDate(review: GoogleReview): string {
+  if (review.date) {
+    const parsed = new Date(review.date);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+  }
+  return review.relativeDate;
+}
+
 /**
- * Genuine Google reviews, loaded from /api/google-reviews (official Google Places API).
- * When real reviews are configured and returned, the rating summary and review cards render.
- * Otherwise the section shows an honest "coming soon" design with a link area reserved for the
- * verified Google Business Profile. No invented reviews, names, stars or counts are ever shown.
+ * Genuine Google reviews, loaded from /api/google-reviews (official Google Places API (New)).
+ * When the API returns real place data and reviews, the rating summary and up to five review
+ * cards render with Google Maps attribution and links. Otherwise the section shows an honest
+ * "coming soon" state with the verified Google listing link. No invented reviews, names,
+ * stars or counts are ever shown.
  */
 export function GoogleReviews() {
-  const { reviews: copy } = site;
+  const { reviews: copy, google } = site;
   const data = useGoogleReviews();
   const place = data?.place ?? null;
   const reviews = data?.reviews ?? [];
-  const googleProfileUrl = site.social.profiles.find((profile) => profile.id === 'google')?.url?.trim() || '';
   const hasLiveReviews = Boolean(place && reviews.length > 0);
-  const visible = reviews.slice(0, 6);
-  const hasExcerpt = visible.some((review) => review.truncated);
+  const visible = reviews.slice(0, MAX_VISIBLE_REVIEWS);
+
+  const listingUrl = place?.mapsUrl || google.listingUrl;
+  const writeReviewUrl = place?.writeReviewUrl || google.writeReviewUrl;
+  const googleProfileUrl = google.listingUrl;
 
   return (
     <section className="section reviews" id="reviews" aria-labelledby="reviews-title">
@@ -56,13 +71,11 @@ export function GoogleReviews() {
                 </div>
               </div>
               <div className="reviews__actions">
-                {place.mapsUrl ? (
-                  <a className="btn btn--outline" href={place.mapsUrl} target="_blank" rel="noopener noreferrer">
-                    {copy.readAll}
-                    <ArrowUpRight className="btn__icon" />
-                  </a>
-                ) : null}
-                <a className="btn btn--primary" href={place.writeReviewUrl} target="_blank" rel="noopener noreferrer">
+                <a className="btn btn--primary" href={listingUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.readAll}
+                  <ArrowUpRight className="btn__icon" />
+                </a>
+                <a className="btn btn--outline" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">
                   {copy.writeReview}
                   <ArrowRight className="btn__icon" />
                 </a>
@@ -70,44 +83,83 @@ export function GoogleReviews() {
             </Reveal>
 
             <ul className="reviews__grid">
-              {visible.map((review, i) => (
-                <Reveal as="li" key={`${review.author}-${review.date ?? i}`} className="review-card" delay={i * 80}>
-                  <div className="review-card__top">
-                    <span className="review-card__avatar" aria-hidden="true">
-                      {review.author.trim().charAt(0).toUpperCase() || 'G'}
-                    </span>
-                    <span className="review-card__who">
-                      <span className="review-card__author">{review.author}</span>
-                      {review.relativeDate ? (
-                        review.date ? (
-                          <time className="review-card__date" dateTime={review.date}>
-                            {review.relativeDate}
-                          </time>
-                        ) : (
-                          <span className="review-card__date">{review.relativeDate}</span>
-                        )
-                      ) : null}
-                    </span>
-                    <GoogleMark className="review-card__g" />
-                  </div>
-                  <Stars rating={review.rating} className="review-card__stars" />
-                  <blockquote className="review-card__text">
-                    <p>{review.text}</p>
-                  </blockquote>
-                  <a
-                    className="review-card__source"
-                    href={place.mapsUrl || review.authorUrl || place.writeReviewUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {copy.postedOn}
-                    <ArrowUpRight className="review-card__source-icon" />
-                  </a>
-                </Reveal>
-              ))}
+              {visible.map((review, i) => {
+                const dateLabel = formatReviewDate(review);
+                const authorHref = review.authorUrl || review.reviewUrl || listingUrl;
+                const initial = review.author.trim().charAt(0).toUpperCase() || 'G';
+                return (
+                  <Reveal as="li" key={`${review.author}-${review.date ?? i}`} className="review-card" delay={i * 80}>
+                    <div className="review-card__top">
+                      <a
+                        className="review-card__avatar"
+                        href={authorHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${review.author} on Google (opens in a new tab)`}
+                      >
+                        {review.photoUrl ? (
+                          <img
+                            src={review.photoUrl}
+                            alt=""
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            onError={(event) => {
+                              event.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        ) : null}
+                        <span aria-hidden="true">{initial}</span>
+                      </a>
+                      <span className="review-card__who">
+                        <a
+                          className="review-card__author"
+                          href={authorHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {review.author}
+                        </a>
+                        {dateLabel ? (
+                          review.date ? (
+                            <time className="review-card__date" dateTime={review.date}>
+                              {dateLabel}
+                            </time>
+                          ) : (
+                            <span className="review-card__date">{dateLabel}</span>
+                          )
+                        ) : null}
+                        {review.translated ? <span className="review-card__translated">Translated by Google</span> : null}
+                      </span>
+                      <GoogleMark className="review-card__g" />
+                    </div>
+                    <Stars rating={review.rating} className="review-card__stars" />
+                    {review.text ? (
+                      <blockquote className="review-card__text">
+                        <p>{review.text}</p>
+                      </blockquote>
+                    ) : null}
+                    <a
+                      className="review-card__source"
+                      href={review.reviewUrl || listingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${copy.postedOn} — ${review.author} (opens in a new tab)`}
+                    >
+                      {copy.postedOn}
+                      <ArrowUpRight className="review-card__source-icon" />
+                    </a>
+                  </Reveal>
+                );
+              })}
             </ul>
 
-            {hasExcerpt ? <p className="reviews__note">{copy.excerptNote}</p> : null}
+            <p className="reviews__note">
+              <GoogleMark className="reviews__note-g" />
+              <span>
+                {copy.attribution}
+                {place.name ? ` · ${place.name}` : ''}. {copy.orderNote}
+              </span>
+            </p>
           </>
         ) : (
           <Reveal className="reviews__empty" delay={60}>
@@ -159,6 +211,17 @@ export function GoogleReviews() {
                   {copy.empty.linkPending}
                 </span>
               )}
+              {writeReviewUrl ? (
+                <a
+                  className="reviews__link-secondary"
+                  href={writeReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {copy.writeReview}
+                  <ArrowRight className="reviews__link-secondary-icon" />
+                </a>
+              ) : null}
               <p className="reviews__link-hint">{copy.empty.linkHint}</p>
             </aside>
           </Reveal>

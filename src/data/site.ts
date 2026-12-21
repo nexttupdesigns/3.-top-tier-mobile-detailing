@@ -74,12 +74,26 @@ export const site = {
   },
 
   /* ---------------------------------------------------------------------
+   * VERIFIED GOOGLE BUSINESS PROFILE — provided by the owner.
+   * The rating, review count and reviews are never hard-coded: they come from
+   * /api/google-reviews (official Google Places API (New)) using google.placeId.
+   * google.listingUrl is the public listing link used in the reviews fallback,
+   * bookmarks and structured data. Keep api/google-reviews.js in sync.
+   * ------------------------------------------------------------------- */
+  google: {
+    placeId: 'ChIJH8J78Fqwb60RLlrnLu8R71Q',
+    listingUrl: 'https://maps.app.goo.gl/k3QCmxmWUvHZunGaA',
+    writeReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJH8J78Fqwb60RLlrnLu8R71Q',
+  },
+
+  /* ---------------------------------------------------------------------
    * SOCIAL PROFILES — add the full profile URL only after the owner confirms
    * the exact, business-owned account. Leave '' while it is unknown: the
    * connection stays hidden / "coming soon" and nothing is guessed.
-   * Google Business Profile: site.social.profiles[google] can stay '' because
-   * the verified profile link from /api/google-reviews is used automatically.
-   * Verified URLs must also be added to "sameAs" in index.html.
+   * Google Business Profile: site.social.profiles[google] stays '' so the
+   * Google icon appears in the header/footer only when /api/google-reviews
+   * returns the verified listing. Verified URLs must also be added to
+   * "sameAs" in index.html (Instagram and the Google Maps listing are there).
    * ------------------------------------------------------------------- */
   social: {
     pendingLabel: 'Social profiles coming soon',
@@ -558,29 +572,30 @@ export const site = {
 
   /**
    * Copy for the Google Reviews section.
-   * When /api/google-reviews returns real reviews, the rating, count and review cards render.
-   * Until then the section shows an honest "coming soon" state with a reserved link area and
-   * never displays invented reviews, names, stars or counts.
+   * When /api/google-reviews returns real place data and reviews (official Google Places API
+   * (New)), the rating, count and up to five review cards render with Google Maps attribution.
+   * Until then the section shows an honest coming-soon state with the verified Google listing
+   * link. Never hard-code reviews, names, stars or counts here.
    */
   reviews: {
     eyebrow: 'Google Reviews',
     titleLineOne: 'Trusted by Drivers.',
     titleLineTwo: 'Reviewed on Google.',
-    body: 'Genuine feedback from customers who booked a mobile detail with Top Tier. Reviews are loaded directly from our Google Business Profile.',
+    body: 'Genuine feedback from customers who booked a mobile detail with Top Tier, loaded from Google Maps.',
     basedOn: 'Google reviews',
-    readAll: 'Read All Google Reviews',
-    writeReview: 'Leave Us a Review',
+    readAll: 'Read All Reviews',
+    writeReview: 'Leave a Google Review',
     postedOn: 'Posted on Google',
-    excerptNote: 'Excerpts shown. Read the full reviews on Google.',
-    googleProfileUrlNote: 'Set the confirmed Google Business Profile URL in site.social.profiles (google) to turn the link area into a live link before the API is connected.',
+    attribution: 'Reviews from Google Maps',
+    orderNote: 'Shown in the order Google provides them.',
     empty: {
-      lead: 'Genuine feedback from real customers, loaded directly from our Google Business Profile once the listing is live.',
-      status: 'Google Business Profile coming soon',
-      body: 'We are setting up our Google Business Profile. Once the listing is live, genuine customer reviews and the link to our Google listing will appear here. Nothing is shown until then.',
+      lead: 'Genuine feedback from real customers, loaded directly from our Google Business Profile.',
+      status: 'Google reviews coming soon',
+      body: 'Our Google Business Profile is live. The verified star rating and latest customer reviews will appear here automatically once the Google reviews connection is active. Nothing is shown until then.',
       linkTitle: 'Our Google listing',
       linkPending: 'Listing link coming soon',
       linkLabel: 'Open Our Google Business Profile',
-      linkHint: 'This space is reserved for the link to our verified Google Business Profile.',
+      linkHint: 'See our listing on Google Maps, or leave a review of your own.',
       expectTitle: 'What will appear here',
       expectations: [
         'The star rating shown on Google',

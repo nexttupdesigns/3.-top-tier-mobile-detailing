@@ -46,7 +46,7 @@
     />
     <meta name="twitter:image" content="https://top-tiermobile-detailing.vercel.app/og-image.jpg" />
 
-    <!-- LocalBusiness structured data. Only verified details are listed: mobile service (no street address), confirmed phone and Instagram. -->
+    <!-- LocalBusiness structured data. Only verified details are listed: mobile service (no street address), confirmed phone, Instagram and the verified Google Maps listing. Review content is not marked up as aggregateRating (per Google review display policy). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -58,7 +58,11 @@
         "image": "https://top-tiermobile-detailing.vercel.app/og-image.jpg",
         "logo": "https://top-tiermobile-detailing.vercel.app/icon-512.png",
         "telephone": "+1-951-823-3207",
-        "sameAs": ["https://www.instagram.com/top.tier.mobiledetailing/"],
+        "sameAs": [
+          "https://www.instagram.com/top.tier.mobiledetailing/",
+          "https://maps.app.goo.gl/k3QCmxmWUvHZunGaA"
+        ],
+        "hasMap": "https://maps.app.goo.gl/k3QCmxmWUvHZunGaA",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Temecula",
@@ -96,11 +100,11 @@
     </script>
     <!--
       Social profiles and sameAs:
-      Only confirmed, business-owned profiles are listed. Instagram is confirmed and is set in both
-      site.social.profiles (src/data/site.ts) and "sameAs" above. Facebook, TikTok and YouTube are
-      not added until the owner confirms those exact accounts. Do not add unverified profiles or
-      similarly named businesses. The Google Business Profile link is verified through the Places
-      API (Place ID) before use and is added to the UI automatically when available.
+      Only confirmed, business-owned profiles are listed. Instagram and the Google Maps listing
+      (supplied by the owner) are confirmed and are set in both site data and "sameAs" above.
+      Facebook, TikTok and YouTube are not added until the owner confirms those exact accounts.
+      Do not add unverified profiles or similarly named businesses. Google review content is loaded
+      live through the Places API (Place ID) and is never hard-coded or marked up as aggregateRating.
     -->
   </head>
   <body>
