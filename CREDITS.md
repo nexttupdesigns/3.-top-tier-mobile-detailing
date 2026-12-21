@@ -36,26 +36,28 @@ Two supplied images are intentionally not used on the site:
 
 ## Video (licensed stock)
 
-The hero video is a 12-second cinematic edit cut from four clips of the same shoot. All four are by **Tima Miroshnichenko** on Pexels, under the [Pexels License](https://www.pexels.com/license/), and all were recorded in 3840×2160 (4K), 25 fps, 16:9.
+The hero video is a 13.52-second people-free cinematic edit cut from six clips. All six are on Pexels under the [Pexels License](https://www.pexels.com/license/) and show only vehicles, water, foam and detailing-studio light reflections; no person, face or hand appears in any frame.
 
 | Source clip | Time used | Role in the edit |
 | --- | --- | --- |
-| [6873168 — "A Woman Splashing Soap on the Black Bentley"](https://www.pexels.com/video/a-woman-splashing-soap-on-the-black-bentley-6873168/) | 5.2–9.0 s | Opening wide shot: the detailer steps aside, revealing the foam-covered black Bentley |
-| [6872468 — "A Woman Cleaning the Car"](https://www.pexels.com/video/a-woman-cleaning-the-car-6872468/) | 1.8–4.5 s | Over-the-shoulder close shot: the foam cannon jet hitting the black bonnet |
-| [6872479 — "Cleaning Black Car"](https://www.pexels.com/video/cleaning-black-car-6872479/) | 6.8–9.4 s | Macro shot: sponge over foam, water beads and reflections on glossy black paint |
-| [6873168](https://www.pexels.com/video/a-woman-splashing-soap-on-the-black-bentley-6873168/) | 10.0–14.0 s | Closing wide shot: long foam jet across the fully foam-covered Bentley |
+| [13643113 — "Close up of Cleaning Car"](https://www.pexels.com/video/13643113/) — Erik Mclean (2560×1440, 24 fps) | 2.0–5.7 s | Opening shot: white sports coupe under thick snow foam, pressure-washer jet spraying across the front |
+| [13643110 — "Washed Toyota Parked"](https://www.pexels.com/video/13643110/) — Erik Mclean (3840×2160, 24 fps) | 1.2–4.7 s | Foam sheeting off and rinse water running down the nose of the same coupe |
+| [6872083 — "Water droplets on a white car after being washed"](https://www.pexels.com/video/6872083/) — Tima Miroshnichenko (3840×2160, 25 fps) | 1.0–3.7 s | Close-up of water beading on washed white paint and the mirror in a dark studio |
+| [6159287 — "Close-up video of polished car roof"](https://www.pexels.com/video/6159287/) — Pavel Danilyuk (1920×1080, 29.97 fps) | 1.2–3.6 s | Polished black body panel and glass with studio light-tube reflections |
+| [6157780 — black coupe in studio](https://www.pexels.com/video/6157780/) — Pavel Danilyuk (1920×1080, 29.97 fps) | 2.0–4.4 s | Glossy black bonnet, headlight and fender reflecting the studio lights |
+| [6157786 — black car flank in studio](https://www.pexels.com/video/6157786/) — Pavel Danilyuk (1920×1080, 29.97 fps) | 2.0–4.4 s | Closing glide along the finished black flank with studio reflections |
 
-Editing applied to all clips: slowed to 0.87× (1.15× longer, 25 fps kept), scaled from 4K to 1920×1080 with Lanczos, one shared cool colour grade (slight contrast curve, blue shadows, mild vignette, light film grain), subtle slow push-in on the opening shot and slow pull-back on the closing shot. Clip 6872468 is mirrored left-to-right so the foam-cannon jet sits on the right side of the frame, clear of the headline text. The clips are joined with 18-frame (0.72 s) cross-dissolves. The last 0.72 s cross-dissolves back into the exact first frames of the loop, with no cut, black frame or jump at the loop point.
+Editing applied to the clips: each clip trimmed to the listed range and cropped (tighter crops on the daylight foam clips to focus on the car; light crops on the studio clips to cut background wall space), converted to 25 fps and 1920×1080 with Lanczos, and given per-clip exposure/saturation correction so the daylight foam shots sit next to the dark studio shots. All clips then pass through one shared cool cinematic grade (slight contrast, blue shadows and midtones, mild vignette, light film grain). The six clips are joined with 0.6 s cross-dissolves. The last 0.6 s cross-dissolves back into the exact first frames of the loop, so there is no cut, black frame or jump at the loop point.
 
 | Local file | Source | Creator | Changes |
 | --- | --- | --- | --- |
-| `public/media/video/hero-foam-cannon-1080.mp4` | Clips 6873168, 6872468, 6872479 (see above) | Tima Miroshnichenko | 1920×1080, 12.12 s, H.264 High, 25 fps, ~4.4 Mbps (~6.7 MB), no audio, fast-start, seamless loop |
-| `public/media/video/hero-foam-cannon-720.mp4` | Same edit | Tima Miroshnichenko | 1280×720, 12.12 s, H.264 High, 25 fps, ~1.3 Mbps (~1.9 MB), served to phones, tablets and save-data users |
-| `public/media/video/hero-poster.jpg` | Frame from the graded edit at 00:09.6 | Tima Miroshnichenko | 1920×1080 JPEG, hero poster and fallback |
-| `public/og-image.jpg` | Same frame, cropped to 1200×630 | Tima Miroshnichenko | Social share image |
-| `public/media/video/hero-still-1.webp` … `hero-still-4.webp` | Frames from the graded edit at 00:00.1, 00:04.4, 00:06.6 and 00:09.6 | Tima Miroshnichenko | 1600×900 WebP stills. They crossfade under the headline while the video loads, and act as the animated fallback when autoplay is blocked or the video cannot load. |
+| `public/media/video/hero-detailing-1080.mp4` | Clips 13643113, 13643110, 6872083, 6159287, 6157780, 6157786 (see above) | Erik Mclean, Tima Miroshnichenko, Pavel Danilyuk | 1920×1080, 13.52 s, H.264 High, 25 fps, ~3.6 Mbps (~6.0 MB), no audio, fast-start, seamless loop |
+| `public/media/video/hero-detailing-720.mp4` | Same edit | Same creators | 1280×720, 13.52 s, H.264 High, 25 fps, ~1.1 Mbps (~1.9 MB), served to phones, tablets and save-data users |
+| `public/media/video/hero-detailing-poster.jpg` | Exact first frame of the graded loop | Same creators | 1920×1080 JPEG, hero poster (shown while the video loads) |
+| `public/og-image.jpg` | Frame from the graded edit at 00:00.2, cropped to 1200×630 | Same creators | Social share image |
+| `public/media/video/hero-detailing-still-1.webp` … `hero-detailing-still-4.webp` | Frames from the graded edit at 00:00.2, 00:04.4, 00:07.3 and 00:11.0 | Same creators | 1600×900 WebP stills. They crossfade under the headline while the video loads, and act as the animated fallback when autoplay is blocked or the video cannot load. |
 
-> Note: the stock footage shows a Bentley grille badge and a small wall sign in the garage. These belong to the stock location and cars; they are not Top Tier Mobile Detailing branding and do not imply endorsement.
+> Note: the stock footage shows the Toyota badge on the white coupe, the Mercedes-Benz emblem on the black coupe, and reflections of studio wall graphics in the black paint and glass. These belong to the stock vehicles and studio; they are not Top Tier Mobile Detailing branding and do not imply endorsement.
 
 ## Stock photography (services and "Why Top Tier" section only)
 

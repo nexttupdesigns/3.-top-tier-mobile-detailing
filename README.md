@@ -115,17 +115,17 @@ Edit `site.serviceArea.areas`. Each city has a name and `x` / `y` coordinates on
 
 ### 7. Video
 
-Replace `public/media/video/hero-foam-cannon-1080.mp4`, `hero-foam-cannon-720.mp4`, `hero-poster.jpg` and `hero-still-1.webp` … `hero-still-4.webp` with your own footage (H.264 MP4, no audio, 8–15 s loop, 16:9). Keep the same file names and the site picks them up automatically. `hero.videoDesktop`, `hero.videoMobile`, `hero.poster` and `hero.stills` in `site.ts` point to these files.
+Replace `public/media/video/hero-detailing-1080.mp4`, `hero-detailing-720.mp4`, `hero-detailing-poster.jpg` and `hero-detailing-still-1.webp` … `hero-detailing-still-4.webp` with your own footage (H.264 MP4, no audio, 8–15 s loop, 16:9), or update the paths in `hero.videoDesktop`, `hero.videoMobile`, `hero.poster` and `hero.stills` in `site.ts`. If you change the file names, also update the poster preload link in `index.html`.
 
-The current hero is a 12.12 s seamless-loop edit cut from licensed Pexels footage: a foam cannon covering a black luxury coupe and close-ups of foam on glossy paint. See [CREDITS.md](CREDITS.md) for the exact source clips and edits.
+The current hero is a 13.52 s seamless-loop edit cut from licensed Pexels footage with no people on screen: thick snow foam on a coupe under a pressure-washer jet, foam rinsing off, water beading on washed paint, and studio light reflections on polished black paintwork. See [CREDITS.md](CREDITS.md) for the exact source clips and edits.
 
 **Playback behaviour (`Hero.tsx`):**
 
-- The video fades in only when frames are really moving (the `playing` event, advancing `timeupdate` frames, or a watchdog check). It is muted, looping, autoplaying and `playsinline`, and playback is attempted on `loadeddata`, `canplay`, when the tab becomes visible again and when the hero scrolls back into view.
-- If a browser refuses autoplay (`NotAllowedError`), the hero crossfades four film stills (`hero-still-*.webp`) with a slow push-in and shows a clear **Play film** control. The first tap, click, key press or scroll also starts the real video automatically.
+- The film plays by itself on desktop, tablet and phone: `autoplay`, `muted`, `loop` and `playsinline`, with no play button and no click-to-play step. The poster shows while the video loads; the video fades in only when frames are really moving (the `playing` event, advancing `timeupdate` frames, or a watchdog check). Playback is attempted on `loadedmetadata`, `loadeddata`, `canplay`, when the tab becomes visible again and when the hero scrolls back into view.
+- If a browser refuses autoplay (`NotAllowedError`), the hero crossfades four film stills (`hero-detailing-still-*.webp`) with a slow push-in, and the first tap, click, key press or scroll starts the real video automatically. No play button is shown.
 - If the video fails to load or decode, the stills stay up and the source is reloaded up to three times with a short delay.
 - The video pauses when the hero is off screen and resumes when it returns.
-- With `prefers-reduced-motion: reduce`, no video and no stills are loaded on page load: the poster is shown as a single static image with a **Play film** control. Pressing it loads and plays the film on demand; the motion preference is read before the first render so no video bytes are fetched until then.
+- With `prefers-reduced-motion: reduce`, no video and no stills are loaded on page load: the poster is shown as a single static image. The motion preference is read before the first render so no video bytes are fetched.
 
 ---
 
@@ -275,7 +275,7 @@ CREDITS.md                  Asset sources, licenses and edits
 ## Motion & accessibility
 
 - Scroll reveals use `IntersectionObserver` and run once.
-- `prefers-reduced-motion: reduce` keeps the hero as a static poster with an on-demand **Play film** control (no autoplaying video), and disables scroll reveals, smooth scrolling and other transitions.
+- `prefers-reduced-motion: reduce` keeps the hero as a static poster (no video, no stills, no play button) and disables scroll reveals, smooth scrolling and other transitions.
 - Service dialog, lightbox and mobile menu lock page scroll, trap focus, close on Escape and restore focus.
 - Skip link, landmark elements, labelled controls, `aria-expanded` / `aria-pressed` / `aria-invalid`, visible focus outlines, touch targets of at least 44 px.
 

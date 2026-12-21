@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { site } from '../data/site';
-import { ArrowDown, ArrowRight, Phone, Play } from './Icons';
+import { ArrowDown, ArrowRight, Phone } from './Icons';
 
 const STILL_INTERVAL_MS = 5600;
 const MAX_RELOAD_ATTEMPTS = 3;
@@ -10,16 +10,14 @@ export function Hero() {
   const { hero, contact } = site;
   const videoRef = useRef<HTMLVideoElement | null>(null);
   // Read the visitor's motion preference before the first video request. With reduced motion the
-  // hero stays a calm poster until the visitor chooses to play the film.
+  // hero stays a calm poster; otherwise the film autoplays, muted and inline, with no click needed.
   const [reducedMotion, setReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
-  const [optedIn, setOptedIn] = useState(false);
   const [source, setSource] = useState<string | null>(null);
   // "live" means real video frames are on screen. Until then, film stills keep the hero moving.
   const [live, setLive] = useState(false);
-  // "blocked" means the browser refused autoplay. A visible "Play film" control and the first
-  // visitor action anywhere both retry playback.
+  // "blocked" means the browser refused autoplay. The first tap, click, key or scroll retries.
   const [blocked, setBlocked] = useState(false);
   const [still, setStill] = useState({ current: 0, previous: -1 });
   const retryTimer = useRef<number | null>(null);
@@ -34,17 +32,17 @@ export function Hero() {
     return () => query.removeEventListener?.('change', update);
   }, []);
 
-  // Pick the file for this device. With reduced motion, no video and no animated stills load until
-  // the visitor presses "Play film": the poster stays as a single still image.
+  // Pick the file for this device. With reduced motion, no video and no animated stills load:
+  // the poster stays as a single still image.
   useEffect(() => {
-    if (reducedMotion && !optedIn) {
+    if (reducedMotion) {
       setSource(null);
       return;
     }
     const small = window.matchMedia('(max-width: 1024px)').matches;
     const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
     setSource(small || saveData ? hero.videoMobile : hero.videoDesktop);
-  }, [hero.videoDesktop, hero.videoMobile, reducedMotion, optedIn]);
+  }, [hero.videoDesktop, hero.videoMobile, reducedMotion]);
 
   // A new source always starts from the poster/stills again.
   useEffect(() => {
@@ -52,8 +50,8 @@ export function Hero() {
     setBlocked(false);
   }, [source]);
 
-  // Start (or restart) playback. A refusal shows the animated film stills and the "Play film"
-  // control, and the first visitor action anywhere also retries.
+  // Start (or restart) playback. A refusal shows the animated film stills, and the first visitor
+  // action anywhere also retries.
   const tryPlay = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -184,19 +182,6 @@ export function Hero() {
     return () => window.clearInterval(id);
   }, [source, live, hero.stills.length]);
 
-  // The visitor explicitly asked for the film (reduced motion, or blocked autoplay).
-  const handlePlayRequest = useCallback(() => {
-    if (source) {
-      tryPlay();
-      return;
-    }
-    setOptedIn(true);
-  }, [source, tryPlay]);
-
-  // Under reduced motion the poster stays until the visitor presses Play film; if the browser
-  // blocks autoplay, the same control gives them an obvious way to start the video.
-  const showPlayControl = !live && (blocked || (reducedMotion && !optedIn));
-
   // Split the supporting line so the second sentence gets the blue accent.
   const supportParts = hero.supporting.split('. ');
 
@@ -244,6 +229,7 @@ export function Hero() {
             preload="auto"
             tabIndex={-1}
             disablePictureInPicture
+            onLoadedMetadata={tryPlay}
             onLoadedData={tryPlay}
             onCanPlay={tryPlay}
             onPlaying={handlePlaying}
@@ -304,15 +290,6 @@ export function Hero() {
           ) : null}
         </div>
       </div>
-
-      {showPlayControl ? (
-        <button type="button" className="hero__play" onClick={handlePlayRequest}>
-          <span className="hero__play-icon" aria-hidden="true">
-            <Play />
-          </span>
-          Play film
-        </button>
-      ) : null}
 
       <a className="hero__scroll hero-entrance" href="#intro" aria-label="Scroll to the next section" style={{ '--d': '1100ms' } as CSSProperties}>
         <span className="hero__scroll-label">Scroll</span>

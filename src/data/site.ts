@@ -103,15 +103,15 @@ export const site = {
     supporting: "Interior & Exterior Detailing. Wherever You're Parked.",
     description:
       'We bring the equipment, products and careful process to your home or workplace — so your vehicle gets a proper detail without a trip to a shop.',
-    videoDesktop: '/media/video/hero-foam-cannon-1080.mp4',
-    videoMobile: '/media/video/hero-foam-cannon-720.mp4',
-    poster: '/media/video/hero-poster.jpg',
+    videoDesktop: '/media/video/hero-detailing-1080.mp4',
+    videoMobile: '/media/video/hero-detailing-720.mp4',
+    poster: '/media/video/hero-detailing-poster.jpg',
     /** Frames from the same film. They crossfade while the video loads and when autoplay is blocked. */
     stills: [
-      '/media/video/hero-still-1.webp',
-      '/media/video/hero-still-2.webp',
-      '/media/video/hero-still-3.webp',
-      '/media/video/hero-still-4.webp',
+      '/media/video/hero-detailing-still-1.webp',
+      '/media/video/hero-detailing-still-2.webp',
+      '/media/video/hero-detailing-still-3.webp',
+      '/media/video/hero-detailing-still-4.webp',
     ],
   },
 
