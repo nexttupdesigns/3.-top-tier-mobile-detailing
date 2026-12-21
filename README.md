@@ -121,11 +121,11 @@ The current hero is a 12.12 s seamless-loop edit cut from licensed Pexels footag
 
 **Playback behaviour (`Hero.tsx`):**
 
-- The video fades in only when it is really playing (the `playing` event). It is muted, looping, autoplaying and `playsinline`, and playback is attempted on `loadeddata`, `canplay`, when the tab becomes visible again and when the hero scrolls back into view.
-- If a browser refuses autoplay (`NotAllowedError`), the hero crossfades four film stills (`hero-still-*.webp`) with a slow push-in — so it still looks like a moving commercial without any click. The first tap, click, key press or scroll starts the real video automatically.
+- The video fades in only when frames are really moving (the `playing` event, advancing `timeupdate` frames, or a watchdog check). It is muted, looping, autoplaying and `playsinline`, and playback is attempted on `loadeddata`, `canplay`, when the tab becomes visible again and when the hero scrolls back into view.
+- If a browser refuses autoplay (`NotAllowedError`), the hero crossfades four film stills (`hero-still-*.webp`) with a slow push-in and shows a clear **Play film** control. The first tap, click, key press or scroll also starts the real video automatically.
 - If the video fails to load or decode, the stills stay up and the source is reloaded up to three times with a short delay.
 - The video pauses when the hero is off screen and resumes when it returns.
-- With `prefers-reduced-motion: reduce`, no video and no stills are loaded: the poster is shown as a single static image.
+- With `prefers-reduced-motion: reduce`, no video and no stills are loaded on page load: the poster is shown as a single static image with a **Play film** control. Pressing it loads and plays the film on demand; the motion preference is read before the first render so no video bytes are fetched until then.
 
 ---
 
@@ -275,7 +275,7 @@ CREDITS.md                  Asset sources, licenses and edits
 ## Motion & accessibility
 
 - Scroll reveals use `IntersectionObserver` and run once.
-- `prefers-reduced-motion: reduce` disables the hero video (the poster shows instead), scroll reveals, smooth scrolling and other transitions.
+- `prefers-reduced-motion: reduce` keeps the hero as a static poster with an on-demand **Play film** control (no autoplaying video), and disables scroll reveals, smooth scrolling and other transitions.
 - Service dialog, lightbox and mobile menu lock page scroll, trap focus, close on Escape and restore focus.
 - Skip link, landmark elements, labelled controls, `aria-expanded` / `aria-pressed` / `aria-invalid`, visible focus outlines, touch targets of at least 44 px.
 

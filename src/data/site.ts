@@ -98,11 +98,11 @@ export const site = {
 
   hero: {
     eyebrow: 'Temecula, California — Mobile Detailing',
-    titleLineOne: 'Your Vehicle.',
-    titleLineTwo: 'Elevated.',
-    supporting: 'Premium Mobile Detailing. Exceptional Results.',
+    titleLineOne: 'Detailing.',
+    titleLineTwo: 'At Your Door.',
+    supporting: "Interior & Exterior Detailing. Wherever You're Parked.",
     description:
-      'Experience professional automotive detailing brought directly to your doorstep. Precision, convenience, and attention to every detail.',
+      'We bring the equipment, products and careful process to your home or workplace — so your vehicle gets a proper detail without a trip to a shop.',
     videoDesktop: '/media/video/hero-foam-cannon-1080.mp4',
     videoMobile: '/media/video/hero-foam-cannon-720.mp4',
     poster: '/media/video/hero-poster.jpg',
@@ -120,29 +120,29 @@ export const site = {
     titleLineOne: 'More Than a Clean Car.',
     titleLineTwo: "It's a Standard.",
     body:
-      'Top Tier Mobile Detailing was built around a simple idea: premium vehicle care should be convenient, personal, and done properly. We bring the tools, products, and focus to your driveway — and treat every vehicle as if it were our own.',
+      'Top Tier Mobile Detailing was built on a simple idea: proper vehicle care should be convenient, personal and done right. We bring the equipment, products and focus to your driveway — and give every vehicle the same careful attention.',
   },
 
   values: [
     {
       index: '01',
       title: 'Attention to Detail',
-      text: 'Every vehicle deserves careful attention and professional workmanship.',
+      text: "We work panel by panel, seam by seam — the parts you notice and the parts you don't.",
     },
     {
       index: '02',
       title: 'Mobile Convenience',
-      text: "Professional detailing brought directly to the customer's location.",
+      text: 'Everything needed for the detail arrives with us, at your home or workplace.',
     },
     {
       index: '03',
       title: 'Quality-Focused Service',
-      text: 'A commitment to quality products, techniques, and results.',
+      text: 'Careful technique and products chosen for each surface, from paint and glass to leather.',
     },
     {
       index: '04',
       title: 'Customer Experience',
-      text: 'Making premium vehicle care convenient and straightforward.',
+      text: 'Straightforward communication, clear answers and a finish you are glad to get back into.',
     },
   ],
 
@@ -152,9 +152,9 @@ export const site = {
       index: '01',
       name: 'Exterior Detailing',
       description:
-        'A careful hand wash and exterior detail that restores depth and shine to your paint, wheels, glass, and trim.',
+        'A careful hand wash and exterior detail that brings back depth to the paint and leaves the wheels, glass and trim sharp.',
       longDescription:
-        'Our exterior detail is built around safe, methodical washing. We start with a snow foam pre-soak to loosen road film, then hand wash every panel with clean media and quality products. Wheels, tires, glass, and trim each get their own attention so the finished result looks sharp from every angle.',
+        'Exterior detailing starts with a snow foam pre-soak to loosen road film, then a contact-safe hand wash, panel by panel. Wheels, tires, glass and trim each get their own attention, so the finished result looks sharp from every angle.',
       includes: [
         'Snow foam pre-soak and gentle rinse',
         'Contact-safe hand wash of all painted surfaces',
@@ -163,7 +163,7 @@ export const site = {
         'Streak-free exterior glass',
         'Tire dressing and trim finish',
       ],
-      note: 'Vehicle size and condition can affect the time and price. We confirm everything before we start.',
+      note: 'Vehicle size and condition affect the time and price. We confirm the scope and cost with you before we start.',
       priceFrom: null,
       image: '/media/images/service-exterior-detailing-foam-wash-temecula.webp',
       imageAlt: 'A black sports car covered in thick snow foam during an exterior mobile detailing wash.',
@@ -173,9 +173,9 @@ export const site = {
       index: '02',
       name: 'Interior Detailing',
       description:
-        'A deep cabin clean that lifts dust, dirt, and daily wear from every surface, leaving your interior fresh and refined.',
+        'A deep cabin clean that lifts dust, dirt and daily wear from the surfaces you touch most, leaving the interior fresh again.',
       longDescription:
-        'Daily driving leaves its mark on the places you touch most. Our interior detail works through the cabin systematically — from carpets and seat rails to vents, console, and glass — so nothing is overlooked. Leather and fabric are treated with products matched to the material.',
+        'Daily driving leaves its mark on the places you touch most: steering wheel, door handles, console, carpets and vents. We work through the cabin in order and use products matched to each material — leather, fabric, plastic and glass — so nothing is left sticky, oily or overlooked.',
       includes: [
         'Full vacuum of carpets, seats, boot, and crevices',
         'Dashboard, console, and door panels cleaned',
@@ -184,7 +184,7 @@ export const site = {
         'Interior glass cleaned streak-free',
         'Light stain treatment as needed',
       ],
-      note: 'Heavy stains, pet hair, and odour treatment may need extra time. We will advise you first.',
+      note: 'Heavy stains, pet hair and odour treatment may need extra time and care. We will advise you before we begin.',
       priceFrom: null,
       image: '/media/images/service-interior-detailing-cabin-cleaning-temecula.webp',
       imageAlt: 'A detailer carefully wiping down the steering wheel and dashboard of a luxury car interior.',
@@ -194,9 +194,9 @@ export const site = {
       index: '03',
       name: 'Full Interior & Exterior Detailing',
       description:
-        'The complete Top Tier experience. Interior and exterior detailed in one appointment, at your location.',
+        'The complete Top Tier appointment. Inside and out, detailed in one visit at your home or workplace.',
       longDescription:
-        'Our most complete single-visit service. We combine the full exterior detail and the full interior detail into one appointment, finishing with a walkaround inspection together so you can see exactly what was done. Ideal for vehicles that have not been detailed in a while, or before a sale, a road trip, or a special occasion.',
+        'Our most complete single-visit service combines the full exterior and interior details in one appointment. It suits a vehicle that has not been detailed in a while, a recent purchase, or a car you are preparing to sell. We finish with a walkaround together so you can see exactly what was done.',
       includes: [
         'Everything in Exterior Detailing',
         'Everything in Interior Detailing',
@@ -205,7 +205,7 @@ export const site = {
         'Full cabin deep clean and vacuum',
         'Final inspection with you before we pack up',
       ],
-      note: 'Allow the most time for this service. We confirm a time window when we confirm your booking.',
+      note: 'This service takes the most time. We confirm your time window when we confirm the booking.',
       priceFrom: null,
       image: '/media/images/service-full-interior-exterior-detailing-temecula.webp',
       imageAlt: 'A luxury coupe fully covered in white snow foam during a full interior and exterior detailing appointment.',
@@ -226,7 +226,7 @@ export const site = {
         'Gloss and reflection enhancement',
         'Panel wipe and final inspection under proper lighting',
       ],
-      note: 'Paint condition varies. After inspecting your vehicle we will recommend the level of work it actually needs.',
+      note: 'Paint condition varies from vehicle to vehicle. After inspecting your car, we will recommend the level of work it actually needs.',
       priceFrom: null,
       image: '/media/images/service-paint-enhancement-machine-polishing-temecula.webp',
       imageAlt: 'A detailing technician using a dual-action polisher on the glossy black fender of a car.',
@@ -236,9 +236,9 @@ export const site = {
       index: '05',
       name: 'Ceramic Coating',
       description:
-        'A protective ceramic layer that bonds to your paint for deeper gloss, easier washing, and long-lasting protection.',
+        'A protective ceramic layer that bonds to your paint for deeper gloss, easier washing and added protection from the elements.',
       longDescription:
-        'Ceramic coating creates a hard, hydrophobic layer over your paint that helps repel water and contaminants while adding real depth to the finish. Proper preparation is everything: we decontaminate and prepare the paint first, then apply the coating in a controlled, shaded environment and guide you through simple aftercare.',
+        'Ceramic coating forms a hard, water-repellent layer on top of prepared paint, helping to repel water and contaminants while adding depth to the finish. The finish depends on the preparation: we decontaminate and prepare the paint first, apply the coating in a shaded, controlled space, and walk you through simple aftercare.',
       includes: [
         'Thorough wash and paint decontamination',
         'Paint preparation and polish as required',
@@ -247,7 +247,7 @@ export const site = {
         'Curing guidance and aftercare instructions',
         'Follow-up advice on safe washing',
       ],
-      note: 'Coating options and durability vary. We will recommend a package after inspecting your vehicle and its paint.',
+      note: 'Coating options and durability vary. We will recommend the right package after inspecting your vehicle and its paint.',
       priceFrom: null,
       image: '/media/images/service-ceramic-coating-application-temecula.webp',
       imageAlt: 'Water beading tightly on the glossy black bonnet of a freshly ceramic coated car.',
@@ -259,7 +259,7 @@ export const site = {
       description:
         'A recurring wash and interior refresh that keeps your vehicle looking its best between full details.',
       longDescription:
-        'A vehicle looks its best when care is consistent. Maintenance detailing is a regular, lighter service for vehicles we already look after: a safe foam wash, wheel and tire clean, a quick interior refresh, and a check of any areas that need attention. It is an easy way to protect your investment and keep that just-detailed look.',
+        'A car looks its best when care is consistent. Maintenance detailing is a lighter, recurring service for vehicles we already look after: a safe foam wash, wheel and tire clean, a quick interior refresh and a check of any areas that need attention. It is an easy way to keep the finish and the cabin in good shape between full details.',
       includes: [
         'Snow foam pre-soak and gentle hand wash',
         'Wheels and tires cleaned and dressed',
@@ -267,7 +267,7 @@ export const site = {
         'Glass cleaned inside and out',
         'Walkaround check and maintenance notes',
       ],
-      note: 'Recommended for vehicles with an existing coating or recently completed full detail. We can tailor a schedule to suit you.',
+      note: 'Recommended for vehicles with an existing coating or a recently completed full detail. We can set up a schedule that suits you.',
       priceFrom: null,
       image: '/media/images/service-maintenance-detailing-mobile-wash-temecula.webp',
       imageAlt: 'A car covered in foam in a residential driveway during a mobile maintenance detailing visit.',
@@ -277,19 +277,19 @@ export const site = {
   servicesCopy: {
     eyebrow: 'Services',
     titleLineOne: 'Detailing Services',
-    titleLineTwo: 'Without Compromise.',
+    titleLineTwo: 'Built Around You.',
     intro:
-      'Six focused services, one standard of care. Every appointment is tailored to your vehicle, its condition, and your goals — at your location.',
+      'Six focused services, one standard of care. Every appointment is planned around your vehicle, its condition and what you want from it — at your location.',
     hintLead: 'Select',
     hint: 'Learn More on any service to see exactly what is included.',
   },
 
   work: {
     eyebrow: 'Our Work',
-    titleLineOne: 'The Results',
-    titleLineTwo: 'Speak for Themselves.',
+    titleLineOne: 'The Work',
+    titleLineTwo: 'Speaks for Itself.',
     body:
-      'A closer look at the vehicles, interiors, and finishing details in the Top Tier portfolio.',
+      'A closer look at the vehicles, cabins and finishing details in the Top Tier portfolio — real work from real appointments.',
     disclaimer: 'All photos in this gallery were supplied by Top Tier Mobile Detailing.',
     filters: [
       { id: 'all', label: 'All' },
@@ -396,7 +396,7 @@ export const site = {
     titleLineOne: 'The Difference Is',
     titleLineTwo: 'in the Details.',
     body:
-      'Anyone can rinse a car. A proper detail is a process — and the difference shows in the paint, the cabin, and the way the whole experience feels.',
+      'Anyone can rinse a car. A proper detail is a process — and the difference shows in the paint, the cabin and how the car feels to get back into.',
     image: '/media/images/why-choose-top-tier-black-luxury-cars-temecula.webp',
     imageAlt: 'A black Lamborghini with deep glossy paintwork and orange brake calipers parked in a detailing garage.',
     badgeTitle: 'We come to you',
@@ -405,39 +405,39 @@ export const site = {
       {
         index: '01',
         title: 'Mobile service convenience',
-        text: 'We arrive with everything needed to detail your vehicle at your home or workplace.',
+        text: 'We arrive with the equipment, products and tools needed to detail your vehicle at your home or workplace.',
       },
       {
         index: '02',
         title: 'Professional attention to detail',
-        text: 'Every panel, seam, and surface gets the time and care it needs.',
+        text: 'Every panel, seam and surface gets the time it needs. We work in a set order so nothing gets missed.',
       },
       {
         index: '03',
         title: 'Quality-focused approach',
-        text: 'Careful methods and quality products chosen to protect your vehicle’s finish.',
+        text: 'Paint, glass, leather, fabric and trim each get products chosen for that surface — never one cleaner for everything.',
       },
       {
         index: '04',
         title: 'Convenient scheduling',
-        text: 'Request a time that suits you. We confirm availability based on your service address.',
+        text: 'Request a time that suits you. We confirm availability for your service address and give you a clear time window.',
       },
       {
         index: '05',
         title: 'Premium vehicle care',
-        text: 'From daily drivers to weekend cars, every vehicle is treated to the same standard.',
+        text: 'Daily driver or weekend car — every vehicle gets the same care and a final inspection before we pack up.',
       },
     ],
   },
 
   about: {
     eyebrow: 'About Top Tier',
-    titleLineOne: 'Passion for Cars.',
-    titleLineTwo: 'Commitment to Quality.',
+    titleLineOne: 'Every Panel.',
+    titleLineTwo: 'Every Detail.',
     paragraphs: [
-      'Top Tier Mobile Detailing is a professional mobile detailing business serving Temecula and the surrounding communities. We bring the detailing experience to you — at your home, your workplace, or wherever your vehicle is parked.',
-      'Our approach is straightforward. We treat every vehicle with care, work methodically, and pay attention to the details that separate a clean car from a properly detailed one. From the first rinse to the final wipe-down, the goal is the same: a result you are proud to drive.',
-      'Because we come to you, premium vehicle care fits around your schedule instead of the other way around. Tell us about your vehicle and we will recommend the right service.',
+      'Top Tier Mobile Detailing is a mobile detailing business based in Temecula, serving nearby communities across Southwest Riverside County. We come to your home, your workplace, or wherever your vehicle is parked.',
+      'We work methodically: wheels first, then the paint, glass, trim and every reachable corner of the cabin. The goal is simple — a vehicle that looks properly cared for and feels good to get into.',
+      'Because we bring the equipment and products to you, a proper detail fits around your day. Tell us about your vehicle and what is bothering you, and we will recommend the service that makes the most sense.',
     ],
     /** Optional personal note from the owner — add text here and it appears as a pull quote. */
     ownerNote: '',
@@ -453,9 +453,9 @@ export const site = {
     titleLineOne: 'Premium Detailing.',
     titleLineTwo: 'Brought to Your Door.',
     body:
-      'Top Tier Mobile Detailing is based in Temecula, California and serves nearby communities throughout Southwest Riverside County. We come to your location, so there is no shop to drive to and no waiting room.',
+      'Top Tier Mobile Detailing is based in Temecula, California, and serves nearby communities across Southwest Riverside County. We come to your location, so there is no shop to drive to and no waiting room.',
     availability:
-      'Mobile service availability depends on your service address. Send us your location when you request a detail and we will confirm whether we can reach you — and when.',
+      'Availability depends on your service address. When you request a detail, include your city or ZIP code and we will confirm whether we can reach you — and when.',
     areas: [
       { name: 'Temecula', primary: true, x: 419, y: 438, labelDx: 0, labelDy: 30, anchor: 'middle' },
       { name: 'Murrieta', x: 310, y: 346, labelDx: -16, labelDy: 6, anchor: 'end' },
@@ -471,12 +471,12 @@ export const site = {
     titleLineOne: 'Your Next Detail',
     titleLineTwo: 'Starts Here.',
     body:
-      'Tell us about your vehicle and what you are looking for. We will review your request and get back to you to confirm availability, timing, and pricing.',
+      'Tell us what you drive, where it is parked and what you would like done. We will review the request and reply to confirm availability, timing and pricing.',
     steps: [
-      'Send your vehicle and location details.',
-      'We confirm availability for your area.',
+      'Share your vehicle, location and preferred date.',
+      'We check availability for your address and reply.',
       'You receive a clear quote and time window.',
-      'We arrive and detail your vehicle at your location.',
+      'We arrive on schedule and detail your vehicle on site.',
     ],
     times: ['Morning (8am – 12pm)', 'Afternoon (12pm – 4pm)', 'Late afternoon (4pm – 7pm)', 'Flexible — best available'],
     notSureOption: 'Not sure — help me choose',
@@ -489,9 +489,9 @@ export const site = {
     titleLineOne: "Let's Get Your Vehicle",
     titleLineTwo: 'Looking Its Best.',
     body:
-      'Questions about a service, your paint, or your location? Call or text (951) 823-3207, message us on Instagram, or send a booking request and we will take it from there.',
+      'Questions about your paint, your interior or your location? Call or text (951) 823-3207, send a message on Instagram, or use the booking request and we will help you choose the right service.',
     bannerTitle: 'Ready when you are.',
-    bannerBody: 'Send your vehicle details and location in the booking request — we confirm availability for your area.',
+    bannerBody: 'Send your vehicle details and location in the booking request. We will confirm availability for your area.',
   },
 
   /** Copy for the Google Reviews section. The section only renders when /api/google-reviews returns real reviews. */
@@ -509,7 +509,7 @@ export const site = {
 
   footer: {
     description:
-      'Premium mobile automotive detailing serving Temecula, Murrieta, Menifee, Wildomar, Lake Elsinore and surrounding communities. We bring professional vehicle care directly to your door.',
+      'Mobile detailing for drivers in Temecula, Murrieta, Menifee, Wildomar, Lake Elsinore and surrounding communities. We bring professional vehicle care to your door — inside and out.',
   },
 };
 

@@ -40,6 +40,14 @@ export function ArrowDown(props: IconProps) {
   );
 }
 
+export function Play(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+      <path d="M8 5.2v13.6L19 12 8 5.2Z" />
+    </svg>
+  );
+}
+
 export function Close(props: IconProps) {
   return (
     <svg {...base} {...props}>
